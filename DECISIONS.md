@@ -136,3 +136,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795907729 | HACK-059 | Orden de menú solo como función pura groupOrder; NavBar fuera de Paths | Why: Paths limitan a landing/negocio
 - 1795908922 | HACK-065 | 404 ApiError -> pantalla propia | Why: distinguir inexistente de error de red
 - 1795908934 | HACK-062 | ROW=min-h-28 en esqueleto, fila y estado vacío | Why: CLS 390 px 0.103->0.0014
+- 1795909329 | HACK-069 | sin cifras propias; enlaces sin comprobar | Why: AGENTS.md 1.6
