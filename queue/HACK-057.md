@@ -1,7 +1,5 @@
-# Integration queue
-Task: HACK-057
-State: PENDING
+ID: HACK-057
+State: WAITING
 Owner: dylan-2
-Task-Tip: 73a11e7d1eafbfb365ae638eec87dc02f9ebe3f5
-PR: https://github.com/DylanMCDS/Negosocios/pull/59
-Updated: 1795905208
+Queued: 1795905357
+Reason: Waiting for queue
