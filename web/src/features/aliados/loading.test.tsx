@@ -24,7 +24,7 @@ describe("Aliados · carga sin saltos", () => {
     render(<Aliados />);
     const loading = screen.getByRole("status", { name: /Cargando alianzas/ });
     const rows = loading.querySelectorAll("[data-testid=skeleton]");
-    expect(rows.length).toBeGreaterThanOrEqual(2);
+    expect(rows.length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/Aún no tienes aliados/)).toBeNull();
     release();
     const items = await screen.findAllByRole("listitem");

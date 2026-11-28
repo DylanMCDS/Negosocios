@@ -170,8 +170,8 @@ export default function Aliados() {
         {failed && <p role="alert">No pudimos cargar tus alianzas. Intenta de nuevo.</p>}
         <section className="flex flex-col gap-2">
           <SectionHeader title="Tus alianzas" size="sm" />
-          {alliances === null && !failed && <SkeletonList rows={2} label="Cargando alianzas" rowClassName={ROW} />}
-          {alliances && alliances.length === 0 && <p className="text-ink-2">Aún no tienes aliados. Propón una alianza a un negocio de la red.</p>}
+          {alliances === null && !failed && <SkeletonList rows={1} label="Cargando alianzas" rowClassName={ROW} />}
+          {alliances && alliances.length === 0 && <p className={`${ROW} text-ink-2`}>Aún no tienes aliados. Propón una alianza a un negocio de la red.</p>}
           <ul className="flex flex-col divide-y divide-hairline">
             {(alliances ?? []).map((a) => {
               const m = metrics[a.id];
