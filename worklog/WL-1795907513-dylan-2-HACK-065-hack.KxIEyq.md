@@ -1,13 +1,14 @@
 # worklog/WL-1795907513-dylan-2-HACK-065-hack.KxIEyq.md · HACK-065
 
 ## Live summary
-- Done: tests+impl verdes (32), build, design-lint
+- Done: npm --prefix web test -- --run src/features/perfil src/features/explorar (32 passed) && build && design-lint exit 0; 404 -> 'Este negocio no existe' + enlace Explorar, 500 -> Reintentar; capturas 390/1280; design-critic SHIP be8ad53 · red at 55c5b21: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: 404 ApiError -> estado missing
 - Why: distinguir inexistente de red
 - Failing: ninguno
 - Commands: npm --prefix web test -- --run src/features/perfil src/features/explorar
-- Next: capturas 390/1280 en .uak-shots/HACK-065, design-critic, uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/62; run .uak/bin/smoke
 
 ## History
 - 1795907513 | CLAIMED | dylan-2 | claim; next: test rojo de `missing_business_shows_does_not_exist_message`. | Harness: unknown | Model: unknown
 - 1795907574 | CLAIMED | dylan-2 | checkpoint; next: capturas 390/1280 en .uak-shots/HACK-065, design-critic, uak done | Harness: unknown | Model: unknown
+- 1795907703 | REVIEW | dylan-2 | done; PR https://github.com/DylanMCDS/Negosocios/pull/62; evidence: npm --prefix web test -- --run src/features/perfil src/features/explorar (32 passed) && build && design-lint exit 0; 404 -> 'Este negocio no existe' + enlace Explorar, 500 -> Reintentar; capturas 390/1280; design-critic SHIP be8ad53 · red at 55c5b21: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown

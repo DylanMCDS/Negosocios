@@ -1,18 +1,18 @@
 # STATE
 
 Phase: execution
-Updated: 1795907587
+Updated: 1795907703
 AVAILABLE: HACK-064 HACK-067 HACK-068 HACK-069 
-CLAIMED: HACK-059 HACK-062 HACK-065 
+CLAIMED: HACK-059 HACK-062 
 BLOCKED: -
-REVIEW: -
+REVIEW: HACK-065 
 INTEGRATED: (62; last 12) ... HACK-051 HACK-052 HACK-053 HACK-054 HACK-055 HACK-056 HACK-057 HACK-058 HACK-060 HACK-061 HACK-063 HACK-066 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 HACK-059 | CLAIMED | dylan-1 | until 1795910287
 HACK-062 | CLAIMED | dylan-5 | until 1795910281
-HACK-065 | CLAIMED | dylan-2 | until 1795910274
+HACK-065 | REVIEW | dylan-2 | until 1795922103
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
