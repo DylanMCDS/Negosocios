@@ -17,6 +17,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1795822165	hook-inbox	-	0	-	3000	dylan-3	other
 1795831473	board	-	0	-	1000	-	other
 1795822243	merge	HACK-016	0	-	38000	dylan-1	other
@@ -1679,3 +1680,22 @@
 1795901233	plan	-	0	-	4000	dylan	claude-code
 1795901720	board	-	0	-	2000	-	claude-code
 1795901756	handoff	HACK-055	0	-	5000	dylan-1	claude-code
+1795901807	bb	-	0	-	4000	dylan-1	claude-code
+1795901765	hook-heartbeat	HACK-048	0	-	3000	dylan-1	claude-code
+1795901767	status	HACK-055	0	-	1000	dylan-1	claude-code
+1795901768	hook-status	-	0	-	0	dylan-1	claude-code
+1795901765	hook-pr-sync	HACK-048	0	-	4000	dylan-1	claude-code
+1795901769	hook-status	-	0	-	1000	dylan-1	claude-code
+1795901765	hook-inbox	-	0	-	7000	dylan-1	claude-code
+1795901771	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795901775	hook-heartbeat	HACK-033	0	-	3000	dylan-5	claude-code
+1795901775	hook-pr-sync	HACK-033	0	-	3000	dylan-5	claude-code
+1795901776	checkpoint	HACK-051	0	-	6000	dylan-2	claude-code
+1795901778	hook-status	-	0	-	5000	dylan-5	claude-code
+1795901779	hook-status	-	0	-	4000	dylan-5	claude-code
+1795901782	handoff	HACK-051	0	-	5000	dylan-2	claude-code
+1795901775	hook-inbox	-	0	-	14000	dylan-5	claude-code
+1795901775	inbox	-	0	-	17000	dylan-1	claude-code
+1795901793	hook-inbox	-	0	-	2000	dylan-1	claude-code
+1795901795	checkpoint	HACK-056	0	-	20000	dylan-5	claude-code
+1795901801	handoff	HACK-056	0	-	5000	dylan-5	claude-code
