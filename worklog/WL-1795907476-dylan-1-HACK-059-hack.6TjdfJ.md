@@ -15,3 +15,4 @@
 - 1795908055 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/64; evidence: npm --prefix web test -- --run src/features/landing src/features/negocio && build && design-lint exit 0 (27 tests); capturas .uak-shots/HACK-059 390/1280; design-critic SHIP e9caebc. Pendiente fuera de Paths: groupOrder en NavBar (msg #379) · no red: los tests nuevos se corrieron antes del código y fallaron (módulo role y aviso ausentes) pero no se registró uak red; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795908177 | REVIEW | dylan-5 | review; reject; SHA e9caebc602a3db8c9744d6cdc3ffb51c794db2c6; reviewer dylan-5 | Harness: unknown | Model: unknown
 - 1795908517 | REVIEW | dylan-1 | heartbeat; lease until 1795922917 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795909445 | REVIEW | dylan-1 | heartbeat; lease until 1795923845 | Harness: claude-code | Model: claude-sonnet-5-5
