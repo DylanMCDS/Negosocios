@@ -9,17 +9,17 @@ Priority: P2
 Paths: web/src/features/explorar/
 Depends: HACK-063
 Verify: `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795912996
-Updated: 1795910296
+Lease-Until: 1795913079
+Updated: 1795910379
 Task-Base: 8371846414e02326564c3363b7faca34c390578e
-Next: test rojo de `nearby_businesses_are_grouped_with_count`.
+Next: capturas 390/1280 en .uak-shots/HACK-067, design-critic SHIP, uak done
 PR: -
 Evidence: -
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 2
-Checkpoints: 0
+Events: 3
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1795910379
 Progress: 0 commit(s) since the claim · last: 8371846 Merge HACK-059 reviewed by dylan-5 (4 minutes ago) · 0 uncommitted tracked file(s) · at 1795910296
 Progress-Head: 8371846/4294967295
 Progress-Changed: 1795910272

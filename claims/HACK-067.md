@@ -9,10 +9,10 @@ Priority: P2
 Paths: web/src/features/explorar/
 Depends: HACK-063
 Verify: `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795912996
-Updated: 1795910296
+Lease-Until: 1795913079
+Updated: 1795910379
 Task-Base: 8371846414e02326564c3363b7faca34c390578e
-Next: test rojo de `nearby_businesses_are_grouped_with_count`.
+Next: capturas 390/1280 en .uak-shots/HACK-067, design-critic SHIP, uak done
 PR: -
 Evidence: -
 Thread-Read: 0
