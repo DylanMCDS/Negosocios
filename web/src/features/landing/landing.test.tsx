@@ -1,6 +1,13 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
 import Landing from "./index";
+import { getRole, groupOrder } from "./role";
+
+beforeEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("Landing", () => {
   it("shows_one_line_and_cta", () => {
@@ -40,5 +47,57 @@ describe("Landing", () => {
     const imgs = Array.from(container.querySelectorAll("img"));
     expect(imgs.length).toBeGreaterThanOrEqual(4);
     for (const img of imgs) expect((img.getAttribute("alt") ?? "").trim().length).toBeGreaterThan(8);
+  });
+});
+
+describe("Landing: dos entradas", () => {
+  it("landing_shows_business_and_client_entries", () => {
+    render(<Landing />);
+    const biz = screen.getByRole("link", { name: /cobrar en mi puesto/i });
+    const cli = screen.getByRole("link", { name: /explorar y pagar/i });
+    expect(biz).toBeTruthy();
+    expect(cli).toBeTruthy();
+    expect(biz.textContent).toMatch(/ganaste/i);
+    expect(cli.textContent).toMatch(/cupones/i);
+  });
+
+  it("business_entry_goes_to_cobrar_and_client_entry_to_explorar", () => {
+    render(<Landing />);
+    expect(screen.getByRole("link", { name: /cobrar en mi puesto/i }).getAttribute("href")).toBe("#cobrar");
+    expect(screen.getByRole("link", { name: /explorar y pagar/i }).getAttribute("href")).toBe("#explorar");
+  });
+
+  it("role_is_remembered_and_orders_menu_groups", async () => {
+    render(<Landing />);
+    expect(getRole()).toBeNull();
+    expect(groupOrder(null)).toEqual(["negocio", "clientes"]);
+    await userEvent.click(screen.getByRole("link", { name: /explorar y pagar/i }));
+    expect(getRole()).toBe("cliente");
+    expect(groupOrder(getRole())).toEqual(["clientes", "negocio"]);
+    await userEvent.click(screen.getByRole("link", { name: /cobrar en mi puesto/i }));
+    expect(getRole()).toBe("negocio");
+    expect(groupOrder("negocio")).toEqual(["negocio", "clientes"]);
+  });
+
+  it("first_time_guide_dismisses_and_stays_dismissed", async () => {
+    const { unmount } = render(<Landing />);
+    expect(screen.getByText(/crea un cobro/i)).toBeTruthy();
+    expect(screen.getByText(/muestra el qr a tu cliente/i)).toBeTruthy();
+    expect(screen.getByText(/mira el cierre/i)).toBeTruthy();
+    expect(screen.getByText(/encuentra un negocio/i)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: /cerrar guía del negocio/i }));
+    expect(screen.queryByText(/crea un cobro/i)).toBeNull();
+    expect(screen.getByText(/encuentra un negocio/i)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: /cerrar guía del cliente/i }));
+    unmount();
+    render(<Landing />);
+    expect(screen.queryByText(/crea un cobro/i)).toBeNull();
+    expect(screen.queryByText(/encuentra un negocio/i)).toBeNull();
+  });
+
+  it("demo_banner_shows_create_my_business_action", () => {
+    render(<Landing />);
+    expect(screen.getByText(/estás en el demo de tacos de doña rosa/i)).toBeTruthy();
+    expect(screen.getByRole("link", { name: /crear mi negocio/i }).getAttribute("href")).toBe("#negocio");
   });
 });

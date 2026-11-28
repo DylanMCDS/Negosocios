@@ -1,6 +1,8 @@
-import { ArrowRight, ChartLineUp, CheckCircle, QrCode } from "@phosphor-icons/react";
-import type { ComponentType } from "react";
+import { ArrowRight, ChartLineUp, CheckCircle, MapPin, QrCode, Storefront, X } from "@phosphor-icons/react";
+import { useState, type ComponentType } from "react";
 import { DataBadge } from "../../lib/ui";
+import DemoBanner from "../negocio/DemoBanner";
+import { dismissGuide, guideDismissed, setRole, type Role } from "./role";
 
 // Facts come from IDEA.md §1/§4 and docs/CONTEXTO-CoDi.md; nothing here is invented.
 // The screens are real captures of the app (web/public/landing/*.webp) with example data.
@@ -55,9 +57,79 @@ function Phone({ src, alt, eager = false, crop = "object-[50%_59%]", ratio = "as
   );
 }
 
+const entries: Array<{ role: Role; href: string; title: string; text: string; Icon: IconType }> = [
+  { role: "negocio", href: "#cobrar", title: "Cobrar en mi puesto", text: "Cobra con QR, ve cuánto ganaste, anota tus gastos y suma aliados.", Icon: Storefront },
+  { role: "cliente", href: "#explorar", title: "Explorar y pagar", text: "Encuentra dónde pagar, mira menús, usa tus cupones y divide la cuenta.", Icon: MapPin },
+];
+
+const guides: Array<{ role: Role; title: string; steps: string[] }> = [
+  { role: "negocio", title: "del negocio", steps: ["Crea un cobro con el importe.", "Muestra el QR a tu cliente.", "Mira el cierre del día."] },
+  { role: "cliente", title: "del cliente", steps: ["Encuentra un negocio cerca.", "Paga con CoDi desde tu celular."] },
+];
+
+/* First-time guide: closable, and it does not come back once closed. Steps are plain lines, not a list. */
+function Guides() {
+  const [closed, setClosed] = useState<Record<string, boolean>>(() => ({ negocio: guideDismissed("negocio"), cliente: guideDismissed("cliente") }));
+  const open = guides.filter((g) => !closed[g.role]);
+  if (open.length === 0) return null;
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {open.map((g) => (
+        <section key={g.role} aria-label={`Guía ${g.title}`} className="relative flex flex-col gap-2 rounded-lg bg-tint p-5 pr-14">
+          <h3 className="font-display text-[length:var(--text-l)]">Primera vez {g.title}</h3>
+          {g.steps.map((s, i) => (
+            <p key={s} className="text-ink-2">
+              <span className="font-display text-accent">{i + 1}.</span> {s}
+            </p>
+          ))}
+          <button
+            type="button"
+            aria-label={`Cerrar guía ${g.title}`}
+            onClick={() => {
+              dismissGuide(g.role);
+              setClosed((c) => ({ ...c, [g.role]: true }));
+            }}
+            className="absolute right-1 top-1 flex size-11 cursor-pointer items-center justify-center rounded-full text-ink-2 hover:bg-hairline"
+          >
+            <X size={24} aria-hidden="true" />
+          </button>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Entries() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {entries.map(({ role, href, title, text, Icon }) => (
+        <a
+          key={role}
+          href={href}
+          onClick={() => setRole(role)}
+          className="flex min-h-14 items-start gap-4 rounded-lg bg-surface p-5 shadow-lift transition-colors hover:bg-tint"
+        >
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-tint text-accent">
+            <Icon size={32} weight="duotone" aria-hidden={true} />
+          </span>
+          <span className="flex flex-col gap-1">
+            <span className="font-display text-[length:var(--text-l)]">{title}</span>
+            <span className="text-ink-2">{text}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 pb-8 md:gap-24">
+      <div className="flex flex-col gap-4">
+        <DemoBanner />
+        <Entries />
+        <Guides />
+      </div>
       <section className="-mx-4 flex flex-col gap-8 md:mx-0">
         <Awning />
         <div className="grid gap-10 px-4 md:grid-cols-[1.1fr_0.9fr] md:items-start md:gap-16 md:px-0">
