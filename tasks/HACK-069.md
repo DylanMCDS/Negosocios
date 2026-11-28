@@ -1,6 +1,6 @@
 # HACK-069
 ID: HACK-069
-State: CLAIMED
+State: REVIEW
 Owner: dylan-2
 Branch: feat/hack-069
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-069
@@ -9,14 +9,14 @@ Priority: P1
 Paths: docs/RIESGOS-JURADO.md
 Depends: HACK-016
 Verify: `bash .uak/bin/smoke-project`
-Lease-Until: 1795912029
-Updated: 1795909329
+Lease-Until: 1795923755
+Updated: 1795909355
 Task-Base: 247556201022896929f136756bbdb0c8ebbc0c83
-Next: uak done HACK-069
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/65; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/65
+Evidence: bash .uak/bin/smoke-project exit 0; docs/RIESGOS-JURADO.md cubre objeciones, 'Lo que todavía no sabemos' y 'Limitaciones conocidas del demo'; cifras externas con enlace y sin verificar; sin cambios de código · no red: docs, sin tests
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 3
+Events: 4
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795909329
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: 2475562 Merge HACK-065 reviewed b
 Progress-Head: 2475562/4294967295
 Progress-Changed: 1795909264
 Away: 1795909264
+Task-Tip: 62ef7d93bb25f30dc34629162ee3f8f7c94f451a
