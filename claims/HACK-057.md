@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/cierre/, web/src/features/voz/, web/src/features/negocio/nav.test.tsx, web/src/test/nav.test.tsx
 Depends: HACK-047
 Verify: `npm --prefix web test -- --run src/features/cierre src/features/voz src/features/negocio src/test && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917501
-Updated: 1795903101
+Lease-Until: 1795919624
+Updated: 1795905224
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/59; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/59
