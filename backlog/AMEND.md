@@ -150,3 +150,46 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `double_tap_creates_single_order`.
 
+## HACK-059 · Inicio y roles: que quede claro si eres negocio o cliente y cómo entrar a tu propio negocio
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5, C4, C2 · informe QA sin contexto 2026-11-28: "explicar los roles y cómo entrar a tu propio negocio"; "la app abre directo en el negocio demo, no hay bienvenida y los roles de cliente y negocio comparten un solo menú"
+- **Depends on:** HACK-040
+- **Paths:** web/src/features/landing/, web/src/features/negocio/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Cuando el puesto activo es el de ejemplo, un aviso fijo y discreto dice **"Estás en el demo de Tacos de Doña Rosa"** con la acción **"Crear mi negocio"** (informe QA H7, 2026-11-28)., La portada tiene dos entradas claras y con el mismo peso: **Cobrar en mi puesto** (cobrar, ver cuánto ganaste, gastos, aliados) y **Explorar y pagar** (encontrar dónde pagar, ver menús, mis cupones, dividir la cuenta). Cada una explica en una línea qué se puede hacer y lleva a su primera pantalla (`#cobrar` o `#explorar`)., **Entrar a mi negocio:** quien ya tiene negocio lo elige en "Mis puestos"; quien no, ve **Crear mi negocio** con nombre, giro y zona. El puesto activo se muestra siempre y se puede cambiar., El menú muestra primero los grupos del rol elegido (negocio o cliente) sin ocultar el otro; el rol se recuerda en el navegador., La primera vez se ve una guía de 3 pasos para el negocio (crear cobro, mostrar QR, ver el cierre) y una de 2 pasos para el cliente (encontrar negocio, pagar), que se puede cerrar y no vuelve a salir., Sin cuentas ni registro: nada se pide fuera de lo ya existente., Recipe: landing · Hero: las dos entradas Soy negocio / Soy cliente., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** demo_banner_shows_create_my_business_action, landing_shows_business_and_client_entries, business_entry_goes_to_cobrar_and_client_entry_to_explorar, create_business_flow_from_landing, role_is_remembered_and_orders_menu_groups, first_time_guide_dismisses_and_stays_dismissed
+- **Verify:** `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `landing_shows_business_and_client_entries`.
+
+
+## HACK-063 · Ver alianzas: "Volver" real y que al tocar un aliado se seleccione ese aliado
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 40 min
+- **Rubric / Spec:** C5, C2 · informe QA con contexto 2026-11-28 (R2-1). Corrección tras comprobar producción: Fonda El Comal NO es aliada de Rosa (Rosa tiene 2 alianzas: Tortillería La Esperanza y Jugos La Naranja; Fonda sale como "Proponer" a 111 m). Lo que sí falla: al tocar "Ver alianzas" se llega a `#explorar/rosa`, solo hay "Ocultar alianzas" y ningún Volver, y tocar un aliado no lo selecciona
+- **Depends on:** HACK-051
+- **Paths:** web/src/features/explorar/, web/src/features/perfil/ProfileView.tsx, web/src/features/perfil/alianzas.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** La red de alianzas del perfil y la vista de Explorar abierta desde ella muestran un botón **"Volver al perfil de <negocio de origen>"** visible que regresa a donde se estaba (el perfil de origen o la lista), sin perder el scroll., Tocar un aliado lo **selecciona a él** (`#explorar/<id del aliado>`): su marcador y su tarjeta de vista previa se ven, incluso si está a más de 5 km del negocio de origen (cubrir con un aliado de datos de prueba; Fonda no es aliada de Rosa en producción)., Todo aliado que aparece en la red aparece también en el mapa al seleccionarlo, a 390 y 1280., Desde el aliado se puede seguir su propia red y volver paso a paso., Recipe: map · Hero: la red de alianzas del negocio., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** alliance_network_has_visible_back_button, tapping_partner_selects_the_partner_not_the_origin, far_partner_marker_and_card_visible_after_selecting, back_returns_to_origin_profile
+- **Verify:** `npm --prefix web test -- --run src/features/explorar src/features/perfil && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `tapping_partner_selects_the_partner_not_the_origin`.
+
+
+## HACK-064 · Accesibilidad: todos los controles con nombre en todos los estados
+
+- **Type:** fix
+- **Priority:** P2
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5 · informe QA con contexto 2026-11-28 (R2-6): "varios botones no tienen nombre accesible"; el estado inicial de las 12 pantallas ya está limpio (comprobado con Playwright a 390 px), así que los controles sin nombre están en otros estados. Corrección tras revisar el código: los controles que el QA llamó \"sin nombre\" sí tienen `aria-label` (Borrar, Menos partes, Más partes, Cerrar vista previa); los marcó por no tener texto visible. No adoptar \"Sumar $1/Restar $1\" para Dividir: esos botones cambian el número de partes. La tarea queda como auditoría de nombres en estados con datos y nombres más descriptivos, sólo si sobra tiempo
+- **Depends on:** HACK-057, HACK-058, HACK-063
+- **Paths:** web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/explorar/, web/src/features/cupones/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Se recorren estas pantallas en sus estados con datos: Cobrar con el QR abierto, Dividir con partes y carrusel, Puntos con la lista y el formulario, Explorar con la tarjeta de vista previa y los controles del mapa, Mis cupones con un cupón y la hoja "Más" del menú., Todo botón, enlace, campo y marcador interactivo tiene nombre accesible (texto, `aria-label` o etiqueta), sin nombres genéricos como "button" o "Marker"., Una prueba automática recorre esos estados y **falla** si encuentra un control interactivo visible sin nombre., El foco con teclado es visible en todos los controles y el orden del tabulador es lógico., Sin dependencias nuevas (no `axe-core`: la verificación se escribe con consultas del propio testing-library)., Recipe: list · Hero: la lista de controles de la pantalla revisada., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, explorar_card_and_map_controls_have_names, cupones_and_more_sheet_controls_have_names
+- **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/explorar src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795905370
+Updated: 1795905379
 AVAILABLE: HACK-059 HACK-060 HACK-062 HACK-063 HACK-064 
 CLAIMED: -
 BLOCKED: -
@@ -16,11 +16,11 @@ HACK-061 | REVIEW | dylan-1 | until 1795919645
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795901813 | HACK-054 | redeem al confirmar con la clave de idempotencia del cobro; teclado bloqueado tras aplicar | Why: contrato HACK-053: redeem antes de emitir QR
 - 1795902168 | HACK-061 | causa real: dependencia generadora cierra conexion en otro hilo (ProgrammingError) | Why: 500s concurrentes
 - 1795902219 | HACK-058 | QR con hash propio #cobrar/qr para que el menú Cobrar sea un cambio real; inflight ref contra doble toque; aviso de cobro parecido (60 s) con waiting | W
 - 1795902250 | HACK-057 | Acciones dentro del aviso si faltan gastos, bajo el total de gastos si no (evita botones duplicados que rompen getByRole existentes) | Why: tests existent
 - 1795903093 | allow | dylan | test change: HACK-057 | Why: Voz renombrado a Gastos, autorizado en criterio y confirmado por el humano en la sesión
+- 1795905379 | plan --amend | dylan/dylan | amended: HACK-059 HACK-063 HACK-064 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
