@@ -10,3 +10,4 @@
 
 ## History
 - 1795910226 | CLAIMED | dylan-2 | claim; next: test rojo de `nearby_businesses_are_grouped_with_count`. | Harness: unknown | Model: unknown
+- 1795910296 | CLAIMED | dylan-2 | heartbeat; lease until 1795912996 | Harness: claude-code | Model: claude-sonnet-5-5

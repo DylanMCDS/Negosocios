@@ -9,18 +9,18 @@ Priority: P2
 Paths: web/src/features/explorar/
 Depends: HACK-063
 Verify: `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795912926
-Updated: 1795910226
+Lease-Until: 1795912996
+Updated: 1795910296
 Task-Base: 8371846414e02326564c3363b7faca34c390578e
 Next: test rojo de `nearby_businesses_are_grouped_with_count`.
 PR: -
 Evidence: -
-Participants: author dylan-2 (unknown)
-Events: 1
+Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
+Events: 2
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
-Progress: 0 commit(s) since the claim · last: 8371846 Merge HACK-059 reviewed by dylan-5 (3 minutes ago) · 0 uncommitted tracked file(s) · at 1795910272
+Progress: 0 commit(s) since the claim · last: 8371846 Merge HACK-059 reviewed by dylan-5 (4 minutes ago) · 0 uncommitted tracked file(s) · at 1795910296
 Progress-Head: 8371846/4294967295
 Progress-Changed: 1795910272
 Away: 1795910272
