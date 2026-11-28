@@ -16,7 +16,7 @@ Next: bash .uak/bin/uak wait HACK-056 --for approve; si rechazan: arreglar, push
 PR: https://github.com/DylanMCDS/Negosocios/pull/55
 Evidence: npm --prefix web test -- --run src/features/cierre src/features/cobrar src/features/dividir && build && design-lint exit 0 en 4caab2a; 4 pruebas con nombre verdes; design-critic VERDICT: SHIP 24b6aad (con y sin reduced motion, 390/1280); después solo h-28→h-40 en el esqueleto de Cierre para que no salte el alto · red at 09eca4f: AssertionError: expected null not to be null
 Participants: author dylan-5 (unknown); reviewer dylan-1 (claude-sonnet-5-5) approve; merged-by dylan-5 (unknown)
-Events: 5
+Events: 6
 Checkpoints: 1
 Sessions: 2
 Last-Checkpoint: 1795901795

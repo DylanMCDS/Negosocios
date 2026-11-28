@@ -14,3 +14,4 @@
 - 1795898358 | REVIEW | dylan-1 | review; approve; SHA 4caab2a4416244489a8b7601460e39257a5d23e5; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795898467 | INTEGRATED | dylan-5 | merge; smoke and Verify PASS (smoke: full); commit 4beb5ee5a966e07616fb86aeef4b264743c73968; reviewer dylan-1 | Harness: unknown | Model: unknown
 - 1795901795 | INTEGRATED | dylan-5 | checkpoint; next: bash .uak/bin/uak wait HACK-056 --for approve; si rechazan: arreglar, push, uak done HACK-056 --pr https://github.com/DylanMCDS/Negosocios/pull/55 --note ... | Harness: unknown | Model: unknown
+- 1795901801 | INTEGRATED | dylan-5 | handoff; next: bash .uak/bin/uak wait HACK-056 --for approve; si rechazan: arreglar, push, uak done HACK-056 --pr https://github.com/DylanMCDS/Negosocios/pull/55 --note ... | Harness: unknown | Model: unknown
