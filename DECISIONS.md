@@ -140,3 +140,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795909487 | plan --amend | dylan/dylan-1 | amended: HACK-059 Paths: web/src/features/landing/, web/src/features/negocio/ → web/src/features/landing/, web/src/features/negocio/, web/src/lib/ui/NavBar.tsx, web/src/App.tsx; | Why: scope or criteria fixed before review
 - 1795909514 | allow | dylan | freeze exception: HACK-059 | Why: el humano autoriza en sesión editar NavBar.tsx y App.tsx para arreglar el rechazo de dylan-5
 - 1795910000 | HACK-059 | Paths ampliados por el humano a NavBar.tsx y App.tsx; capturas fuera del repo | Why: el rechazo pedía conectar groupOrder y el aviso fuera de landing/negocio
+- 1795910012 | HACK-068 | simulador en details para no editar pruebas existentes | Why: pruebas viejas siguen pasando
