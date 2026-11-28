@@ -193,3 +193,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, explorar_card_and_map_controls_have_names, cupones_and_more_sheet_controls_have_names
 - **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/explorar src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.
+## HACK-059 · Inicio y roles: que quede claro si eres negocio o cliente y cómo entrar a tu propio negocio
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5, C4, C2 · informe QA sin contexto 2026-11-28: "explicar los roles y cómo entrar a tu propio negocio"; "la app abre directo en el negocio demo, no hay bienvenida y los roles de cliente y negocio comparten un solo menú"
+- **Depends on:** HACK-040
+- **Paths:** web/src/features/landing/, web/src/features/negocio/, web/src/lib/ui/NavBar.tsx, web/src/App.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** Enmienda humana de Dylan 2026-11-28 (opción A): se amplían los Paths con `web/src/lib/ui/NavBar.tsx` y `web/src/App.tsx` para cumplir el rechazo de dylan-5. El menú aplica `groupOrder(getRole())` de `features/landing/role.ts` al orden de los grupos (el orden dentro de cada grupo y las etiquetas no cambian; las pruebas existentes del menú no se editan), y el `DemoBanner` se muestra en **todas** las pantallas cuando el puesto activo es el de ejemplo (junto a `ActiveBusiness`). `lib/ui/` lo importan otras tareas: no cambiar props ni exports, y avisar con `uak msg impact:HACK-059` antes de empujar., Cuando el puesto activo es el de ejemplo, un aviso fijo y discreto dice **"Estás en el demo de Tacos de Doña Rosa"** con la acción **"Crear mi negocio"** (informe QA H7, 2026-11-28)., La portada tiene dos entradas claras y con el mismo peso: **Cobrar en mi puesto** (cobrar, ver cuánto ganaste, gastos, aliados) y **Explorar y pagar** (encontrar dónde pagar, ver menús, mis cupones, dividir la cuenta). Cada una explica en una línea qué se puede hacer y lleva a su primera pantalla (`#cobrar` o `#explorar`)., **Entrar a mi negocio:** quien ya tiene negocio lo elige en "Mis puestos"; quien no, ve **Crear mi negocio** con nombre, giro y zona. El puesto activo se muestra siempre y se puede cambiar., El menú muestra primero los grupos del rol elegido (negocio o cliente) sin ocultar el otro; el rol se recuerda en el navegador., La primera vez se ve una guía de 3 pasos para el negocio (crear cobro, mostrar QR, ver el cierre) y una de 2 pasos para el cliente (encontrar negocio, pagar), que se puede cerrar y no vuelve a salir., Sin cuentas ni registro: nada se pide fuera de lo ya existente., Recipe: landing · Hero: las dos entradas Soy negocio / Soy cliente., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** demo_banner_shows_create_my_business_action, landing_shows_business_and_client_entries, business_entry_goes_to_cobrar_and_client_entry_to_explorar, create_business_flow_from_landing, role_is_remembered_and_orders_menu_groups, first_time_guide_dismisses_and_stays_dismissed
+- **Verify:** `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `landing_shows_business_and_client_entries`.
+
+
