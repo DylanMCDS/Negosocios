@@ -1,3 +1,4 @@
+import { Storefront } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "../../lib/api";
 import { DEMO_BUSINESS_ID } from "../../lib/business";
@@ -29,7 +30,12 @@ export default function Perfil() {
     return () => { current = false; };
   }, [id, retry]);
   if (profile) return <ProfileView key={id} profile={profile} />;
+  if (missing) return <section className="flex min-h-[60vh] flex-col items-center justify-center gap-6 rounded-lg bg-tint px-6 py-12 text-center">
+    <Storefront size={64} weight="duotone" className="text-accent" aria-hidden="true" />
+    <h1 role="alert" className="font-display text-[length:var(--text-2xl)] md:text-[length:var(--text-hero)]">Este negocio no existe</h1>
+    <a href="#explorar" className="inline-flex h-14 items-center justify-center rounded-full bg-accent px-8 font-display text-accent-ink hover:bg-accent-hover">Ir a Explorar</a>
+  </section>;
   return <div className="flex flex-col gap-6"><PageHeader title="Página del negocio" />
-    <Surface>{missing ? <div className="flex flex-col items-start gap-4"><p role="alert">Este negocio no existe</p><a href="#explorar" className="min-h-11 text-accent underline">Ir a Explorar</a></div> : failed ? <div className="flex flex-col items-start gap-4"><p role="alert">No pudimos cargar este negocio. Revisa tu conexión.</p><Button onClick={() => setRetry((n) => n + 1)}>Reintentar</Button><a href="#explorar" className="min-h-11 text-accent underline">Volver a Explorar</a></div> : <div role="status" className="flex flex-col gap-4"><div className="h-32 rounded-lg bg-tint motion-safe:animate-pulse" /><p>Cargando el negocio…</p></div>}</Surface>
+    <Surface>{failed ? <div className="flex flex-col items-start gap-4"><p role="alert">No pudimos cargar este negocio. Revisa tu conexión.</p><Button onClick={() => setRetry((n) => n + 1)}>Reintentar</Button><a href="#explorar" className="min-h-11 text-accent underline">Volver a Explorar</a></div> : <div role="status" className="flex flex-col gap-4"><div className="h-12 rounded-lg bg-tint motion-safe:animate-pulse" /><p>Cargando el negocio…</p></div>}</Surface>
   </div>;
 }
