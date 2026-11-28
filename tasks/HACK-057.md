@@ -16,7 +16,7 @@ Next: preguntar al humano y correr: bash .uak/bin/uak merge HACK-057; opcional s
 PR: https://github.com/DylanMCDS/Negosocios/pull/59
 Evidence: npm --prefix web test -- --run src/features/cierre src/features/voz src/features/negocio src/test && npm --prefix web run build && bash .uak/bin/design-lint exit 0 (61 tests); 5 criterios + mensajes por campo; capturas 390/1280 y critic SHIP 73a11e7 · existing tests changed with a human's approval (dylan) · red at f7ccdd9: AssertionError: expected 'Voz' to be 'Gastos' // Object.is equality
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5); reviewer dylan-5 (claude-sonnet-5-5) approve; merged-by dylan-2 (unknown)
-Events: 7
+Events: 8
 Checkpoints: 2
 Sessions: 3
 Last-Checkpoint: 1795905588
