@@ -6,7 +6,7 @@
 - Why: el rechazo pedía conectar groupOrder y el aviso fuera de landing/negocio
 - Failing: -
 - Commands: npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint
-- Next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano)
+- Next: Integrated in main: 8371846414e02326564c3363b7faca34c390578e
 
 ## History
 - 1795907476 | CLAIMED | dylan-1 | claim; next: test rojo de `landing_shows_business_and_client_entries`. | Harness: unknown | Model: unknown
@@ -20,3 +20,4 @@
 - 1795909937 | REVIEW | dylan-5 | review; approve; SHA b9050684f65f11ec047b99effefd23fc462ededc; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795910000 | REVIEW | dylan-1 | checkpoint; next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano) | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795910005 | REVIEW | dylan-1 | handoff; next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano) | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795910083 | INTEGRATED | dylan-1 | merge; smoke and Verify PASS (smoke: full); commit 8371846414e02326564c3363b7faca34c390578e; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
