@@ -269,8 +269,11 @@ export default function Explorar() {
       marker.on("click", () => selectBusiness(p.business_id, marker.getElement() ?? mapEl.current));
       return marker;
     });
-    ref.map.setView([center.lat, center.lng], 15);
-  }, [shown, mapState, center, selectBusiness]);
+  }, [shown, mapState, selectBusiness]);
+  // Recentre only when the centre changes: re-running it with the pins would undo the framing of a selected network.
+  useEffect(() => {
+    if (mapRef.current && mapState !== "failed") mapRef.current.map.setView([center.lat, center.lng], 15);
+  }, [center, mapState]);
   // An ally hidden by the filter or the radius is looked up once without filters.
   useEffect(() => {
     if (askedAll.current || partners.every((x) => x.partner_id in directory)) return;
