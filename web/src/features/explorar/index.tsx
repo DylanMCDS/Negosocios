@@ -65,9 +65,9 @@ function PartnerList({ partners, items, onPick }: { partners: Partner[]; items: 
 const coverIcons = { toldo: Storefront, maiz: Leaf, cafe: Coffee, flores: Flower };
 const coverColors = { toldo: "bg-tint", maiz: "bg-warn", cafe: "bg-tint", flores: "bg-ok" };
 
-function PreviewCard({ business, reputation, trigger, onClose, partners, items, onPick, onBack, startOpen, originId }: {
+function PreviewCard({ business, reputation, trigger, onClose, partners, items, onPick, onBack, startOpen }: {
   business: NetworkProfile; reputation: Reputation | null | undefined; trigger: HTMLElement | null; onClose: () => void;
-  partners: Partner[]; items: NetworkProfile[]; onPick: (id: string, target: HTMLElement) => void; onBack: (() => void) | null; startOpen: boolean; originId: string | null;
+  partners: Partner[]; items: NetworkProfile[]; onPick: (id: string, target: HTMLElement) => void; onBack: (() => void) | null; startOpen: boolean;
 }) {
   const [network, setNetwork] = useState(startOpen);
   const [page, setPage] = useState<Profile | null>(null);
@@ -127,9 +127,8 @@ function PreviewCard({ business, reputation, trigger, onClose, partners, items, 
           <a className="inline-flex min-h-11 items-center font-display text-[length:var(--text-l)] text-accent underline underline-offset-4" href={`#perfil/${encodeURIComponent(business.business_id)}`}>Ver negocio</a>
           {partners.length > 0 && <Button variant="secondary" size="sm" onClick={() => setNetwork(!network)}>{network ? "Ocultar alianzas" : "Ver alianzas"}</Button>}
           {onBack && <Button variant="ghost" size="sm" onClick={onBack}>Volver</Button>}
-          {originId && <a className="inline-flex min-h-11 items-center font-display text-accent underline underline-offset-4" href={`#perfil/${encodeURIComponent(originId)}`}>Volver al perfil</a>}
         </div>
-        {info.demo_data && <p className="text-[length:var(--text-s)] text-ink-2">Datos de ejemplo</p>}
+        {info.demo_data && !(network && partners.length > 0) && <p className="text-[length:var(--text-s)] text-ink-2">Datos de ejemplo</p>}
     </div>
   </div>;
 }
@@ -155,6 +154,7 @@ export default function Explorar() {
   const [mapState, setMapState] = useState<"loading" | "ready" | "failed" | "no-tiles">("loading");
   const [note, setNote] = useState<string | null>(null);
   const mapEl = useRef<HTMLDivElement>(null);
+  const paneEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<{ L: LeafletApi; map: LeafletMap } | null>(null);
   const markers = useRef<Array<{ remove: () => void }>>([]);
   const trigger = useRef<HTMLElement | null>(null);
@@ -167,7 +167,7 @@ export default function Explorar() {
   const selectBusiness = useCallback((id: string, target: HTMLElement | null) => {
     trigger.current = target;
     setSelected(id);
-    if (window.matchMedia?.("(max-width: 767px)").matches) mapEl.current?.scrollIntoView?.({ block: "start" });
+    if (window.matchMedia?.("(max-width: 767px)").matches) (paneEl.current ?? mapEl.current)?.scrollIntoView?.({ block: "start" });
   }, []);
 
   useEffect(() => {
@@ -368,15 +368,17 @@ export default function Explorar() {
           </div>
         }
       >
-        <div className="relative isolate flex flex-col gap-3">
+        <div ref={paneEl} className="flex flex-col gap-3">
           {fromProfile && directory[fromProfile] && (
             <a className="inline-flex min-h-11 items-center gap-2 self-start font-display text-accent underline underline-offset-4" href={`#perfil/${encodeURIComponent(fromProfile)}`}>
               <ArrowLeft size={20} aria-hidden="true" />{`Volver al perfil de ${directory[fromProfile].name}`}
             </a>
           )}
+          <div className="relative isolate">
           <div ref={mapEl} tabIndex={-1} className="h-[60dvh] min-h-96 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-300px)] md:min-h-96" aria-label="Mapa de negocios cercanos" />
           {current && <PreviewCard key={current.business_id} business={current} reputation={reputation[current.business_id]} trigger={trigger.current} onClose={closePreview}
-            partners={partners} items={pool} onPick={pickPartner} onBack={trail.length ? goBack : null} startOpen={current.business_id === fromProfile} originId={fromProfile} />}
+            partners={partners} items={pool} onPick={pickPartner} onBack={trail.length ? goBack : null} startOpen={current.business_id === fromProfile} />}
+          </div>
           {mapState === "failed" && <p className="text-ink-2">El mapa no está disponible: usa la lista.</p>}
           {mapState === "no-tiles" && <p className="text-ink-2">No pudimos cargar el mapa: usa la lista.</p>}
         </div>
