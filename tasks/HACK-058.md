@@ -16,7 +16,7 @@ Next: bash .uak/bin/uak wait HACK-058 --for approve; si rechazan: arreglar, push
 PR: https://github.com/DylanMCDS/Negosocios/pull/58
 Evidence: npm --prefix web test -- --run src/features/cobrar && build && design-lint exit 0 en f3704ff; 7 pruebas con nombre (charge.test.tsx) verdes; design-critic VERDICT: SHIP f3704ff a 390 y 1280 (aviso de cobro parecido visible sin scroll, un solo botón relleno) · red at f7ccdd9: AssertionError: expected '' to be '#cobrar/qr' // Object.is equality
 Participants: author dylan-5 (unknown); author dylan-5 (claude-sonnet-5-5); reviewer dylan-2 (unknown) approve; merged-by dylan-5 (unknown)
-Events: 7
+Events: 8
 Checkpoints: 2
 Sessions: 3
 Last-Checkpoint: 1795905614
