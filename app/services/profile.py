@@ -50,11 +50,23 @@ def _business(conn, business_id):
     return business
 
 
+_TIANGUIS = {"open": "09:00", "close": "15:00"}
+# Rosa is the demo business: a sample page (example prices, no contact data) until the owner edits it.
+ROSA = {"business_id": "rosa", "cover": "toldo", "whatsapp": None,
+        "description": "Tacos de guisado hechos al momento en el tianguis. Precios de ejemplo.",
+        "menu": [{"name": "Taco de guisado", "price_cents": 2500, "featured": True},
+                 {"name": "Taco de pastor", "price_cents": 2200, "featured": False},
+                 {"name": "Taco de suadero", "price_cents": 2200, "featured": False},
+                 {"name": "Gringa", "price_cents": 4500, "featured": False},
+                 {"name": "Agua de horchata", "price_cents": 2000, "featured": False}],
+        "schedule": {"sat": _TIANGUIS, "sun": _TIANGUIS}}
+
+
 def _seed(conn, business):
     """Only actual demo businesses receive fixture data; saved edits always win."""
     if not business["demo_data"]:
         return
-    for record in json.loads(FIXTURE.read_text(encoding="utf-8")):
+    for record in [*json.loads(FIXTURE.read_text(encoding="utf-8")), ROSA]:
         if record["business_id"] == business["id"]:
             body = ProfileUpdate.model_validate({key: record[key] for key in ProfileUpdate.model_fields})
             conn.execute("INSERT INTO public_business_profiles(business_id,profile) VALUES (?,?) "
