@@ -16,7 +16,7 @@ Next: uak wait HACK-066 --for approve; si rechazan: arreglar, push, uak done --n
 PR: https://github.com/DylanMCDS/Negosocios/pull/61
 Evidence: npm --prefix web test -- --run src/features/cobrar && build && design-lint exit 0; 4 tests de voz rojos primero (uak red) y luego verdes; critic SHIP 55e6b0e, capturas 390/1280 en .uak-shots/HACK-066 · red at 9a9b665: AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
 Participants: author dylan-1 (unknown); reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-1 (unknown)
-Events: 6
+Events: 7
 Checkpoints: 2
 Sessions: 2
 Last-Checkpoint: 1795907278
