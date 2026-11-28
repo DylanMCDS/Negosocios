@@ -15,4 +15,4 @@ Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
 Next: capturas 390 y 1280 en .uak-shots/HACK-057/, design-critic SHIP, uak done HACK-057; luego revisar HACK-061 (#349)
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 349
