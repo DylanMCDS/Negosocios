@@ -16,7 +16,7 @@ Next: bash .uak/bin/uak wait HACK-065 --for approve; si approve: uak merge HACK-
 PR: https://github.com/DylanMCDS/Negosocios/pull/62
 Evidence: npm --prefix web test -- --run src/features/perfil src/features/explorar (32 passed) && build && design-lint exit 0; 404 -> 'Este negocio no existe' + enlace Explorar, 500 -> Reintentar; capturas 390/1280; design-critic SHIP be8ad53 · red at 55c5b21: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-2 (unknown); reviewer dylan-1 (claude-sonnet-5-5) approve; merged-by dylan-2 (unknown)
-Events: 6
+Events: 7
 Checkpoints: 2
 Sessions: 2
 Last-Checkpoint: 1795908922
