@@ -1,5 +1,5 @@
 Task: HACK-069
-Events: 8
-Checkpoints: 2
+Events: 9
+Checkpoints: 3
 Sessions: 2
-Last-Checkpoint: 1795909908
+Last-Checkpoint: 1795909986

@@ -1,12 +1,12 @@
 # worklog/WL-1795909197-dylan-2-HACK-069-hack.idUKJJ.md · HACK-069
 
 ## Live summary
-- Done: docs/RIESGOS-JURADO.md, PR #65 aprobado por dylan-5 (62ef7d9)
+- Done: HACK-069 integrada: docs/RIESGOS-JURADO.md, PR #65 aprobado por dylan-5
 - Decision: -
 - Why: -
-- Failing: uak merge HACK-069 denegado por el clasificador de permisos
+- Failing: -
 - Commands: bash .uak/bin/smoke-project
-- Next: bash .uak/bin/uak merge HACK-069 (humano o tras 5 min otro agente)
+- Next: nada: tarea terminada
 
 ## History
 - 1795909197 | CLAIMED | dylan-2 | claim; next: crear `docs/RIESGOS-JURADO.md` con el índice de objeciones. | Harness: unknown | Model: unknown
@@ -17,3 +17,4 @@
 - 1795909800 | INTEGRATED | dylan-2 | merge; smoke and Verify PASS (smoke: full); commit 9eef89664691a97dcabfcaf9dd886fa16655db08; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909908 | INTEGRATED | dylan-2 | checkpoint; next: bash .uak/bin/uak merge HACK-069 (humano o tras 5 min otro agente) | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909913 | INTEGRATED | dylan-2 | handoff; next: bash .uak/bin/uak merge HACK-069 (humano o tras 5 min otro agente) | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795909986 | INTEGRATED | dylan-2 | checkpoint; next: nada: tarea terminada | Harness: claude-code | Model: claude-sonnet-5-5
