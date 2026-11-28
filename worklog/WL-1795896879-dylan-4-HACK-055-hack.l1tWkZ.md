@@ -1,12 +1,12 @@
 # worklog/WL-1795896879-dylan-4-HACK-055-hack.l1tWkZ.md · HACK-055
 
 ## Live summary
-- Done: Verify (tests cupones/pagar/puntos, build, design-lint) exit 0; smoke exit 0; 5 tests nombrados verdes; capturas 390/1280 + design-critic SHIP fdb29ef · red at ffb1b25: exit 1 (no assertion line recognized: the reviewer reads the log)
-- Decision: hook useSavedCoupons en cupones, compartido por puntos y pagar; sólo vista previa del descuento
-- Why: redeem exige orden pendiente con total ya descontado; no se puede reservar sobre un cobro a importe completo
-- Failing: ninguno
+- Done: PR #56 abierto; Verify, smoke y design-critic SHIP verdes
+- Decision: descuento en pagar/puntos es vista previa; el canje real exige cobro nuevo con total descontado
+- Why: redeem sólo acepta cobros pendientes ya con el total descontado
+- Failing: gh pr create falló sin --base main (rama por defecto claims); resuelto
 - Commands: npm --prefix web test -- --run src/features/cupones src/features/pagar src/features/puntos && npm --prefix web run build && bash .uak/bin/design-lint
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/56; run .uak/bin/smoke
+- Next: Wait for review of SHA e502b38
 
 ## History
 - 1795896879 | CLAIMED | dylan-4 | claim; next: Escribir tests rojos del wallet de tokens y QR; contrastar flujo NFC con docs/COUPONS.md antes de implementar autoaplicación | Harness: unknown | Model: unknown
@@ -16,3 +16,4 @@
 - 1795898772 | CLAIMED | dylan-1 | handover; dylan-4 → dylan-1 by Dylan | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795898954 | CLAIMED | dylan-1 | checkpoint; next: capturas 390/1280 en .uak-shots/HACK-055, design-critic SHIP, uak done | Harness: unknown | Model: unknown
 - 1795899128 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/56; evidence: Verify (tests cupones/pagar/puntos, build, design-lint) exit 0; smoke exit 0; 5 tests nombrados verdes; capturas 390/1280 + design-critic SHIP fdb29ef · red at ffb1b25: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
+- 1795899142 | REVIEW | dylan-1 | checkpoint; next: Wait for review of SHA e502b38 | Harness: unknown | Model: unknown
