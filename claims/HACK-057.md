@@ -1,6 +1,6 @@
 # HACK-057
 ID: HACK-057
-State: CLAIMED
+State: REVIEW
 Owner: dylan-2
 Branch: feat/hack-057
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-057
@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/cierre/, web/src/features/voz/, web/src/features/negocio/nav.test.tsx, web/src/test/nav.test.tsx
 Depends: HACK-047
 Verify: `npm --prefix web test -- --run src/features/cierre src/features/voz src/features/negocio src/test && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795904950
-Updated: 1795902250
+Lease-Until: 1795917501
+Updated: 1795903101
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: capturas 390 y 1280 en .uak-shots/HACK-057/, design-critic SHIP, uak done HACK-057; luego revisar HACK-061 (#349)
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/59; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/59
 Evidence: -
 Thread-Read: 349
