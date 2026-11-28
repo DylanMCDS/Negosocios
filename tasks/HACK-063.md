@@ -1,6 +1,6 @@
 # HACK-063
 ID: HACK-063
-State: CLAIMED
+State: REVIEW
 Owner: dylan-2
 Branch: feat/hack-063
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-063
@@ -9,14 +9,14 @@ Priority: P1
 Paths: web/src/features/explorar/, web/src/features/perfil/ProfileView.tsx, web/src/features/perfil/alianzas.test.tsx
 Depends: HACK-051
 Verify: `npm --prefix web test -- --run src/features/explorar src/features/perfil && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795909071
-Updated: 1795906371
+Lease-Until: 1795921164
+Updated: 1795906764
 Task-Base: 9a9b66547f7400af2328e426b1e7874426c59158
-Next: capturas 390/1280 en .uak-shots/HACK-063, design-critic SHIP, uak done; verificar en navegador que tocar aliado desde la lista lateral selecciona (bug real no reproducido en jsdom)
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/60; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/60
+Evidence: npm --prefix web test -- --run src/features/explorar src/features/perfil && build && design-lint exit 0; 4 named tests green; shots 390/1280 + critic SHIP cef0b02 · no red: tests de selección ya pasaban; el de Volver se vio fallar antes de implementar · no red: tests de selección ya pasaban; el de Volver se vio fallar antes de implementar
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 3
+Events: 4
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795906371
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: 9a9b665 Merge pull request #57 fr
 Progress-Head: 9a9b665/4294967295
 Progress-Changed: 1795906247
 Away: 1795906247
+Task-Tip: cef0b024fc98c37d6c26e1d29c76628aa5bd7ff6
