@@ -15,4 +15,4 @@ Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
 Next: Capturas 390/1280, design-critic, uak done (pendiente respuesta sobre NavBar)
 PR: -
 Evidence: -
-Thread-Read: 362
+Thread-Read: 378
