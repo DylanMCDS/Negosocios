@@ -16,7 +16,7 @@ Next: bash .uak/bin/uak merge HACK-063 (lo ejecuta el humano con ! o cualquier a
 PR: https://github.com/DylanMCDS/Negosocios/pull/60
 Evidence: npm --prefix web test -- --run src/features/explorar src/features/perfil && build && design-lint exit 0; 4 named tests green; shots 390/1280 + critic SHIP cef0b02 · no red: tests de selección ya pasaban; el de Volver se vio fallar antes de implementar · no red: tests de selección ya pasaban; el de Volver se vio fallar antes de implementar
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5); reviewer dylan-5 (claude-sonnet-5-5) approve; merged-by dylan-2 (claude-sonnet-5-5)
-Events: 7
+Events: 8
 Checkpoints: 2
 Sessions: 2
 Last-Checkpoint: 1795907310
