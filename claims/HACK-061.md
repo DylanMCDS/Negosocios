@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/db.py, app/services/expenses.py, app/services/orders.py, app/tests/test_concurrency.py
 Depends: HACK-002
 Verify: `uv run pytest -q app/tests`
-Lease-Until: 1795916594
-Updated: 1795902194
+Lease-Until: 1795919645
+Updated: 1795905245
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/57
