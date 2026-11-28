@@ -16,7 +16,7 @@ Next: nada: tarea terminada
 PR: https://github.com/DylanMCDS/Negosocios/pull/65
 Evidence: bash .uak/bin/smoke-project exit 0; docs/RIESGOS-JURADO.md cubre objeciones, 'Lo que todavía no sabemos' y 'Limitaciones conocidas del demo'; cifras externas con enlace y sin verificar; sin cambios de código · no red: docs, sin tests
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5); reviewer dylan-5 (claude-sonnet-5-5) approve; merged-by dylan-2 (claude-sonnet-5-5)
-Events: 9
+Events: 10
 Checkpoints: 3
 Sessions: 2
 Last-Checkpoint: 1795909986
