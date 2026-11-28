@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795902104
+Updated: 1795902168
 AVAILABLE: HACK-059 HACK-060 HACK-062 HACK-063 HACK-064 
 CLAIMED: HACK-057 HACK-058 HACK-061 
 BLOCKED: -
@@ -12,15 +12,15 @@ CANCELLED: -
 Claims (first 24; status --task ID shows detail):
 HACK-057 | CLAIMED | dylan-2 | until 1795904791
 HACK-058 | CLAIMED | dylan-5 | until 1795904804
-HACK-061 | CLAIMED | dylan-1 | until 1795904752
+HACK-061 | CLAIMED | dylan-1 | until 1795904868
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795901227 | plan --amend | dylan/dylan | amended: HACK-057 HACK-058 | Why: scope or criteria fixed before review
 - 1795901233 | plan | dylan/dylan | tasks added: HACK-063 HACK-064 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901776 | HACK-051 | directory de negocios + búsqueda amplia radius_km=25000; perfil solo enlaza a Explorar | Why: dylan-3 rechazó: aliados filtrados, fuera de radio, perfil
 - 1795901795 | HACK-056 | FadeIn como contenedor fijo del overlay Pagado; esqueleto h-40 para que el alto no salte | Why: criterio: sin cambio de alto al llegar datos; fixed dentro
 - 1795901813 | HACK-054 | redeem al confirmar con la clave de idempotencia del cobro; teclado bloqueado tras aplicar | Why: contrato HACK-053: redeem antes de emitir QR
+- 1795902168 | HACK-061 | causa real: dependencia generadora cierra conexion en otro hilo (ProgrammingError) | Why: 500s concurrentes
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
