@@ -28,6 +28,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1795822165	hook-inbox	-	0	-	3000	dylan-3	other
 1795831473	board	-	0	-	1000	-	other
 1795822243	merge	HACK-016	0	-	38000	dylan-1	other
@@ -2310,3 +2311,29 @@
 1795908781	inbox	-	0	-	3000	dylan-1	claude-code
 1795908784	log	HACK-059	2	error	0	dylan-1	claude-code
 1795908785	hook-away	-	0	-	6000	dylan-1	claude-code
+1795908806	hook-next	-	0	-	3000	dylan-1	claude-code
+1795908810	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908832	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908832	hook-pr-sync	HACK-059	0	-	5000	dylan-1	claude-code
+1795908836	hook-status	-	0	-	3000	dylan-1	claude-code
+1795908839	hook-away	-	0	-	5000	dylan-1	claude-code
+1795908853	hook-next	-	0	-	0	dylan-1	claude-code
+1795908854	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908864	inbox	-	0	-	3000	dylan-1	claude-code
+1795908869	status	HACK-059	0	-	3000	dylan-1	claude-code
+1795908867	hook-away	-	0	-	5000	dylan-1	claude-code
+1795908872	inbox	-	0	-	3000	dylan-1	claude-code
+1795908948	board	-	0	-	1000	-	other
+1795908878	inbox	-	0	-	3000	dylan-1	claude-code
+1795908893	msg	-	0	-	6000	dylan-1	claude-code
+1795908898	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908922	checkpoint	HACK-065	0	-	5000	dylan-2	claude-code
+1795908927	handoff	HACK-065	0	-	5000	dylan-2	claude-code
+1795908932	hook-pr-sync	HACK-063	0	-	4000	dylan-2	claude-code
+1795908932	hook-heartbeat	HACK-063	0	-	5000	dylan-2	claude-code
+1795908933	hook-inbox	-	0	-	8000	dylan-2	claude-code
+1795908934	checkpoint	HACK-062	0	-	9000	dylan-5	claude-code
+1795908937	hook-status	-	0	-	6000	dylan-2	claude-code
+1795908935	status	HACK-065	0	-	10000	dylan-2	claude-code
+1795908937	hook-status	-	0	-	8000	dylan-2	claude-code
+1795908943	handoff	HACK-062	0	-	5000	dylan-5	claude-code
