@@ -1,6 +1,6 @@
 # HACK-059
 ID: HACK-059
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-059
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-059
@@ -9,14 +9,14 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910429
-Updated: 1795907729
+Lease-Until: 1795922455
+Updated: 1795908055
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: Capturas 390/1280, design-critic, uak done (pendiente respuesta sobre NavBar)
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/64; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/64
+Evidence: npm --prefix web test -- --run src/features/landing src/features/negocio && build && design-lint exit 0 (27 tests); capturas .uak-shots/HACK-059 390/1280; design-critic SHIP e9caebc. Pendiente fuera de Paths: groupOrder en NavBar (msg #379) · no red: los tests nuevos se corrieron antes del código y fallaron (módulo role y aviso ausentes) pero no se registró uak red
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 3
+Events: 4
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795907729
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: 55c5b21 Merge HACK-066 reviewed b
 Progress-Head: 55c5b21/4294967295
 Progress-Changed: 1795907533
 Away: 1795907533
+Task-Tip: e9caebc602a3db8c9744d6cdc3ffb51c794db2c6

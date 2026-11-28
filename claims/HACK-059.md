@@ -1,6 +1,6 @@
 # HACK-059
 ID: HACK-059
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-059
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-059
@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910429
-Updated: 1795907729
+Lease-Until: 1795922455
+Updated: 1795908055
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: Capturas 390/1280, design-critic, uak done (pendiente respuesta sobre NavBar)
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/64; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/64
 Evidence: -
 Thread-Read: 378
