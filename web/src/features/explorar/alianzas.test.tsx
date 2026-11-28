@@ -160,4 +160,64 @@ describe("Red de alianzas", () => {
     await open(/Tacos de Doña Rosa/);
     await waitFor(() => expect(leaflet.lines.length).toBeGreaterThan(0));
   });
+  describe("desde el perfil (HACK-063)", () => {
+    const far = () => vi.mocked(fetch).mockImplementation(async (url: unknown) => {
+      const u = String(url);
+      const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+      if (u.startsWith("/api/alliances?business_id=rosa")) return json([alliance("active")]);
+      if (u.startsWith("/api/alliances")) return json([]);
+      if (u.includes("/reputation") || u.startsWith("/api/profile/")) return json({ detail: "no" }, 404);
+      return json(Number(new URL(u, "http://x").searchParams.get("radius_km")) > 5 ? network : [network[0]]);
+    });
+    afterEach(() => { window.location.hash = ""; });
+
+    it("alliance_network_has_visible_back_button", async () => {
+      window.location.hash = "#explorar/rosa";
+      render(<Explorar />);
+      const dialog = await screen.findByRole("dialog", { name: /Vista previa de Tacos de Doña Rosa/ });
+      const back = await screen.findByRole("link", { name: "Volver al perfil de Tacos de Doña Rosa" });
+      expect(back).toHaveAttribute("href", "#perfil/rosa");
+      expect(back).toBeVisible();
+      await userEvent.click(await within(dialog).findByRole("button", { name: /Fonda Lupita/ }));
+      expect(await screen.findByRole("link", { name: "Volver al perfil de Tacos de Doña Rosa" })).toBeVisible();
+    });
+
+    it("tapping_partner_selects_the_partner_not_the_origin", async () => {
+      window.location.hash = "#explorar/rosa";
+      render(<Explorar />);
+      const dialog = await screen.findByRole("dialog", { name: /Vista previa de Tacos de Doña Rosa/ });
+      await userEvent.click(await within(dialog).findByRole("button", { name: /Fonda Lupita/ }));
+      const next = await screen.findByRole("dialog", { name: /Vista previa de Fonda Lupita/ });
+      expect(within(next).queryByText("Red de Tacos de Doña Rosa")).not.toBeInTheDocument();
+      expect(within(next).queryByText("Red de Fonda Lupita")).not.toBeInTheDocument();
+      expect(within(next).getByRole("heading", { name: "Fonda Lupita" })).toBeInTheDocument();
+    });
+
+    it("far_partner_marker_and_card_visible_after_selecting", async () => {
+      far();
+      window.location.hash = "#explorar/rosa";
+      render(<Explorar />);
+      const dialog = await screen.findByRole("dialog", { name: /Vista previa de Tacos de Doña Rosa/ });
+      const partner = await within(dialog).findByRole("button", { name: /Fonda Lupita/ });
+      await waitFor(() => expect(partner).toBeEnabled());
+      leaflet.pins = [];
+      await userEvent.click(partner);
+      expect(await screen.findByRole("dialog", { name: /Vista previa de Fonda Lupita/ })).toBeVisible();
+      await waitFor(() => expect(leaflet.pins).toContain("Fonda Lupita"));
+    });
+
+    it("back_returns_to_origin_profile", async () => {
+      far();
+      window.location.hash = "#explorar/rosa";
+      render(<Explorar />);
+      const dialog = await screen.findByRole("dialog", { name: /Vista previa de Tacos de Doña Rosa/ });
+      const partner = await within(dialog).findByRole("button", { name: /Fonda Lupita/ });
+      await waitFor(() => expect(partner).toBeEnabled());
+      await userEvent.click(partner);
+      await screen.findByRole("dialog", { name: /Vista previa de Fonda Lupita/ });
+      await userEvent.click(screen.getByRole("button", { name: "Volver" }));
+      expect(await screen.findByRole("dialog", { name: /Vista previa de Tacos de Doña Rosa/ })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Volver al perfil de Tacos de Doña Rosa" })).toHaveAttribute("href", "#perfil/rosa");
+    });
+  });
 });
