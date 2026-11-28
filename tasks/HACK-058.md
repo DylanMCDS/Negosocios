@@ -1,6 +1,6 @@
 # HACK-058
 ID: HACK-058
-State: CLAIMED
+State: REVIEW
 Owner: dylan-5
 Branch: feat/hack-058
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-058
@@ -9,14 +9,15 @@ Priority: P1
 Paths: web/src/features/cobrar/
 Depends: HACK-052
 Verify: `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795904919
-Updated: 1795902219
+Lease-Until: 1795916792
+Updated: 1795902392
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: design-critic (390/1280, reduced motion) → .uak-shots/HACK-058/critic.txt; gh pr create; uak done HACK-058 --pr URL --evidence ...
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/58; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/58
+Evidence: npm --prefix web test -- --run src/features/cobrar && build && design-lint exit 0 en f3704ff; 7 pruebas con nombre (charge.test.tsx) verdes; design-critic VERDICT: SHIP f3704ff a 390 y 1280 (aviso de cobro parecido visible sin scroll, un solo botón relleno) · red at f7ccdd9: AssertionError: expected '' to be '#cobrar/qr' // Object.is equality
 Participants: author dylan-5 (unknown)
-Events: 2
+Events: 3
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795902219
+Task-Tip: f3704ff5dcd5f09f505fb508a435738f4415ed42
