@@ -208,3 +208,16 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Next step:** test rojo de `landing_shows_business_and_client_entries`.
 
 
+## HACK-064 · Accesibilidad: todos los controles con nombre en todos los estados
+
+- **Type:** fix
+- **Priority:** P2
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5 · informe QA con contexto 2026-11-28 (R2-6): "varios botones no tienen nombre accesible"; el estado inicial de las 12 pantallas ya está limpio (comprobado con Playwright a 390 px), así que los controles sin nombre están en otros estados. Corrección tras revisar el código: los controles que el QA llamó \"sin nombre\" sí tienen `aria-label` (Borrar, Menos partes, Más partes, Cerrar vista previa); los marcó por no tener texto visible. No adoptar \"Sumar $1/Restar $1\" para Dividir: esos botones cambian el número de partes. La tarea queda como auditoría de nombres en estados con datos y nombres más descriptivos, sólo si sobra tiempo
+- **Depends on:** HACK-057, HACK-058, HACK-063
+- **Paths:** web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/cupones/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Enmienda humana de Dylan 2026-11-28: `explorar/` sale de los Paths para que HACK-067 pueda trabajar en paralelo (el botón "Cerrar vista previa" ya tiene nombre accesible)., Se recorren estas pantallas en sus estados con datos: Cobrar con el QR abierto, Dividir con partes y carrusel, Puntos con la lista y el formulario, Mis cupones con un cupón y la hoja "Más" del menú., Todo botón, enlace, campo y marcador interactivo tiene nombre accesible (texto, `aria-label` o etiqueta), sin nombres genéricos como "button" o "Marker"., Una prueba automática recorre esos estados y **falla** si encuentra un control interactivo visible sin nombre., El foco con teclado es visible en todos los controles y el orden del tabulador es lógico., Sin dependencias nuevas (no `axe-core`: la verificación se escribe con consultas del propio testing-library)., Recipe: list · Hero: la lista de controles de la pantalla revisada., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, cupones_and_more_sheet_controls_have_names
+- **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.
