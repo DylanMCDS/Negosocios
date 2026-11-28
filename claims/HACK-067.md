@@ -1,0 +1,18 @@
+# HACK-067
+ID: HACK-067
+State: CLAIMED
+Owner: dylan-2
+Branch: feat/hack-067
+Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-067
+Worklog: worklog/WL-1795910226-dylan-2-HACK-067-hack.VCEfS4.md
+Priority: P2
+Paths: web/src/features/explorar/
+Depends: HACK-063
+Verify: `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
+Lease-Until: 1795912926
+Updated: 1795910226
+Task-Base: 8371846414e02326564c3363b7faca34c390578e
+Next: test rojo de `nearby_businesses_are_grouped_with_count`.
+PR: -
+Evidence: -
+Thread-Read: 0
