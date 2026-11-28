@@ -126,7 +126,7 @@ function PreviewCard({ business, reputation, trigger, onClose, partners, items, 
         <div className="flex flex-wrap items-center gap-x-4">
           <a className="inline-flex min-h-11 items-center font-display text-[length:var(--text-l)] text-accent underline underline-offset-4" href={`#perfil/${encodeURIComponent(business.business_id)}`}>Ver negocio</a>
           {partners.length > 0 && <Button variant="secondary" size="sm" onClick={() => setNetwork(!network)}>{network ? "Ocultar alianzas" : "Ver alianzas"}</Button>}
-          {onBack && <Button variant="ghost" size="sm" onClick={onBack}>Volver</Button>}
+          {onBack && <Button variant="secondary" size="sm" onClick={onBack}>Volver</Button>}
         </div>
         {info.demo_data && !(network && partners.length > 0) && <p className="text-[length:var(--text-s)] text-ink-2">Datos de ejemplo</p>}
     </div>
@@ -303,7 +303,7 @@ export default function Explorar() {
     const points = pool.filter((p) => ids.includes(p.business_id)).map((p) => [p.lat, p.lng] as [number, number]);
     if (points.length > 1) {
       const wide = window.matchMedia?.("(min-width: 768px)").matches;
-      (ref.map as unknown as { fitBounds?: (b: unknown, o: unknown) => void }).fitBounds?.(points, { paddingTopLeft: [wide ? 420 : 40, 40], paddingBottomRight: [40, wide ? 40 : 300], maxZoom: 16 });
+      (ref.map as unknown as { fitBounds?: (b: unknown, o: unknown) => void }).fitBounds?.(points, { paddingTopLeft: [wide ? 460 : 40, 40], paddingBottomRight: [40, wide ? 40 : 300], maxZoom: 16 });
     }
     lines.current = partners.flatMap((partner) => {
       const to = pool.find((p) => p.business_id === partner.partner_id);
