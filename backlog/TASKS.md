@@ -652,3 +652,72 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, explorar_card_and_map_controls_have_names, cupones_and_more_sheet_controls_have_names
 - **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/explorar src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.
+## HACK-065 · Perfil inexistente: "Este negocio no existe" en vez de un error de red
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 20 min
+- **Rubric / Spec:** C5, C4 · informe QA 2026-11-28 (R2-8): `#perfil/noexiste` dice "No pudimos cargar este negocio…" como si fuera un error de red
+- **Depends on:** HACK-063
+- **Paths:** web/src/features/perfil/, web/src/features/explorar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Un negocio que no existe (respuesta 404 de `GET /api/profile/<id>`) muestra **"Este negocio no existe"** con un enlace a Explorar; un fallo de red u otro error del servidor sigue diciendo "No pudimos cargar este negocio. Revisa tu conexión." con **Reintentar**., La app no se rompe y el menú sigue funcionando en ambos casos., Recipe: detail · Hero: el mensaje de error., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** missing_business_shows_does_not_exist_message, network_error_keeps_retry_message, missing_business_links_to_explorar
+- **Verify:** `npm --prefix web test -- --run src/features/perfil src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `missing_business_shows_does_not_exist_message`.
+
+## HACK-066 · Aviso de voz "Recibiste $X" cuando se confirma un pago
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 45 min
+- **Rubric / Spec:** C2, C5 · informe QA y de innovación 2026-11-28 (idea 1, tipo Soundbox de Paytm pero sin aparato): quita el miedo de "¿ya me pagaron?"; IDEA.md ya promete que el teléfono del comerciante "suena" al pagar
+- **Depends on:** HACK-058
+- **Paths:** web/src/features/cobrar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Al pasar un cobro a "Pagado" en Cobrar, además del sonido y la vibración actuales, el navegador dice en voz alta **"Recibiste 100 pesos"** (importe real, con pesos y centavos: "Recibiste treinta y cinco pesos con cincuenta centavos") con `speechSynthesis`, voz en español de México si existe y en español si no., Un interruptor visible **"Aviso de voz"** (activado por defecto) permite silenciarlo y se recuerda en el navegador., Si el navegador no tiene `speechSynthesis` o la voz falla, no hay error ni pantalla rota: queda el sonido actual., Se dice una sola vez por cobro, aunque la pantalla se vuelva a renderizar., Sin dependencias nuevas ni envío de datos a terceros., Recipe: detail · Hero: la pantalla "Pagado"., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** paid_order_speaks_received_amount_once, voice_toggle_mutes_and_persists, missing_speech_synthesis_does_not_break_paid_screen, amount_is_spoken_in_pesos_and_centavos
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `paid_order_speaks_received_amount_once` con `speechSynthesis` simulado.
+
+## HACK-067 · Explorar: agrupar los pines que se encimen, sin dependencias nuevas
+
+- **Type:** feature
+- **Priority:** P2
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5, C2 · informe QA 2026-11-28 (H8, R2-11): "muchos pines encimados en un punto"; sólo si sobra tiempo
+- **Depends on:** HACK-063
+- **Paths:** web/src/features/explorar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Con el zoom inicial, los negocios muy cercanos se agrupan en un círculo con el número de negocios; al tocarlo, el mapa acerca hasta separarlos; al acercar lo suficiente se ven los pines individuales., El agrupamiento se calcula con una cuadrícula según el nivel de zoom, sin agregar librerías (no `leaflet.markercluster`: tocaría `package.json` y su lockfile)., Un negocio seleccionado o con la tarjeta abierta nunca queda oculto dentro de un grupo., Los filtros y la tarjeta de vista previa siguen funcionando igual a 390 y 1280., Recipe: map · Hero: el mapa con grupos., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** nearby_businesses_are_grouped_with_count, tapping_group_zooms_in, selected_business_is_never_hidden_in_group, filters_still_apply_to_groups
+- **Verify:** `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `nearby_businesses_are_grouped_with_count`.
+
+## HACK-068 · Cierre: recomendaciones marcadas como ejemplo y simulador plegado
+
+- **Type:** fix
+- **Priority:** P2
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5 · informe QA 2026-11-28 (H10, H11): los datos de ejemplo se mezclan con acciones reales (Confirmar/Descartar) y el simulador de 4 pasos estorba a quien sólo quiere cerrar el día; sólo si sobra tiempo
+- **Depends on:** HACK-057
+- **Paths:** web/src/features/cierre/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Las Recomendaciones con datos de ejemplo llevan la marca visible **"Datos de ejemplo"** en cada tarjeta, y sus botones Confirmar/Descartar dicen qué afectan ("Confirmar recordatorio")., El simulador de promoción aparece **plegado** por defecto bajo un título "Simular una promoción" y se abre al tocarlo, sin cambiar su lógica., El cierre del día (ventas, gastos, utilidad, pendientes) queda primero y completo sin hacer scroll en 390 px hasta la utilidad., Recipe: list · Hero: la utilidad estimada., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** recommendations_show_sample_data_mark, simulator_is_collapsed_by_default, simulator_opens_and_still_calculates
+- **Verify:** `npm --prefix web test -- --run src/features/cierre && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `simulator_is_collapsed_by_default`.
+
+## HACK-069 · Documento para el jurado: riesgos, objeciones y respuestas (cifras sin verificar)
+
+- **Type:** docs
+- **Priority:** P1
+- **Estimate:** 40 min
+- **Rubric / Spec:** C1, C3, C6 · informe de ataque y defensa 2026-11-28: preguntas que un jurado o inversionista haría; AGENTS.md prohíbe inventar cifras, así que cada dato externo va marcado
+- **Depends on:** HACK-016
+- **Paths:** docs/RIESGOS-JURADO.md
+- **Freeze-Allowed:** yes
+- **Acceptance:** `docs/RIESGOS-JURADO.md` lista las objeciones del informe con su respuesta: quién paga y por qué (CoDi no cobra comisión; ingresos posibles por visibilidad, página/menú o paquete de aliados y cupones, nunca por el QR), medio de pago poco usado, huevo y gallina de comercios y clientes, usuarios informales y rastro bancario, regulación (certificación ante Banxico, CoDi para persona física, LFPDPPP), diez minutos de vigencia, cupones en el navegador (el token vive ahí; la verdad está en el servidor) y demo compartido., Cada cifra o afirmación externa lleva su enlace **y la etiqueta "sin verificar"** salvo que alguien la verifique; ninguna se presenta como dato propio ni se usa en la demo sin verificar., Una sección "Lo que todavía no sabemos" con las preguntas abiertas para Dylan: persona física con CoDi, certificación, modelo de ingresos, piloto de 8 a 15 puestos de un barrio., Una sección "Limitaciones conocidas del demo" honesta: base que se reinicia en cada despliegue, datos compartidos entre visitantes, Render gratuito que se duerme ~1 minuto., Sin cambios de código., Recipe: n/a · Hero: n/a.
+- **Tests:** none
+- **Verify:** `bash .uak/bin/smoke-project`
+- **Next step:** crear `docs/RIESGOS-JURADO.md` con el índice de objeciones.
