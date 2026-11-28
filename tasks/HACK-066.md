@@ -1,6 +1,6 @@
 # HACK-066
 ID: HACK-066
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-066
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-066
@@ -9,14 +9,15 @@ Priority: P1
 Paths: web/src/features/cobrar/
 Depends: HACK-058
 Verify: `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795909243
-Updated: 1795906543
+Lease-Until: 1795921150
+Updated: 1795906750
 Task-Base: 9a9b66547f7400af2328e426b1e7874426c59158
-Next: capturas 390/1280 en .uak-shots/HACK-066, design-critic, uak done
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/61; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/61
+Evidence: npm --prefix web test -- --run src/features/cobrar && build && design-lint exit 0; 4 tests de voz rojos primero (uak red) y luego verdes; critic SHIP 55e6b0e, capturas 390/1280 en .uak-shots/HACK-066 · red at 9a9b665: AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
 Participants: author dylan-1 (unknown)
-Events: 2
+Events: 3
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795906543
+Task-Tip: 55e6b0ec69a232564adf2fc2d7057a32ff981c14

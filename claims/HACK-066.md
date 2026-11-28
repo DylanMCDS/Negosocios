@@ -1,6 +1,6 @@
 # HACK-066
 ID: HACK-066
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-066
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-066
@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/cobrar/
 Depends: HACK-058
 Verify: `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795909243
-Updated: 1795906543
+Lease-Until: 1795921150
+Updated: 1795906750
 Task-Base: 9a9b66547f7400af2328e426b1e7874426c59158
-Next: capturas 390/1280 en .uak-shots/HACK-066, design-critic, uak done
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/61; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/61
 Evidence: -
 Thread-Read: 0
