@@ -41,9 +41,11 @@ export default function Cierre() {
       <PageHeader title="Cierre del día" lead="Cobros con CoDi y gastos de hoy" action={demo ? <DataBadge /> : undefined} />
       <PageLayout
         aside={
-          <details className="rounded-xl border border-hairline p-4">
-            <summary className="min-h-14 cursor-pointer font-display">Simular una promoción</summary>
-            <PromoSimulator />
+          <details className="rounded-xl border border-hairline">
+            <summary className="flex min-h-14 cursor-pointer items-center px-4 font-display">Simular una promoción</summary>
+            <div className="p-4 pt-0">
+              <PromoSimulator />
+            </div>
           </details>
         }
       >

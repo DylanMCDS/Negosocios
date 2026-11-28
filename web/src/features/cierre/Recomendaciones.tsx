@@ -62,7 +62,7 @@ export default function Recomendaciones({ businessId }: { businessId: string }) 
   return (
     <>
       <section className="flex flex-col gap-2">
-        <SectionHeader title="Recomendaciones" size="sm" action={data.demo_data ? <DataBadge /> : undefined} />
+        <SectionHeader title="Recomendaciones" size="sm" />
         <ul className="flex flex-col divide-y divide-hairline">
           {data.recommendations.map((r) => (
             <li key={`${r.kind}-${r.key ?? r.text}`} className="flex flex-col gap-2 py-3">
