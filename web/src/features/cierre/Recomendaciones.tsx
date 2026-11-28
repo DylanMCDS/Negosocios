@@ -70,13 +70,14 @@ export default function Recomendaciones({ businessId }: { businessId: string }) 
                 <Lightbulb size={24} aria-hidden="true" className="mt-0.5 shrink-0" />
                 {r.text}
               </p>
+              {data.demo_data && <div><DataBadge /></div>}
               {r.missing_data.length > 0 && (
                 <p className="text-[length:var(--text-s)] text-ink-2">{`Faltan: ${r.missing_data.join(", ")}`}</p>
               )}
               {r.kind === "recurring_proposal" && r.key && (
                 <div className="flex gap-2">
-                  <Button size="sm" variant={r.key === firstKey ? "primary" : "secondary"} onClick={() => decide(r.key!, "confirm")}>Confirmar</Button>
-                  <Button size="sm" variant="ghost" onClick={() => decide(r.key!, "dismiss")}>Descartar</Button>
+                  <Button size="sm" variant={r.key === firstKey ? "primary" : "secondary"} onClick={() => decide(r.key!, "confirm")}>Confirmar recordatorio</Button>
+                  <Button size="sm" variant="ghost" onClick={() => decide(r.key!, "dismiss")}>Descartar recordatorio</Button>
                 </div>
               )}
             </li>

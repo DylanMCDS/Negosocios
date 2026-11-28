@@ -104,3 +104,15 @@ describe("Cierre con recomendaciones", () => {
     expect(calls.some((c) => c.url.startsWith("/api/recommendations?business_id="))).toBe(true);
   });
 });
+
+describe("Marca en cada tarjeta", () => {
+  it("recommendations_show_sample_data_mark", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ ...before, demo_data: true }), { status: 200 })));
+    render(<Recomendaciones businessId="rosa" />);
+    await screen.findByText(/reserva \$240 diarios/);
+    const items = screen.getAllByRole("listitem").filter((li) => /reserva|subió/.test(li.textContent ?? ""));
+    expect(items.length).toBeGreaterThan(0);
+    for (const li of items) expect(li.textContent).toMatch(/Datos de ejemplo/);
+    expect(screen.getByRole("button", { name: "Confirmar recordatorio" })).toBeInTheDocument();
+  });
+});

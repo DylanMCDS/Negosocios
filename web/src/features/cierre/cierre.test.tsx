@@ -98,3 +98,30 @@ describe("Negocio del cierre", () => {
     expect(calls[0].url).toBe("/api/closing/today?business_id=rosa");
   });
 });
+
+describe("Simulador plegado", () => {
+  it("simulator_is_collapsed_by_default", async () => {
+    mockApi(closing);
+    const { container } = render(<Cierre />);
+    await screen.findByText("Utilidad estimada");
+    expect(screen.getByText("Simular una promoción")).toBeInTheDocument();
+    const d = container.querySelector("details");
+    expect(d).not.toBeNull();
+    expect(d!.open).toBe(false);
+  });
+
+  it("simulator_opens_and_still_calculates", async () => {
+    const calls = mockApi(closing);
+    const { container } = render(<Cierre />);
+    await screen.findByText("Utilidad estimada");
+    await userEvent.click(screen.getByText("Simular una promoción"));
+    expect(container.querySelector("details")!.open).toBe(true);
+    await userEvent.type(screen.getByLabelText("Precio"), "100");
+    await userEvent.type(screen.getByLabelText("Costo"), "60");
+    await userEvent.type(screen.getByLabelText("Ganancia mínima"), "30");
+    await userEvent.type(screen.getByLabelText("Presupuesto"), "100");
+    await userEvent.click(screen.getByRole("button", { name: "Calcular" }));
+    expect(await screen.findByText("Puedes dar hasta 10 % de descuento")).toBeInTheDocument();
+    expect(calls.some((c) => c.url === "/api/campaigns/simulate")).toBe(true);
+  });
+});
