@@ -543,3 +543,58 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** cierre_loading_shows_skeleton_not_text, cobrar_pagado_overlay_uses_fade_in, dividir_cuenta_completa_uses_fade_in, reduced_motion_removes_translate_in_these_screens
 - **Verify:** `npm --prefix web test -- --run src/features/cierre src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `cierre_loading_shows_skeleton_not_text`.
+## HACK-057 · Gastos: "Agregar gasto" siempre visible en Cierre y la pantalla de dictado se llama "Gastos"
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 40 min
+- **Rubric / Spec:** C5, C4 · informe QA sin contexto 2026-11-28: "Registrar un gasto se logró, pero solo por Voz"; "dejar siempre visible Agregar gasto en Cierre y renombrar Voz como Gastos por voz"
+- **Depends on:** HACK-047
+- **Paths:** web/src/features/cierre/, web/src/features/voz/, web/src/features/negocio/nav.test.tsx, web/src/test/nav.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** Hoy "Agregar gasto" sólo aparece dentro del aviso "Faltan tus gastos": en cuanto hay un gasto, ya no hay forma de agregar otro desde Cierre. Debe haber un botón **Agregar gasto** y un enlace **Dictar gasto** **siempre visibles** en la sección de gastos de Cierre, con o sin aviso., El aviso "Faltan tus gastos" se conserva y sigue llevando a las mismas acciones., La entrada del menú que hoy dice "Voz" pasa a decir **Gastos** y el título de la pantalla a **Gastos por voz**; en móvil la etiqueta cabe sin recortarse; el orden del menú no cambia., La ruta `#voz` sigue funcionando (no se rompen enlaces ni el botón "Ver en Cierre")., Las pruebas del menú que nombran "Voz" se actualizan a "Gastos" (cambio autorizado de pruebas existentes por Dylan)., Recipe: form · Hero: el importe del gasto., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** add_expense_button_visible_even_with_expenses, dictate_expense_link_always_visible, nav_label_is_gastos_and_title_is_gastos_por_voz, voz_route_still_works
+- **Verify:** `npm --prefix web test -- --run src/features/cierre src/features/voz src/features/negocio src/test && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `add_expense_button_visible_even_with_expenses`.
+
+## HACK-058 · Cobrar: respuesta inmediata al pulsar "Cobrar" y sin cobros duplicados
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5, C4 · informe QA sin contexto 2026-11-28: "dar retroalimentación al pulsar Cobrar para evitar cobros duplicados" (quedaron 2 cobros de $1 pendientes)
+- **Depends on:** HACK-052
+- **Paths:** web/src/features/cobrar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Cuando **Cobrar** está deshabilitado (sin importe, importe en cero o importe inválido), un texto visible debajo explica por qué ("Escribe un importe para cobrar"), en lugar de dejar el botón apagado sin motivo (hallazgo del informe QA)., Al pulsar **Cobrar** el botón se desactiva en el mismo instante y muestra **"Creando tu cobro…"** (con indicador), de modo que un segundo toque no crea otro cobro., Un doble toque o un reintento por red lenta reutiliza la misma clave de idempotencia y produce **un solo cobro**., Si falla, el botón vuelve a estar activo con el mensaje de error actual y sin perder el importe tecleado., Si ya hay un cobro pendiente del mismo importe en el mismo puesto creado en los últimos 60 s, antes de crear otro se avisa "Ya tienes un cobro de $X pendiente: ¿abrirlo o crear otro?"., Con `prefers-reduced-motion` el indicador no se anima con desplazamiento., Recipe: form · Hero: el botón Cobrar y su estado., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** disabled_cobrar_explains_why, cobrar_button_disables_and_shows_creating_text, double_tap_creates_single_order, failure_reenables_button_and_keeps_amount, similar_recent_pending_order_asks_before_creating_another
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `double_tap_creates_single_order`.
+
+## HACK-059 · Inicio y roles: que quede claro si eres negocio o cliente y cómo entrar a tu propio negocio
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5, C4, C2 · informe QA sin contexto 2026-11-28: "explicar los roles y cómo entrar a tu propio negocio"; "la app abre directo en el negocio demo, no hay bienvenida y los roles de cliente y negocio comparten un solo menú"
+- **Depends on:** HACK-040
+- **Paths:** web/src/features/landing/, web/src/features/negocio/
+- **Freeze-Allowed:** yes
+- **Acceptance:** La portada tiene dos entradas claras y con el mismo peso: **Soy negocio** (cobrar, ver cuánto ganaste, gastos, aliados) y **Soy cliente** (encontrar dónde pagar, ver menús, mis cupones, dividir la cuenta). Cada una explica en una línea qué se puede hacer y lleva a su primera pantalla (`#cobrar` o `#explorar`)., **Entrar a mi negocio:** quien ya tiene negocio lo elige en "Mis puestos"; quien no, ve **Crear mi negocio** con nombre, giro y zona. El puesto activo se muestra siempre y se puede cambiar., El menú muestra primero los grupos del rol elegido (negocio o cliente) sin ocultar el otro; el rol se recuerda en el navegador., La primera vez se ve una guía de 3 pasos para el negocio (crear cobro, mostrar QR, ver el cierre) y una de 2 pasos para el cliente (encontrar negocio, pagar), que se puede cerrar y no vuelve a salir., Sin cuentas ni registro: nada se pide fuera de lo ya existente., Recipe: landing · Hero: las dos entradas Soy negocio / Soy cliente., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** landing_shows_business_and_client_entries, business_entry_goes_to_cobrar_and_client_entry_to_explorar, create_business_flow_from_landing, role_is_remembered_and_orders_menu_groups, first_time_guide_dismisses_and_stays_dismissed
+- **Verify:** `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `landing_shows_business_and_client_entries`.
+
+## HACK-060 · Perfil de ejemplo para Doña Rosa (descripción y menú con precios)
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5, C4 · informe QA sin contexto 2026-11-28: "su menú no se pudo ver porque Rosa no tiene uno publicado"; Rosa es el negocio de la demo
+- **Depends on:** HACK-046
+- **Paths:** app/fixtures/population/profiles.json, app/services/profile.py, app/tests/test_profile_rosa.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** `GET /api/profile/rosa` devuelve una descripción corta, portada, menú de tacos con precios (4 a 6 productos, uno destacado) y horario de tianguis, marcado `demo_data: true`, sin WhatsApp ni CLABE ni dirección exacta., Sólo se crea cuando el perfil de Rosa está vacío: **nunca pisa lo que el dueño editó** en Mi página, y es idempotente al reiniciar., Los 36 perfiles de la red no cambian., Los precios son de ejemplo (sin costos internos)., Recipe: detail · Hero: portada con el nombre del negocio., Captura de `#perfil/rosa` a 390 y 1280; design-critic SHIP.
+- **Tests:** rosa_profile_has_menu_and_description, rosa_profile_never_overwrites_owner_edits, rosa_profile_is_idempotent, rosa_profile_never_exposes_clabe
+- **Verify:** `uv run pytest -q app/tests/test_profile_rosa.py app/tests/test_profile.py`
+- **Next step:** test rojo de `rosa_profile_has_menu_and_description`.
