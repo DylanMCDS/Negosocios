@@ -9,8 +9,8 @@ Priority: P2
 Paths: web/src/features/cierre/
 Depends: HACK-057
 Verify: `npm --prefix web test -- --run src/features/cierre && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795912000
-Updated: 1795909300
+Lease-Until: 1795912052
+Updated: 1795909352
 Task-Base: 247556201022896929f136756bbdb0c8ebbc0c83
 Next: test rojo de `simulator_is_collapsed_by_default`.
 PR: -

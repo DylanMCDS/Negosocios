@@ -10,3 +10,4 @@
 
 ## History
 - 1795909300 | CLAIMED | dylan-5 | claim; next: test rojo de `simulator_is_collapsed_by_default`. | Harness: unknown | Model: unknown
+- 1795909352 | CLAIMED | dylan-5 | heartbeat; lease until 1795912052 | Harness: claude-code | Model: claude-sonnet-5-5
