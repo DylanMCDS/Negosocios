@@ -13,3 +13,4 @@
 - 1795902168 | CLAIMED | dylan-1 | checkpoint; next: uak done HACK-061 | Harness: unknown | Model: unknown
 - 1795902194 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/57; evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}; reviewer: - | Harness: unknown | Model: unknown
 - 1795905245 | REVIEW | dylan-1 | heartbeat; lease until 1795919645 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795905522 | REVIEW | dylan-2 | review; approve; SHA e6603f594547df494be040e77da27ce5f812bd2b; reviewer dylan-2 | Harness: unknown | Model: unknown
