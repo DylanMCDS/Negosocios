@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795901227
+Updated: 1795901233
 AVAILABLE: HACK-057 HACK-058 HACK-059 HACK-060 HACK-061 HACK-062 
 CLAIMED: -
 BLOCKED: -
@@ -13,11 +13,11 @@ Claims (first 24; status --task ID shows detail):
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795898954 | HACK-055 | hook useSavedCoupons en cupones, compartido por puntos y pagar; sólo vista previa del descuento | Why: redeem exige orden pendiente con total ya desconta
 - 1795899142 | HACK-055 | descuento en pagar/puntos es vista previa; el canje real exige cobro nuevo con total descontado | Why: redeem sólo acepta cobros pendientes ya con el tot
 - 1795899950 | plan | dylan/dylan | tasks added: HACK-057 HACK-058 HACK-059 HACK-060 | Why: backlog without PR (Plan-Channel: claims)
 - 1795900819 | plan | dylan/dylan | tasks added: HACK-061 HACK-062 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901227 | plan --amend | dylan/dylan | amended: HACK-057 HACK-058 | Why: scope or criteria fixed before review
+- 1795901233 | plan | dylan/dylan | tasks added: HACK-063 HACK-064 | Why: backlog without PR (Plan-Channel: claims)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

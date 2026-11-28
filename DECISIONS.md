@@ -114,3 +114,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795899950 | plan | dylan/dylan | tasks added: HACK-057 HACK-058 HACK-059 HACK-060 | Why: backlog without PR (Plan-Channel: claims)
 - 1795900819 | plan | dylan/dylan | tasks added: HACK-061 HACK-062 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901227 | plan --amend | dylan/dylan | amended: HACK-057 HACK-058 | Why: scope or criteria fixed before review
+- 1795901233 | plan | dylan/dylan | tasks added: HACK-063 HACK-064 | Why: backlog without PR (Plan-Channel: claims)

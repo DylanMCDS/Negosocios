@@ -625,3 +625,30 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** aliados_loading_renders_skeleton_with_final_height, aliados_list_does_not_shift_content_below
 - **Verify:** `npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `aliados_loading_renders_skeleton_with_final_height`.
+## HACK-063 · Ver alianzas: "Volver" real y que al tocar un aliado se seleccione ese aliado
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 40 min
+- **Rubric / Spec:** C5, C2 · informe QA con contexto 2026-11-28 (R2-1): "Fonda no aparece y no hay Volver"; comprobado en producción: la red del perfil lista a Fonda, no ofrece ningún Volver y al tocar a Fonda se llega a `#explorar/rosa` (el negocio de origen) y no a Fonda
+- **Depends on:** HACK-051
+- **Paths:** web/src/features/explorar/, web/src/features/perfil/ProfileView.tsx, web/src/features/perfil/alianzas.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** La red de alianzas del perfil y la vista de Explorar abierta desde ella muestran un botón **Volver** visible que regresa a donde se estaba (el perfil de origen o la lista), sin perder el scroll., Tocar un aliado lo **selecciona a él** (`#explorar/<id del aliado>`): su marcador y su tarjeta de vista previa se ven, incluso si está fuera del radio inicial de 5 km (por ejemplo Fonda a 18.7 km)., Todo aliado que aparece en la red aparece también en el mapa al seleccionarlo, a 390 y 1280., Desde el aliado se puede seguir su propia red y volver paso a paso., Recipe: map · Hero: la red de alianzas del negocio., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** alliance_network_has_visible_back_button, tapping_partner_selects_the_partner_not_the_origin, far_partner_marker_and_card_visible_after_selecting, back_returns_to_origin_profile
+- **Verify:** `npm --prefix web test -- --run src/features/explorar src/features/perfil && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `tapping_partner_selects_the_partner_not_the_origin`.
+
+## HACK-064 · Accesibilidad: todos los controles con nombre en todos los estados
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5 · informe QA con contexto 2026-11-28 (R2-6): "varios botones no tienen nombre accesible"; el estado inicial de las 12 pantallas ya está limpio (comprobado con Playwright a 390 px), así que los controles sin nombre están en otros estados
+- **Depends on:** HACK-057, HACK-058, HACK-063
+- **Paths:** web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/explorar/, web/src/features/cupones/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Se recorren estas pantallas en sus estados con datos: Cobrar con el QR abierto, Dividir con partes y carrusel, Puntos con la lista y el formulario, Explorar con la tarjeta de vista previa y los controles del mapa, Mis cupones con un cupón y la hoja "Más" del menú., Todo botón, enlace, campo y marcador interactivo tiene nombre accesible (texto, `aria-label` o etiqueta), sin nombres genéricos como "button" o "Marker"., Una prueba automática recorre esos estados y **falla** si encuentra un control interactivo visible sin nombre., El foco con teclado es visible en todos los controles y el orden del tabulador es lógico., Sin dependencias nuevas (no `axe-core`: la verificación se escribe con consultas del propio testing-library)., Recipe: list · Hero: la lista de controles de la pantalla revisada., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, explorar_card_and_map_controls_have_names, cupones_and_more_sheet_controls_have_names
+- **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/explorar src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.
