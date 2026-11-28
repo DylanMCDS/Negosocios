@@ -6,7 +6,7 @@
 - Why: redeem sólo acepta cobros pendientes ya con el total descontado
 - Failing: gh pr create falló sin --base main (rama por defecto claims); resuelto
 - Commands: npm --prefix web test -- --run src/features/cupones src/features/pagar src/features/puntos && npm --prefix web run build && bash .uak/bin/design-lint
-- Next: Wait for review of SHA e502b38
+- Next: Integrated in main: f7ccdd9aea232c0b53aebddce4e33338392db45c
 
 ## History
 - 1795896879 | CLAIMED | dylan-4 | claim; next: Escribir tests rojos del wallet de tokens y QR; contrastar flujo NFC con docs/COUPONS.md antes de implementar autoaplicación | Harness: unknown | Model: unknown
@@ -18,3 +18,4 @@
 - 1795899128 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/56; evidence: Verify (tests cupones/pagar/puntos, build, design-lint) exit 0; smoke exit 0; 5 tests nombrados verdes; capturas 390/1280 + design-critic SHIP fdb29ef · red at ffb1b25: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
 - 1795899142 | REVIEW | dylan-1 | checkpoint; next: Wait for review of SHA e502b38 | Harness: unknown | Model: unknown
 - 1795899234 | REVIEW | dylan-5 | review; approve; SHA e502b38e4176b3e6cdb993d604933030616665a9; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795899430 | INTEGRATED | dylan-1 | merge; smoke and Verify PASS (smoke: full); commit f7ccdd9aea232c0b53aebddce4e33338392db45c; reviewer dylan-5 | Harness: unknown | Model: unknown
