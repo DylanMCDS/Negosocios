@@ -10,3 +10,4 @@
 
 ## History
 - 1795910247 | CLAIMED | dylan-5 | claim; next: test rojo de `cobrar_open_qr_controls_have_names`. | Harness: unknown | Model: unknown
+- 1795910336 | CLAIMED | dylan-5 | heartbeat; lease until 1795913036 | Harness: claude-code | Model: claude-sonnet-5-5
