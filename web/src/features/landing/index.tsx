@@ -101,7 +101,7 @@ function Guides() {
 
 function Entries() {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4">
       {entries.map(({ role, href, title, text, Icon }) => (
         <a
           key={role}
@@ -125,15 +125,13 @@ function Entries() {
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 pb-8 md:gap-24">
-      <div className="flex flex-col gap-4">
+      <div className="-mb-12 md:-mb-20">
         <DemoBanner />
-        <Entries />
-        <Guides />
       </div>
       <section className="-mx-4 flex flex-col gap-8 md:mx-0">
         <Awning />
         <div className="grid gap-10 px-4 md:grid-cols-[1.1fr_0.9fr] md:items-start md:gap-16 md:px-0">
-          <div className="flex flex-col gap-6 md:pt-16">
+          <div className="flex flex-col gap-5 md:pt-2">
             <h1 className="font-display text-[length:var(--text-2xl)] leading-tight md:text-[length:var(--text-hero)]">
               Cobra con CoDi y sabe cuánto <span className="text-money">ganaste hoy.</span>
             </h1>
@@ -141,6 +139,7 @@ export default function Landing() {
               Para puestos de tianguis y negocios que cobran en efectivo: muestra el QR, ve “Pagado” al instante y cierra el
               día con tu utilidad.
             </p>
+            <Entries />
             <a href="#cobrar" className={`${cta} self-start`}>
               Probar la demo
               <ArrowRight size={24} aria-hidden="true" />
@@ -159,6 +158,8 @@ export default function Landing() {
           </figure>
         </div>
       </section>
+
+      <Guides />
 
       <section className="flex flex-col gap-6">
         <h2 className="font-display text-[length:var(--text-xl)]">Esto es lo que vas a ver</h2>

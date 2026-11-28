@@ -11,11 +11,11 @@ export default function DemoBanner() {
   }, []);
   if (!demo) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-tint px-4 py-2 text-[length:var(--text-s)] text-ink-2">
-      <p className="font-display text-ink">Estás en el demo de Tacos de Doña Rosa</p>
-      <a href="#negocio" className="inline-flex min-h-11 items-center font-display text-accent underline underline-offset-4">
+    <p className="mb-6 rounded-md bg-tint px-3 py-2 text-[length:var(--text-s)] leading-snug text-ink-2">
+      Estás en el demo de Tacos de Doña Rosa{" "}
+      <a href="#negocio" className="inline-block py-2 font-display text-accent underline underline-offset-4">
         Crear mi negocio
       </a>
-    </div>
+    </p>
   );
 }
