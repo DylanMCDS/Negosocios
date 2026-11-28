@@ -4,6 +4,8 @@ import { applyMotionTokens, changeRoute, prefersReducedMotion } from "./lib/moti
 import { AppShell, PageHeader, Surface } from "./lib/ui";
 import { buildMenu, MenuBar, type FeatureNav } from "./lib/ui/NavBar";
 import { activeBusinessName, BUSINESS_CHANGED, validateSavedBusiness } from "./lib/business";
+import { getRole, groupOrder } from "./features/landing/role";
+import DemoBanner from "./features/negocio/DemoBanner";
 import Cobrar from "./lib/ui/locked/Cobrar";
 import Pagar from "./lib/ui/locked/Pagar";
 import Cierre from "./lib/ui/locked/Cierre";
@@ -106,6 +108,7 @@ export default function App() {
         <MenuBar
           menu={menu}
           active={active}
+          groupOrder={groupOrder(getRole())}
           onSelect={(id) => {
             window.location.hash = id; // hashchange does the transition
           }}
@@ -113,6 +116,7 @@ export default function App() {
       }
     >
       {view.id !== "pagar" && view.id !== "negocio" && <ActiveBusiness />}
+      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "landing" && <DemoBanner />}
       <div key={active} ref={box} className="motion-route">
         {Screen ? <Screen /> : <Soon title={view.label} />}
       </div>
