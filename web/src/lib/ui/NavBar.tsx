@@ -41,12 +41,13 @@ const GROUPS: Array<{ key: "negocio" | "clientes"; label: string }> = [
   { key: "clientes", label: "Clientes" },
 ];
 
-type Props = { menu: Menu; active: string; onSelect: (id: string) => void };
+type Props = { menu: Menu; active: string; onSelect: (id: string) => void; groupOrder?: Array<"negocio" | "clientes"> };
 
 /* MenuBar: top bar from 768 px, bottom bar below. Inicio first, then one group per audience (empty groups are not drawn).
    At 390 px the bottom bar has 5 entries: Inicio, Cierre, Cobrar (centre, highlighted), Explorar and Más, which opens the rest. */
-export function MenuBar({ menu, active, onSelect }: Props) {
-  const groups = GROUPS.filter((g) => menu[g.key].length > 0);
+export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
+  const order = groupOrder ?? ["negocio", "clientes"];
+  const groups = GROUPS.filter((g) => menu[g.key].length > 0).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const button = (entry: MenuEntry, mobile: boolean) => {
     const Icon = entry.icon;
     const on = entry.id === active;

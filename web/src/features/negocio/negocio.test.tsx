@@ -104,3 +104,26 @@ describe("Mis puestos", () => {
     expect(screen.getByLabelText("Nombre del puesto")).toHaveValue("");
   });
 });
+
+describe("Aviso del demo", () => {
+  it("create_business_flow_from_landing", async () => {
+    render(<Negocio />);
+    expect(screen.getByText(/estás en el demo de tacos de doña rosa/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /crear mi negocio/i })).toHaveAttribute("href", "#negocio");
+    expect(screen.getByLabelText("Nombre del puesto")).toBeInTheDocument();
+    expect(screen.getByLabelText("Giro")).toBeInTheDocument();
+    expect(screen.getByLabelText("Zona")).toBeInTheDocument();
+  });
+
+  it("demo_banner_shows_create_my_business_action", () => {
+    render(<Negocio />);
+    expect(screen.getByRole("link", { name: /crear mi negocio/i })).toBeInTheDocument();
+  });
+
+  it("demo_banner_is_hidden_with_own_business", async () => {
+    localStorage.setItem(BUSINESS_KEY, business.id);
+    render(<Negocio />);
+    await screen.findByRole("heading", { name: business.name });
+    expect(screen.queryByText(/estás en el demo/i)).toBeNull();
+  });
+});

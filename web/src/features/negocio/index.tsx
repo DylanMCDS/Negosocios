@@ -7,6 +7,7 @@ import { Button, Chip, DataBadge, PageHeader, PageLayout, Surface } from "../../
 import { getBusinessId, saveBusinessId } from "./businessId";
 import { BUSINESS_CHANGED, DEMO_BUSINESS_NAME, listMyBusinesses, setActiveBusiness } from "../../lib/business";
 import { clabeComplete, clabeError } from "./clabe";
+import DemoBanner from "./DemoBanner";
 
 const field =
   "h-14 w-full rounded-md border border-line bg-surface px-2 text-[length:var(--text-body)] font-display placeholder:text-[length:var(--text-s)] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-ink-2";
@@ -234,6 +235,7 @@ export default function Negocio() {
   }
   return (
     <>
+      {!viewId && <DemoBanner />}
       <PageHeader title={business ? business.name : "Alta de tu puesto"} lead={lead} />
       {failed && <p role="alert">No encontramos ese puesto.</p>}
       {hasMine && !business && (!lookup || failed) && <div className="mx-auto mt-6 w-full max-w-xl"><MisPuestos activeId={ownId} onNew={() => setCreating(true)} /></div>}
