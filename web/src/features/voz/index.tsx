@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle, Microphone, Warning } from "@phosphor-icons/react";
 import { Button, Chip, PageHeader, PageLayout, Surface } from "../../lib/ui";
 import { api } from "../../lib/api";
@@ -86,6 +86,9 @@ export default function Voz() {
   }
 
   const amountCents = Math.round((Number(amount.replace(",", ".")) || 0) * 100);
+  const uid = useId();
+  const amountMissing = proposed && amountCents <= 0;
+  const categoryMissing = proposed && category.trim() === "";
   const canSave = proposed && amountCents > 0 && category.trim() !== "" && phase !== "busy";
 
   function dictate() {
@@ -171,13 +174,25 @@ export default function Voz() {
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            aria-invalid={amountMissing ? true : undefined}
+            aria-describedby={amountMissing ? `${uid}-amount` : undefined}
           />
         </label>
+        {amountMissing && <p id={`${uid}-amount`} className="font-semibold text-bad-ink">El importe debe ser mayor a 0, con hasta dos decimales.</p>}
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-2">
-            <span>Categoría</span>
-            <input className={field} value={category} onChange={(e) => setCategory(e.target.value)} />
-          </label>
+          <div className="flex flex-col gap-2">
+            <label className="flex flex-col gap-2">
+              <span>Categoría</span>
+              <input
+                className={field}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                aria-invalid={categoryMissing ? true : undefined}
+                aria-describedby={categoryMissing ? `${uid}-category` : undefined}
+              />
+            </label>
+            {categoryMissing && <p id={`${uid}-category`} className="font-semibold text-bad-ink">Elige o escribe una categoría.</p>}
+          </div>
           <label className="flex flex-col gap-2">
             <span>Fecha</span>
             <input className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
