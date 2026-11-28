@@ -134,3 +134,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795907574 | HACK-065 | 404 ApiError -> estado missing | Why: distinguir inexistente de red
 - 1795907581 | HACK-062 | ROW=min-h-28 compartido por fila y esqueleto; partners null=cargando | Why: evitar CLS
 - 1795907729 | HACK-059 | Orden de menú solo como función pura groupOrder; NavBar fuera de Paths | Why: Paths limitan a landing/negocio
+- 1795908922 | HACK-065 | 404 ApiError -> pantalla propia | Why: distinguir inexistente de error de red

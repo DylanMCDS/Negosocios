@@ -1,5 +1,5 @@
 Task: HACK-065
-Events: 5
-Checkpoints: 1
+Events: 6
+Checkpoints: 2
 Sessions: 2
-Last-Checkpoint: 1795907574
+Last-Checkpoint: 1795908922

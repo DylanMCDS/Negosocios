@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795908893
+Updated: 1795908922
 AVAILABLE: HACK-064 HACK-067 HACK-068 HACK-069 
 CLAIMED: -
 BLOCKED: -
@@ -14,11 +14,11 @@ HACK-059 | REVIEW | dylan-1 | until 1795922917
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795907295 | HACK-060 | ROSA como constante en profile.py (profiles.json exige 36) | Why: test_demo_businesses_have_profiles compara ids con las 36 empresas
 - 1795907310 | HACK-063 | Enlace Volver sobre el mapa; setView solo al cambiar centro | Why: el re-centrado en cada repintado deshacía el encuadre de la red
 - 1795907574 | HACK-065 | 404 ApiError -> estado missing | Why: distinguir inexistente de red
 - 1795907581 | HACK-062 | ROW=min-h-28 compartido por fila y esqueleto; partners null=cargando | Why: evitar CLS
 - 1795907729 | HACK-059 | Orden de menú solo como función pura groupOrder; NavBar fuera de Paths | Why: Paths limitan a landing/negocio
+- 1795908922 | HACK-065 | 404 ApiError -> pantalla propia | Why: distinguir inexistente de error de red
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
