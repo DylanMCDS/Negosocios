@@ -31,6 +31,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1795822165	hook-inbox	-	0	-	3000	dylan-3	other
 1795831473	board	-	0	-	1000	-	other
 1795822243	merge	HACK-016	0	-	38000	dylan-1	other
@@ -2493,3 +2494,11 @@
 1795909919	review	HACK-059	3	head-moved	13000	dylan-5	claude-code
 1795909932	hook-inbox	-	0	-	3000	dylan-5	claude-code
 1795909937	review	HACK-059	0	-	10000	dylan-5	claude-code
+1795909947	wait	HACK-059	0	-	68000	dylan-1	claude-code
+1795909951	hook-inbox	-	0	-	3000	dylan-5	claude-code
+1795909954	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795909952	hook-inbox	-	0	-	7000	dylan-1	claude-code
+1795909958	inbox	-	0	-	8000	dylan-1	claude-code
+1795909983	status	HACK-069	0	-	3000	dylan-2	claude-code
+1795909986	checkpoint	HACK-069	0	-	5000	dylan-2	claude-code
+1795909991	handoff	HACK-069	0	-	5000	dylan-2	claude-code
