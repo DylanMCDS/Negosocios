@@ -131,3 +131,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795907278 | HACK-066 | importe en digitos; un efecto por orden | Why: speechSynthesis lo lee igual; cubre pago creado-pagado y por polling
 - 1795907295 | HACK-060 | ROSA como constante en profile.py (profiles.json exige 36) | Why: test_demo_businesses_have_profiles compara ids con las 36 empresas
 - 1795907310 | HACK-063 | Enlace Volver sobre el mapa; setView solo al cambiar centro | Why: el re-centrado en cada repintado deshacía el encuadre de la red
+- 1795907574 | HACK-065 | 404 ApiError -> estado missing | Why: distinguir inexistente de red

@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/perfil/, web/src/features/explorar/
 Depends: HACK-063
 Verify: `npm --prefix web test -- --run src/features/perfil src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910213
-Updated: 1795907513
+Lease-Until: 1795910274
+Updated: 1795907574
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: test rojo de `missing_business_shows_does_not_exist_message`.
+Next: capturas 390/1280 en .uak-shots/HACK-065, design-critic, uak done
 PR: -
 Evidence: -
 Thread-Read: 0
