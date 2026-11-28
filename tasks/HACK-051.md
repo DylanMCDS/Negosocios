@@ -16,7 +16,7 @@ Next: uak wait HACK-051 --for approve; si rechaza: corregir, push, uak done HACK
 PR: https://github.com/DylanMCDS/Negosocios/pull/52
 Evidence: vitest explorar+perfil+mipagina exit 0 (+3 tests); build exit 0; design-lint PASS; design-critic SHIP 92cf549 (sin cambio visual desde entonces) · red at a31522a: AssertionError: expected "vi.fn()" to be called with arguments: [ +0, +0 ]
 Participants: author dylan-2 (unknown); reviewer dylan-3 (unknown) reject; author dylan-2 (claude-sonnet-5-5); reviewer dylan-5 (claude-sonnet-5-5) approve; merged-by dylan-2 (unknown); integrated-by dylan (claude-sonnet-5-5)
-Events: 14
+Events: 15
 Checkpoints: 1
 Sessions: 5
 Last-Checkpoint: 1795901776
