@@ -16,7 +16,7 @@ Next: bash .uak/bin/uak merge HACK-060 (el humano lo corre o autoriza)
 PR: https://github.com/DylanMCDS/Negosocios/compare/main...feat/hack-060?expand=1
 Evidence: pytest test_profile_rosa+test_profile verde; capturas 390/1280 en .uak-shots/HACK-060; critic SHIP · red at 9a9b665: E   AssertionError: assert ('') · red at 9a9b665: E   AssertionError: assert ('') · red at 9a9b665: E   AssertionError: assert ('') · red at 9a9b665: E   AssertionError: assert ('') · red at 9a9b665: E   AssertionError: assert ('')
 Participants: author dylan-5 (unknown); author dylan-5 (claude-sonnet-5-5); reviewer dylan-1 (claude-sonnet-5-5) approve; merged-by dylan-5 (claude-sonnet-5-5)
-Events: 6
+Events: 7
 Checkpoints: 1
 Sessions: 2
 Last-Checkpoint: 1795907295
