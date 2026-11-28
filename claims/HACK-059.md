@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910287
-Updated: 1795907587
+Lease-Until: 1795910429
+Updated: 1795907729
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: test rojo de `landing_shows_business_and_client_entries`.
+Next: Capturas 390/1280, design-critic, uak done (pendiente respuesta sobre NavBar)
 PR: -
 Evidence: -
 Thread-Read: 362
