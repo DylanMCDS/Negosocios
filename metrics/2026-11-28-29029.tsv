@@ -15,6 +15,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1795822165	hook-inbox	-	0	-	3000	dylan-3	other
 1795831473	board	-	0	-	1000	-	other
 1795822243	merge	HACK-016	0	-	38000	dylan-1	other
@@ -1673,3 +1674,6 @@
 1795900200	graph	-	0	-	2000	-	claude-code
 1795900819	plan	-	0	-	5000	dylan	claude-code
 1795900835	board	-	0	-	1000	-	claude-code
+1795901227	plan	-	0	-	6000	dylan	claude-code
+1795901233	plan	-	0	-	4000	dylan	claude-code
+1795901720	board	-	0	-	2000	-	claude-code
