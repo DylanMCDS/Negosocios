@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { ArrowClockwise, Backspace, CheckCircle, QrCode } from "@phosphor-icons/react";
+import { ArrowClockwise, Backspace, CheckCircle, CircleNotch, QrCode } from "@phosphor-icons/react";
 import { Button, Chip, PageHeader, Stat, Surface } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
 import { api, isLive, useTick } from "../../lib/api";
@@ -108,6 +108,8 @@ export default function Cobrar() {
   const [order, setOrder] = useState<Order | null>(null);
   const idempotencyKey = useRef<string>("");
   const chargeCents = useRef(0);
+  const inflight = useRef(false);
+  const [dup, setDup] = useState<Order | null>(null);
   const [refCode, setRefCode] = useState("");
   const [referral, setReferral] = useState<Referral | null>(null);
   const [refError, setRefError] = useState<string | null>(null);
@@ -156,10 +158,15 @@ export default function Cobrar() {
         }),
       });
       setOrder(created);
-      if (created.status === "pending") writePending([...readPending().filter((x) => x !== created.id), created.id]);
+      if (created.status === "pending") {
+        writePending([...readPending().filter((x) => x !== created.id), created.id]);
+        setWaiting((list) => [...list.filter((x) => x.id !== created.id), created]);
+      }
       setPhase(created.status === "paid" ? "paid" : "pending");
     } catch {
       setPhase("failed");
+    } finally {
+      inflight.current = false;
     }
   }, [concept, active]);
 
@@ -175,7 +182,20 @@ export default function Cobrar() {
     }
   };
 
-  const charge = async () => {
+  const charge = async (force = false) => {
+    if (inflight.current) return;
+    if (!force && couponTotal === null) {
+      // A pending charge of the same amount made in the last minute is probably the same sale: ask before creating another.
+      const similar = waiting.find(
+        (o) => o.amount_cents === amountCents && o.business_id === (active?.id ?? DEMO_BUSINESS_ID) && Date.now() - Date.parse(o.created_at) < 60_000,
+      );
+      if (similar) {
+        setDup(similar);
+        return;
+      }
+    }
+    setDup(null);
+    inflight.current = true;
     if (couponTotal !== null) {
       chargeCents.current = couponTotal;
       void create();
@@ -195,11 +215,13 @@ export default function Cobrar() {
           setRefError(quote.reason ?? "La alianza no pudo aplicar el descuento");
           setReferral(null);
           setPhase("idle");
+          inflight.current = false;
           return;
         }
         chargeCents.current = quote.total_cents;
       } catch {
         setPhase("failed");
+        inflight.current = false;
         return;
       }
     }
@@ -234,6 +256,7 @@ export default function Cobrar() {
         const { order: fresh } = await api<{ order: Order }>(`/orders/${orderId}`);
         if (fresh.status === "paid") {
           forgetPending(fresh.id);
+          setWaiting((list) => list.filter((x) => x.id !== fresh.id));
           setOrder(fresh);
           setPhase("paid");
           celebrate();
@@ -250,6 +273,24 @@ export default function Cobrar() {
   }, [phase, orderId]);
 
   const showOrder = order && (phase === "pending" || phase === "paid");
+
+  // The QR screen has its own hash ("#cobrar/qr"), so tapping Cobrar in the menu (hash "#cobrar") is a real change and returns to the keypad.
+  const qrOpen = phase === "pending" && !!orderId;
+  useEffect(() => {
+    if (!qrOpen) return;
+    window.history.replaceState(null, "", "#cobrar/qr");
+    const back = () => {
+      if (window.location.hash === "#cobrar") {
+        setOrder(null);
+        setPhase("idle");
+      }
+    };
+    window.addEventListener("hashchange", back);
+    return () => {
+      window.removeEventListener("hashchange", back);
+      if (window.location.hash === "#cobrar/qr") window.history.replaceState(null, "", "#cobrar");
+    };
+  }, [qrOpen]);
 
   const keypad = (
     <div className="grid w-full max-w-[420px] grid-cols-3 gap-3" role="group" aria-label="Teclado numérico">
@@ -328,6 +369,11 @@ export default function Cobrar() {
                 </a>
               )}
               {phase === "pending" && <PushToPhone orderId={order.id} />}
+              {phase === "pending" && (
+                <Button variant="secondary" onClick={reset}>
+                  Nuevo cobro
+                </Button>
+              )}
               {phase === "pending" && order.amount_cents > 1 && (
                 <Button variant="secondary" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
                   Dividir este cobro
@@ -399,12 +445,33 @@ export default function Cobrar() {
                   </Button>
                 </div>
               )}
-              {phase !== "failed" && (
+              {dup && (
+                <div role="alert" className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+                  <p>{`Ya tienes un cobro de ${pesos(dup.amount_cents)} pendiente: ¿abrirlo o crear otro?`}</p>
+                  <div className="flex gap-3">
+                    <Button size="sm" onClick={() => { openWaiting(dup); setDup(null); }}>Abrir</Button>
+                    <Button size="sm" variant="secondary" onClick={() => void charge(true)}>Crear otro</Button>
+                  </div>
+                </div>
+              )}
+              {(
                 <div data-thumb-bar className="fixed inset-x-0 bottom-16 z-10 border-t border-hairline bg-surface p-3 shadow-bar md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-                  <Button className="w-full" onClick={charge} disabled={amountCents <= 0 || phase === "creating" || !active}>
-                    <QrCode size={24} aria-hidden="true" />
-                    Cobrar
+                  <Button className="w-full" onClick={() => void charge()} disabled={amountCents <= 0 || phase === "creating" || !active}>
+                    {phase === "creating" ? (
+                      <>
+                        <CircleNotch size={24} className="motion-pulse" aria-hidden="true" />
+                        Creando tu cobro…
+                      </>
+                    ) : (
+                      <>
+                        <QrCode size={24} aria-hidden="true" />
+                        Cobrar
+                      </>
+                    )}
                   </Button>
+                  {amountCents <= 0 && phase !== "creating" && (
+                    <p className="mt-2 text-center text-[length:var(--text-s)] text-ink-2">Escribe un importe para cobrar</p>
+                  )}
                 </div>
               )}
             </>
