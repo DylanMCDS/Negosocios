@@ -15,4 +15,4 @@ Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
 Next: medir CLS 390/1280 en navegador, capturas en .uak-shots/HACK-062, design-critic, uak done
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 380
