@@ -1,6 +1,6 @@
 # HACK-062
 ID: HACK-062
-State: CLAIMED
+State: REVIEW
 Owner: dylan-5
 Branch: feat/hack-062
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-062
@@ -9,14 +9,15 @@ Priority: P2
 Paths: web/src/features/aliados/
 Depends: HACK-048
 Verify: `npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910281
-Updated: 1795907581
+Lease-Until: 1795922240
+Updated: 1795907840
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: medir CLS 390/1280 en navegador, capturas en .uak-shots/HACK-062, design-critic, uak done
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/63; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/63
+Evidence: npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint exit 0 (6 tests); CLS #aliados Chromium PerformanceObserver reduced-motion, API +0.8 s: 390 px 0.103->0.0014, 1280 px 0.0079; esqueleto 1 fila y estado vacío con min-h-28; capturas .uak-shots/HACK-062; design-critic SHIP 322d963. Fuera de alcance: héroe de Aliados según DESIGN.md y nav de 1280 recortada · red at 55c5b21: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-5 (unknown)
-Events: 2
+Events: 3
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795907581
+Task-Tip: 322d9636aff33a65a5c0b21b59dafd9429f05e2c
