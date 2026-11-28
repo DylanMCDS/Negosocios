@@ -9,8 +9,8 @@ Priority: P1
 Paths: docs/RIESGOS-JURADO.md
 Depends: HACK-016
 Verify: `bash .uak/bin/smoke-project`
-Lease-Until: 1795911897
-Updated: 1795909197
+Lease-Until: 1795911986
+Updated: 1795909286
 Task-Base: 247556201022896929f136756bbdb0c8ebbc0c83
 Next: crear `docs/RIESGOS-JURADO.md` con el índice de objeciones.
 PR: -

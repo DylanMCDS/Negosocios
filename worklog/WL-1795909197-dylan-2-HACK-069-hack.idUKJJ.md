@@ -10,3 +10,4 @@
 
 ## History
 - 1795909197 | CLAIMED | dylan-2 | claim; next: crear `docs/RIESGOS-JURADO.md` con el índice de objeciones. | Harness: unknown | Model: unknown
+- 1795909286 | CLAIMED | dylan-2 | heartbeat; lease until 1795911986 | Harness: claude-code | Model: claude-sonnet-5-5
