@@ -1,17 +1,45 @@
 """SQLite schema only; callers own transactions and payment reconciliation."""
+import os
 import sqlite3
+import threading
 from os import PathLike
+
+_init_lock = threading.Lock()
+_initialized: set[tuple[str, int]] = set()
 
 
 def connect(path: str | PathLike[str]) -> sqlite3.Connection:
-    conn = sqlite3.connect(path)
+    # One connection per request, but FastAPI may open and close a sync dependency in different threads.
+    conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout = 15000")  # first: every later statement waits for locks
+    conn.execute("PRAGMA journal_mode = WAL")  # readers do not block the writer
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
+def _schema_key(conn: sqlite3.Connection) -> tuple[str, int] | None:
+    file = next((row[2] for row in conn.execute("PRAGMA database_list") if row[1] == "main"), "")
+    try:
+        return (os.path.realpath(file), os.stat(file).st_ino) if file else None
+    except OSError:
+        return None
+
+
 def init_db(conn: sqlite3.Connection) -> None:
-    """Initialize before serving requests; executescript commits pending transactions."""
+    """Create the schema once per process and database file (a recreated file gets it again)."""
+    with _init_lock:
+        key = _schema_key(conn)
+        if key in _initialized:
+            return
+        _create_schema(conn)
+        key = _schema_key(conn)
+        if key is not None:
+            _initialized.add(key)
+
+
+def _create_schema(conn: sqlite3.Connection) -> None:
+    """executescript commits pending transactions."""
     conn.executescript("""
         CREATE TABLE IF NOT EXISTS businesses (
             id TEXT PRIMARY KEY NOT NULL,

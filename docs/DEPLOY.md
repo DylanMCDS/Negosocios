@@ -11,6 +11,7 @@
 ## Limitaciones conocidas (plan Free)
 - **Se duerme tras 15 min sin uso**: abrir la URL 1–2 min antes de una demo o grabación.
 - **La base SQLite vive en el contenedor y se reinicia en cada deploy.** El puesto demo `rosa` se crea solo al arrancar (HACK-019); las ventas y gastos demo se cargan con `POST /api/demo/seed`. Para persistir: Render → Disk montado en `/app/data` (de pago).
+- **La base usa WAL** (`PRAGMA journal_mode = WAL`, `busy_timeout` 15 s): aparecen archivos `-wal` y `-shm` junto a la base; es normal, no los borres con el servicio activo.
 
 ## Evidencia del cobro real (2026-11-26)
 - Cobro CoDi real de **$1.00 MXN** creado desde la pantalla Cobrar (`POST /api/orders` → `POST https://api.pey.mx/codi/qr`).

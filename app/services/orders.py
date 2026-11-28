@@ -23,7 +23,6 @@ def database(path: str):
     conn = connect(path)
     try:
         init_db(conn)
-        conn.execute("PRAGMA busy_timeout = 15000")
         yield conn
     except sqlite3.OperationalError as error:
         if "locked" in str(error):
