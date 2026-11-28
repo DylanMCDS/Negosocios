@@ -121,3 +121,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795902168 | HACK-061 | causa real: dependencia generadora cierra conexion en otro hilo (ProgrammingError) | Why: 500s concurrentes
 - 1795902219 | HACK-058 | QR con hash propio #cobrar/qr para que el menú Cobrar sea un cambio real; inflight ref contra doble toque; aviso de cobro parecido (60 s) con waiting | Why: App.tsx fuera de Paths; el menú con el mismo hash no dispara hashchange
 - 1795902250 | HACK-057 | Acciones dentro del aviso si faltan gastos, bajo el total de gastos si no (evita botones duplicados que rompen getByRole existentes) | Why: tests existentes usan findByRole único
+- 1795903093 | allow | dylan | test change: HACK-057 | Why: Voz renombrado a Gastos, autorizado en criterio y confirmado por el humano en la sesión
