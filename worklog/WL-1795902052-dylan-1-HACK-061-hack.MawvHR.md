@@ -16,3 +16,4 @@
 - 1795905522 | REVIEW | dylan-2 | review; approve; SHA e6603f594547df494be040e77da27ce5f812bd2b; reviewer dylan-2 | Harness: unknown | Model: unknown
 - 1795905575 | REVIEW | dylan-1 | merge rechazado; Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR | Harness: unknown | Model: unknown
 - 1795905600 | REVIEW | dylan-1 | checkpoint; next: bash .uak/bin/uak merge HACK-061 (autorizado por humano) y luego uak integrate si aplica | Harness: unknown | Model: unknown
+- 1795905605 | REVIEW | dylan-1 | handoff; next: bash .uak/bin/uak merge HACK-061 (autorizado por humano) y luego uak integrate si aplica | Harness: unknown | Model: unknown
