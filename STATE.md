@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795901801
+Updated: 1795901813
 AVAILABLE: HACK-057 HACK-058 HACK-059 HACK-060 HACK-061 HACK-062 HACK-063 HACK-064 
 CLAIMED: -
 BLOCKED: -
@@ -13,11 +13,11 @@ Claims (first 24; status --task ID shows detail):
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795900819 | plan | dylan/dylan | tasks added: HACK-061 HACK-062 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901227 | plan --amend | dylan/dylan | amended: HACK-057 HACK-058 | Why: scope or criteria fixed before review
 - 1795901233 | plan | dylan/dylan | tasks added: HACK-063 HACK-064 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901776 | HACK-051 | directory de negocios + búsqueda amplia radius_km=25000; perfil solo enlaza a Explorar | Why: dylan-3 rechazó: aliados filtrados, fuera de radio, perfil
 - 1795901795 | HACK-056 | FadeIn como contenedor fijo del overlay Pagado; esqueleto h-40 para que el alto no salte | Why: criterio: sin cambio de alto al llegar datos; fixed dentro
+- 1795901813 | HACK-054 | redeem al confirmar con la clave de idempotencia del cobro; teclado bloqueado tras aplicar | Why: contrato HACK-053: redeem antes de emitir QR
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
