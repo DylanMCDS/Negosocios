@@ -138,3 +138,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795908934 | HACK-062 | ROW=min-h-28 en esqueleto, fila y estado vacío | Why: CLS 390 px 0.103->0.0014
 - 1795909329 | HACK-069 | sin cifras propias; enlaces sin comprobar | Why: AGENTS.md 1.6
 - 1795909487 | plan --amend | dylan/dylan-1 | amended: HACK-059 Paths: web/src/features/landing/, web/src/features/negocio/ → web/src/features/landing/, web/src/features/negocio/, web/src/lib/ui/NavBar.tsx, web/src/App.tsx; | Why: scope or criteria fixed before review
+- 1795909514 | allow | dylan | freeze exception: HACK-059 | Why: el humano autoriza en sesión editar NavBar.tsx y App.tsx para arreglar el rechazo de dylan-5

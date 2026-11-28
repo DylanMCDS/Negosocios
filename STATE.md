@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795909505
+Updated: 1795909514
 AVAILABLE: HACK-064 HACK-067 
 CLAIMED: HACK-059 HACK-068 
 BLOCKED: -
@@ -16,11 +16,11 @@ HACK-069 | REVIEW | dylan-2 | until 1795923755
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795907729 | HACK-059 | Orden de menú solo como función pura groupOrder; NavBar fuera de Paths | Why: Paths limitan a landing/negocio
 - 1795908922 | HACK-065 | 404 ApiError -> pantalla propia | Why: distinguir inexistente de error de red
 - 1795908934 | HACK-062 | ROW=min-h-28 en esqueleto, fila y estado vacío | Why: CLS 390 px 0.103->0.0014
 - 1795909329 | HACK-069 | sin cifras propias; enlaces sin comprobar | Why: AGENTS.md 1.6
 - 1795909487 | plan --amend | dylan/dylan-1 | amended: HACK-059 Paths: web/src/features/landing/, web/src/features/negocio/ → web/src/features/landing/, web/src/features/negocio/
+- 1795909514 | allow | dylan | freeze exception: HACK-059 | Why: el humano autoriza en sesión editar NavBar.tsx y App.tsx para arreglar el rechazo de dylan-5
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
