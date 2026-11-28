@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import { DEMO_BUSINESS_ID, getBusinessId } from "../../lib/business";
 import { DiscountFields, PromoResult, emptyValues, promoNumbers, toCents, usePromoSimulation, validAmount, type DiscountValues } from "../../lib/discount";
-import { Button, Chip, DataBadge, PageHeader, PageLayout, SectionHeader, Stat, Surface } from "../../lib/ui";
+import { Button, Chip, DataBadge, PageHeader, PageLayout, SectionHeader, SkeletonList, Stat, Surface } from "../../lib/ui";
 import { mxn } from "../../lib/ui/locked/demoDay";
 import AllianceCode from "./AllianceCode";
 
@@ -35,6 +35,7 @@ interface Metrics {
   note: string;
 }
 interface Partner { business_id: string; name: string; category: string; zone: string }
+const ROW = "min-h-28"; // one alliance row; the skeleton uses the same height so the list never jumps
 const STATUS = { proposal: "Propuesta", active: "Activa", closed: "Cerrada" } as const;
 
 function Proposal({ me, partner, onDone }: { me: string; partner: Partner; onDone: (created: Alliance) => void }) {
@@ -87,7 +88,7 @@ export default function Aliados() {
   const me = getBusinessId() ?? DEMO_BUSINESS_ID;
   const [alliances, setAlliances] = useState<Alliance[] | null>(null);
   const [metrics, setMetrics] = useState<Record<string, Metrics>>({});
-  const [partners, setPartners] = useState<Partner[]>([]);
+  const [partners, setPartners] = useState<Partner[] | null>(null);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Partner | null>(null);
   const [failed, setFailed] = useState(false);
@@ -109,7 +110,7 @@ export default function Aliados() {
     void load();
     api<Partner[]>(`/network?lat=${CENTER.lat}&lng=${CENTER.lng}&radius_km=5`).then(
       (list) => setPartners(list.filter((p) => p.business_id !== me)),
-      () => undefined,
+      () => setPartners([]),
     );
   }, [load, me]);
 
@@ -134,7 +135,7 @@ export default function Aliados() {
   const sales = mine.reduce((sum, a) => sum + (metrics[a.id]?.paid_sales_cents ?? 0), 0);
   const note = Object.values(metrics)[0]?.note;
   const taken = new Set((alliances ?? []).map((a) => a.partner_id));
-  const shown = partners.filter((p) => !taken.has(p.business_id) && p.name.toLowerCase().includes(search.trim().toLowerCase()));
+  const shown = (partners ?? []).filter((p) => !taken.has(p.business_id) && p.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
     <>
@@ -151,7 +152,7 @@ export default function Aliados() {
                   Nombre
                   <input className={field} value={search} onChange={(e) => setSearch(e.target.value)} />
                 </label>
-                <ul className="flex flex-col divide-y divide-hairline">
+                {partners === null ? <SkeletonList rows={3} label="Cargando negocios" rowClassName="h-14" /> : <ul className="flex flex-col divide-y divide-hairline">
                   {shown.map((p) => (
                     <li key={p.business_id} className="flex min-h-14 items-center gap-3 py-2">
                       <span className="flex-1"><span className="block font-semibold">{p.name}</span><span className="block text-[length:var(--text-s)] text-ink-2">{p.category} · {p.zone}</span></span>
@@ -159,7 +160,7 @@ export default function Aliados() {
                     </li>
                   ))}
                   {shown.length === 0 && <li className="py-2 text-ink-2">No hay más negocios para proponer.</li>}
-                </ul>
+                </ul>}
               </Surface>
             )}
           </div>
@@ -169,12 +170,13 @@ export default function Aliados() {
         {failed && <p role="alert">No pudimos cargar tus alianzas. Intenta de nuevo.</p>}
         <section className="flex flex-col gap-2">
           <SectionHeader title="Tus alianzas" size="sm" />
+          {alliances === null && !failed && <SkeletonList rows={2} label="Cargando alianzas" rowClassName={ROW} />}
           {alliances && alliances.length === 0 && <p className="text-ink-2">Aún no tienes aliados. Propón una alianza a un negocio de la red.</p>}
           <ul className="flex flex-col divide-y divide-hairline">
             {(alliances ?? []).map((a) => {
               const m = metrics[a.id];
               return (
-                <li key={a.id} className="flex flex-col gap-1 py-3">
+                <li key={a.id} className={`flex flex-col gap-1 py-3 ${ROW}`}>
                   <p className="font-semibold">{a.partner_name}</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip size="sm" tone={a.status === "active" ? "ok" : "warn"}>{STATUS[a.status]}</Chip>
