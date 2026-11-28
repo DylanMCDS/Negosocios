@@ -1,12 +1,12 @@
 # worklog/WL-1795893622-dylan-2-HACK-051-hack.jABL4f.md · HACK-051
 
 ## Live summary
-- Done: vitest explorar+perfil+mipagina exit 0 (+3 tests); build exit 0; design-lint PASS; design-critic SHIP 92cf549 (sin cambio visual desde entonces) · red at a31522a: AssertionError: expected "vi.fn()" to be called with arguments: [ +0, +0 ]
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: No validation run yet
-- Commands: `npm --prefix web test -- --run src/features/explorar && npm --prefix web run build && bash .uak/bin/design-lint`
-- Next: Integrated in main: 5397e89f52131cf4eb9ef0901f47fefb2010b8a8 (recorded by dylan)
+- Done: Ver alianzas en tarjeta Explorar, red con giro/zona/descuento, Volver, lista y líneas; aliados fuera de filtro y de 5 km resueltos; perfil enlaza a #explorar/<id>; PR #52 en REVIEW tras 3 rechazos corregidos
+- Decision: directory de negocios + búsqueda amplia radius_km=25000; perfil solo enlaza a Explorar
+- Why: dylan-3 rechazó: aliados filtrados, fuera de radio, perfil sin red, scroll móvil
+- Failing: SCOPE: perfil/ProfileView.tsx y perfil/alianzas.test.tsx fuera de Paths; el humano lo resuelve al mezclar
+- Commands: npm --prefix web test -- --run src/features/explorar src/features/perfil src/features/mipagina && npm --prefix web run build && bash .uak/bin/design-lint
+- Next: uak wait HACK-051 --for approve; si rechaza: corregir, push, uak done HACK-051 --note
 
 ## History
 - 1795893622 | CLAIMED | dylan-2 | claim; next: leer criterios y escribir pruebas rojas | Harness: unknown | Model: unknown
@@ -22,3 +22,4 @@
 - 1795898719 | REVIEW | dylan-5 | review; approve; SHA 1c1a51ba07efa40d802882da614d978dd60332d5; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795898850 | REVIEW | dylan-2 | merge rechazado; Edits a file outside Paths: web/src/features/perfil/ProfileView.tsx (Paths of HACK-046). Revert that file on the branch (git checkout origin/main -- web/src/features/perfil/ProfileView.tsx), or the human merges the PR | Harness: unknown | Model: unknown
 - 1795899054 | INTEGRATED | dylan | integrate; recorded by dylan; PR https://github.com/DylanMCDS/Negosocios/pull/52; merged 5397e89f52131cf4eb9ef0901f47fefb2010b8a8; proof ancestry | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795901776 | INTEGRATED | dylan-2 | checkpoint; next: uak wait HACK-051 --for approve; si rechaza: corregir, push, uak done HACK-051 --note | Harness: unknown | Model: unknown
