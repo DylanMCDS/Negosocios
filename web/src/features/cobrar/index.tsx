@@ -5,6 +5,7 @@ import { Button, Chip, PageHeader, Stat, Surface } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
 import { api, isLive, useTick } from "../../lib/api";
 import CouponScanner from "./CouponScanner";
+import { readVoiceEnabled, speakReceived, writeVoiceEnabled } from "./voice";
 import { appendKey, formatCents, formatTyping, toCents } from "./amount";
 import { DEMO_BUSINESS_ID, getBusinessId, resolveActiveBusiness } from "../../lib/business";
 import type { Order } from "../../lib/types";
@@ -109,6 +110,8 @@ export default function Cobrar() {
   const idempotencyKey = useRef<string>("");
   const chargeCents = useRef(0);
   const inflight = useRef(false);
+  const [voiceOn, setVoiceOn] = useState(readVoiceEnabled);
+  const spokenFor = useRef<string | null>(null);
   const [dup, setDup] = useState<Order | null>(null);
   const [refCode, setRefCode] = useState("");
   const [referral, setReferral] = useState<Referral | null>(null);
@@ -249,6 +252,12 @@ export default function Cobrar() {
   };
 
   const orderId = order?.id;
+  // Once per order: re-renders and the two ways to reach "paid" (created paid, or polled) share this one place.
+  useEffect(() => {
+    if (phase !== "paid" || !order || spokenFor.current === order.id) return;
+    spokenFor.current = order.id;
+    if (voiceOn) speakReceived(order.amount_cents);
+  }, [phase, order, voiceOn]);
   useEffect(() => {
     if (phase !== "pending" || !orderId) return;
     const timer = setInterval(async () => {
@@ -404,6 +413,17 @@ export default function Cobrar() {
                     placeholder="Orden de tacos"
                     onChange={(e) => setConcept(e.target.value)}
                   />
+                </label>
+                <label className="flex min-h-11 items-center justify-between gap-3 text-ink-2">
+                  Aviso de voz
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    className="peer sr-only"
+                    checked={voiceOn}
+                    onChange={(e) => { setVoiceOn(e.target.checked); writeVoiceEnabled(e.target.checked); }}
+                  />
+                  <span aria-hidden="true" className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2" />
                 </label>
                 <div className="flex flex-col gap-2">
                   <label className="flex flex-col gap-2 text-ink-2">
