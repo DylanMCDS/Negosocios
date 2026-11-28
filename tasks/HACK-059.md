@@ -9,14 +9,14 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/, web/src/lib/ui/NavBar.tsx, web/src/App.tsx
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795924400
-Updated: 1795910000
+Lease-Until: 1795924405
+Updated: 1795910005
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
 Next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano)
 PR: https://github.com/DylanMCDS/Negosocios/pull/64
 Evidence: npm --prefix web test -- --run src/features/landing src/features/negocio && build && design-lint exit 0; capturas 390/1280 en .uak-shots/HACK-059; red RED_OK · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ]
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-5 (unknown) reject; reviewer dylan-5 (claude-sonnet-5-5) approve
-Events: 10
+Events: 11
 Checkpoints: 2
 Sessions: 3
 Last-Checkpoint: 1795910000

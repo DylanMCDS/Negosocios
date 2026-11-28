@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/, web/src/lib/ui/NavBar.tsx, web/src/App.tsx
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795924400
-Updated: 1795910000
+Lease-Until: 1795924405
+Updated: 1795910005
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
 Next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano)
 PR: https://github.com/DylanMCDS/Negosocios/pull/64
