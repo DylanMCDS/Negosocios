@@ -27,6 +27,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1795822165	hook-inbox	-	0	-	3000	dylan-3	other
 1795831473	board	-	0	-	1000	-	other
 1795822243	merge	HACK-016	0	-	38000	dylan-1	other
@@ -2257,3 +2258,55 @@
 1795908152	hook-inbox	-	0	-	6000	dylan-1	claude-code
 1795908154	review	HACK-062	0	-	4000	dylan-2	claude-code
 1795908158	inbox	-	0	-	12000	dylan-2	claude-code
+1795908170	hook-inbox	-	0	-	3000	dylan-2	claude-code
+1795908177	review	HACK-059	0	-	17000	dylan-5	claude-code
+1795908184	hook-inbox	-	0	-	3000	dylan-5	claude-code
+1795908193	inbox	-	0	-	7000	dylan-5	claude-code
+1795908206	next	-	0	-	0	dylan-1	claude-code
+1795908206	review	HACK-065	0	-	6000	dylan-1	claude-code
+1795908212	hook-pr-sync	HACK-059	0	-	3000	dylan-1	claude-code
+1795908216	hook-status	-	0	-	0	dylan-1	claude-code
+1795908806
+1795908218	status	HACK-065	1	-	0	dylan-1	claude-code
+1795908217	hook-inbox	-	0	-	2000	dylan-1	claude-code
+1795908213	hook-inbox	-	0	-	10000	dylan-1	claude-code
+1795908806	board	-	0	-	2000	-	other
+1795908224	msg	-	0	-	5000	dylan-1	claude-code
+1795908229	inbox	-	0	-	8000	dylan-1	claude-code
+1795908239	hook-inbox	-	0	-	2000	dylan-1	claude-code
+1795908252	review	HACK-065	0	-	12000	dylan-1	claude-code
+1795908259	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908261	hook-inbox	-	0	-	3000	dylan-1	claude-code
+1795908266	merge	HACK-062	0	-	44000	dylan-5	other
+1795908806	board	-	1	-	1000	-	claude-code
+1795908280	status	-	0	-	3000	-	claude-code
+1795908806	board	-	0	-	1000	-	claude-code
+1795908324	merge	HACK-065	0	-	36000	dylan-2	claude-code
+1795908806	board	-	0	-	1000	-	claude-code
+1795908348	status	HACK-059	0	-	3000	-	claude-code
+1795908806	board	-	0	-	1000	-	claude-code
+1795908806	board	-	0	-	1000	-	other
+1795908438	hook-next	-	0	-	3000	dylan-1	claude-code
+1795908442	hook-inbox	-	0	-	2000	dylan-1	claude-code
+1795908451	hook-away	-	0	-	5000	dylan-1	claude-code
+1795908459	hook-next	-	0	-	1000	dylan-1	claude-code
+1795908460	hook-inbox	-	0	-	4000	dylan-1	claude-code
+1795908806	board	-	0	-	2000	-	other
+1795908517	hook-heartbeat	HACK-059	0	-	6000	dylan-1	claude-code
+1795908517	hook-pr-sync	HACK-059	0	-	7000	dylan-1	claude-code
+1795908524	hook-status	-	0	-	3000	dylan-1	claude-code
+1795908530	hook-inbox	-	0	-	2000	dylan-1	claude-code
+1795908806	board	-	0	-	1000	-	other
+1795908665	hook-away	-	0	-	4000	dylan-1	claude-code
+1795908673	hook-next	-	0	-	1000	dylan-1	claude-code
+1795908675	hook-inbox	-	0	-	5000	dylan-1	claude-code
+1795908712	hook-away	-	0	-	4000	dylan-1	claude-code
+1795908723	hook-next	-	0	-	1000	dylan-1	claude-code
+1795908724	hook-inbox	-	0	-	4000	dylan-1	claude-code
+1795908806	board	-	0	-	1000	-	other
+1795908768	hook-next	-	0	-	3000	dylan-1	claude-code
+1795908771	status	HACK-059	0	-	4000	dylan-1	claude-code
+1795908777	inbox	-	0	-	3000	dylan-1	claude-code
+1795908781	inbox	-	0	-	3000	dylan-1	claude-code
+1795908784	log	HACK-059	2	error	0	dylan-1	claude-code
+1795908785	hook-away	-	0	-	6000	dylan-1	claude-code
