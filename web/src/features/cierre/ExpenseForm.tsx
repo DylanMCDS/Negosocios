@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { api } from "../../lib/api";
 import type { Expense, ExpenseCreate } from "../../lib/types";
 import { Button, Surface } from "../../lib/ui";
@@ -17,14 +17,19 @@ export default function ExpenseForm({ businessId, onSaved, onCancel }: { busines
   const [description, setDescription] = useState("");
   const [date, setDate] = useState(businessToday());
   const [error, setError] = useState("");
+  const [amountError, setAmountError] = useState("");
+  const [categoryError, setCategoryError] = useState("");
+  const uid = useId();
   const [busy, setBusy] = useState(false);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const text = amount.replace(/[$\s]/g, "").replace(",", ".");
     const cents = Math.round(Number(text) * 100);
-    if (!/^\d+(\.\d{1,2})?$/.test(text) || cents <= 0) return setError("El importe debe ser mayor a 0, con hasta dos decimales.");
-    if (!category) return setError("Elige una categoría.");
+    const badAmount = !/^\d+(\.\d{1,2})?$/.test(text) || cents <= 0;
+    setAmountError(badAmount ? "El importe debe ser mayor a 0, con hasta dos decimales." : "");
+    setCategoryError(category ? "" : "Elige una categoría.");
+    if (badAmount || !category) return;
     setError("");
     setBusy(true);
     const body: ExpenseCreate = { business_id: businessId, amount_cents: cents, category, date, source: "manual", description: description.trim() };
@@ -49,16 +54,28 @@ export default function ExpenseForm({ businessId, onSaved, onCancel }: { busines
             placeholder="Ej. 350"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            aria-invalid={amountError ? true : undefined}
+            aria-describedby={amountError ? `${uid}-amount` : undefined}
           />
         </label>
+        {amountError && <p id={`${uid}-amount`} role="alert" className="font-semibold text-bad-ink">{amountError}</p>}
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-2">
-            <span>Categoría</span>
-            <select className={field} value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="">Elige una</option>
-              {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </label>
+          <div className="flex flex-col gap-2">
+            <label className="flex flex-col gap-2">
+              <span>Categoría</span>
+              <select
+                className={field}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                aria-invalid={categoryError ? true : undefined}
+                aria-describedby={categoryError ? `${uid}-category` : undefined}
+              >
+                <option value="">Elige una</option>
+                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+            {categoryError && <p id={`${uid}-category`} role="alert" className="font-semibold text-bad-ink">{categoryError}</p>}
+          </div>
           <label className="flex flex-col gap-2">
             <span>Fecha</span>
             <input className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} />

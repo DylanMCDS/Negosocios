@@ -27,6 +27,14 @@ export default function Cierre() {
   }, [businessId]);
   useEffect(load, [load]);
 
+  const missingExpenses = closing?.missing.includes("expenses") ?? false;
+  // Siempre a la mano: dentro del aviso "Faltan tus gastos" o, si ya hay gastos, bajo el total de gastos.
+  const expenseActions = (
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" variant="secondary" onClick={() => setAdding(true)}>Agregar gasto</Button>
+      <a href="#voz" className="inline-flex h-14 items-center rounded-full px-4 underline">Dictar gasto</a>
+    </div>
+  );
   const demo = closing?.pending.some((o) => o.demo_data) ?? false;
   return (
     <>
@@ -51,12 +59,7 @@ export default function Cierre() {
                     <p key={m} className="font-semibold">{MISSING_TEXT[m] ?? `Falta: ${m}`}</p>
                   ))}
                   <p>La utilidad es estimada hasta que los captures.</p>
-                  {closing.missing.includes("expenses") && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <Button type="button" variant="secondary" onClick={() => setAdding(true)}>Agregar gasto</Button>
-                      <a href="#voz" className="inline-flex h-14 items-center rounded-full px-4 underline">Dictar gasto</a>
-                    </div>
-                  )}
+                  {missingExpenses && <div className="mt-3">{expenseActions}</div>}
                 </div>
               </div>
             )}
@@ -67,6 +70,7 @@ export default function Cierre() {
               <Stat label="Ventas cobradas" value={mxn(closing.confirmed_sales_cents)} unit="MXN" size="sm" />
               <Stat label="Gastos" value={mxn(closing.expenses_cents)} unit="MXN" size="sm" />
             </div>
+            {!missingExpenses && <div>{expenseActions}</div>}
             <section className="flex flex-col gap-2">
               <SectionHeader title="Cobros pendientes" size="sm" />
               {closing.pending.length === 0 ? (
