@@ -1,12 +1,12 @@
 # worklog/WL-1795907476-dylan-1-HACK-059-hack.6TjdfJ.md · HACK-059
 
 ## Live summary
-- Done: npm --prefix web test -- --run src/features/landing src/features/negocio && build && design-lint exit 0; capturas 390/1280 en .uak-shots/HACK-059; red RED_OK · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ]
-- Decision: Orden de menú solo como función pura groupOrder; NavBar fuera de Paths
-- Why: Paths limitan a landing/negocio
-- Failing: ninguno
-- Commands: npm --prefix web test -- --run src/features/landing src/features/negocio
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/64; run .uak/bin/smoke
+- Done: todos: menú por rol (groupOrder en MenuBar/App.tsx), DemoBanner en #cobrar, pruebas menu.test.tsx con red, capturas 390/1280; aprobado por dylan-5 en b905068
+- Decision: Paths ampliados por el humano a NavBar.tsx y App.tsx; capturas fuera del repo
+- Why: el rechazo pedía conectar groupOrder y el aviso fuera de landing/negocio
+- Failing: -
+- Commands: npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint
+- Next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano)
 
 ## History
 - 1795907476 | CLAIMED | dylan-1 | claim; next: test rojo de `landing_shows_business_and_client_entries`. | Harness: unknown | Model: unknown
@@ -18,3 +18,4 @@
 - 1795909445 | REVIEW | dylan-1 | heartbeat; lease until 1795923845 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909681 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/64; evidence: npm --prefix web test -- --run src/features/landing src/features/negocio && build && design-lint exit 0; capturas 390/1280 en .uak-shots/HACK-059; red RED_OK · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ] · red at e9caebc: AssertionError: expected [ 'Mi negocio', 'Clientes' ] to deeply equal [ 'Clientes', 'Mi negocio' ]; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909937 | REVIEW | dylan-5 | review; approve; SHA b9050684f65f11ec047b99effefd23fc462ededc; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795910000 | REVIEW | dylan-1 | checkpoint; next: bash .uak/bin/uak merge HACK-059 (esperando OK del humano) | Harness: claude-code | Model: claude-sonnet-5-5
