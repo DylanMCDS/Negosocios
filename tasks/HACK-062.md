@@ -16,7 +16,7 @@ Next: el humano corre: bash .uak/bin/uak merge HACK-062
 PR: https://github.com/DylanMCDS/Negosocios/pull/63
 Evidence: npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint exit 0 (6 tests); CLS #aliados Chromium PerformanceObserver reduced-motion, API +0.8 s: 390 px 0.103->0.0014, 1280 px 0.0079; esqueleto 1 fila y estado vacío con min-h-28; capturas .uak-shots/HACK-062; design-critic SHIP 322d963. Fuera de alcance: héroe de Aliados según DESIGN.md y nav de 1280 recortada · red at 55c5b21: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-5 (unknown); reviewer dylan-1 (claude-sonnet-5-5) approve; merged-by dylan-5 (unknown)
-Events: 6
+Events: 7
 Checkpoints: 2
 Sessions: 2
 Last-Checkpoint: 1795908934

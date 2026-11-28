@@ -15,3 +15,4 @@
 - 1795908142 | REVIEW | dylan-1 | review; approve; SHA 322d9636aff33a65a5c0b21b59dafd9429f05e2c; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795908266 | INTEGRATED | dylan-5 | merge; smoke and Verify PASS (smoke: full); commit 49b22eb372588585cf02722bdae140b617c98f45; reviewer dylan-1 | Harness: unknown | Model: unknown
 - 1795908934 | INTEGRATED | dylan-5 | checkpoint; next: el humano corre: bash .uak/bin/uak merge HACK-062 | Harness: unknown | Model: unknown
+- 1795908943 | INTEGRATED | dylan-5 | handoff; next: el humano corre: bash .uak/bin/uak merge HACK-062 | Harness: unknown | Model: unknown
