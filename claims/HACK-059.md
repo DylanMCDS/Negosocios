@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/landing/, web/src/features/negocio/
 Depends: HACK-040
 Verify: `npm --prefix web test -- --run src/features/landing src/features/negocio && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795922455
-Updated: 1795908055
+Lease-Until: 1795922917
+Updated: 1795908517
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/64; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/64
