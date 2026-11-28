@@ -15,4 +15,4 @@ Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
 Next: design-critic (390/1280, reduced motion) → .uak-shots/HACK-058/critic.txt; gh pr create; uak done HACK-058 --pr URL --evidence ...
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 346
