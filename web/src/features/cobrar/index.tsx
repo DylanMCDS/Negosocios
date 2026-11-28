@@ -419,10 +419,11 @@ export default function Cobrar() {
                   <input
                     type="checkbox"
                     role="switch"
-                    className="size-6 accent-brand"
+                    className="peer sr-only"
                     checked={voiceOn}
                     onChange={(e) => { setVoiceOn(e.target.checked); writeVoiceEnabled(e.target.checked); }}
                   />
+                  <span aria-hidden="true" className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2" />
                 </label>
                 <div className="flex flex-col gap-2">
                   <label className="flex flex-col gap-2 text-ink-2">
