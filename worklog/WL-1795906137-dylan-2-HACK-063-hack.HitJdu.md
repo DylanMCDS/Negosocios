@@ -10,3 +10,4 @@
 
 ## History
 - 1795906137 | CLAIMED | dylan-2 | claim; next: test rojo de `tapping_partner_selects_the_partner_not_the_origin`. | Harness: unknown | Model: unknown
+- 1795906272 | CLAIMED | dylan-2 | heartbeat; lease until 1795908972 | Harness: claude-code | Model: claude-sonnet-5-5

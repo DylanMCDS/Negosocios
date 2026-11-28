@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/explorar/, web/src/features/perfil/ProfileView.tsx, web/src/features/perfil/alianzas.test.tsx
 Depends: HACK-051
 Verify: `npm --prefix web test -- --run src/features/explorar src/features/perfil && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795908837
-Updated: 1795906137
+Lease-Until: 1795908972
+Updated: 1795906272
 Task-Base: 9a9b66547f7400af2328e426b1e7874426c59158
 Next: test rojo de `tapping_partner_selects_the_partner_not_the_origin`.
 PR: -
