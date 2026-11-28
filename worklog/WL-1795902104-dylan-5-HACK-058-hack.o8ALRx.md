@@ -6,7 +6,7 @@
 - Why: App.tsx fuera de Paths; el menú con el mismo hash no dispara hashchange
 - Failing: -
 - Commands: npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/58; run .uak/bin/smoke
+- Next: Integrated in main: 92404fbef03b64614d8edbc21f1938c0a5985168
 
 ## History
 - 1795902104 | CLAIMED | dylan-5 | claim; next: test rojo de `double_tap_creates_single_order`. | Harness: unknown | Model: unknown
@@ -14,3 +14,4 @@
 - 1795902392 | REVIEW | dylan-5 | done; PR https://github.com/DylanMCDS/Negosocios/pull/58; evidence: npm --prefix web test -- --run src/features/cobrar && build && design-lint exit 0 en f3704ff; 7 pruebas con nombre (charge.test.tsx) verdes; design-critic VERDICT: SHIP f3704ff a 390 y 1280 (aviso de cobro parecido visible sin scroll, un solo botón relleno) · red at f7ccdd9: AssertionError: expected '' to be '#cobrar/qr' // Object.is equality; reviewer: - | Harness: unknown | Model: unknown
 - 1795905238 | REVIEW | dylan-5 | heartbeat; lease until 1795919638 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795905336 | REVIEW | dylan-2 | review; approve; SHA f3704ff5dcd5f09f505fb508a435738f4415ed42; reviewer dylan-2 | Harness: unknown | Model: unknown
+- 1795905437 | INTEGRATED | dylan-5 | merge; smoke and Verify PASS (smoke: full); commit 92404fbef03b64614d8edbc21f1938c0a5985168; reviewer dylan-2 | Harness: unknown | Model: unknown
