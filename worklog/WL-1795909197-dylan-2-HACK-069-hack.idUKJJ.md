@@ -13,3 +13,4 @@
 - 1795909286 | CLAIMED | dylan-2 | heartbeat; lease until 1795911986 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909329 | CLAIMED | dylan-2 | checkpoint; next: uak done HACK-069 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909355 | REVIEW | dylan-2 | done; PR https://github.com/DylanMCDS/Negosocios/pull/65; evidence: bash .uak/bin/smoke-project exit 0; docs/RIESGOS-JURADO.md cubre objeciones, 'Lo que todavía no sabemos' y 'Limitaciones conocidas del demo'; cifras externas con enlace y sin verificar; sin cambios de código · no red: docs, sin tests; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795909648 | REVIEW | dylan-5 | review; approve; SHA 62ef7d93bb25f30dc34629162ee3f8f7c94f451a; reviewer dylan-5 | Harness: claude-code | Model: claude-sonnet-5-5

@@ -15,10 +15,10 @@ Task-Base: 247556201022896929f136756bbdb0c8ebbc0c83
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/65; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/65
 Evidence: bash .uak/bin/smoke-project exit 0; docs/RIESGOS-JURADO.md cubre objeciones, 'Lo que todavía no sabemos' y 'Limitaciones conocidas del demo'; cifras externas con enlace y sin verificar; sin cambios de código · no red: docs, sin tests
-Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 4
+Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5); reviewer dylan-5 (claude-sonnet-5-5) approve
+Events: 5
 Checkpoints: 1
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 1795909329
 Progress: 0 commit(s) since the claim · last: 2475562 Merge HACK-065 reviewed by dylan-1 (16 minutes ago) · 0 uncommitted tracked file(s) · at 1795909286
 Progress-Head: 2475562/4294967295
