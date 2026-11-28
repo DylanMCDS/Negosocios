@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 55c5b21 Merge HACK-066 reviewed by dylan-2 (5 minutes ago) · 0 uncommitted tracked file(s) · at 1795907533
+Progress-Head: 55c5b21/4294967295
+Progress-Changed: 1795907533
+Away: 1795907533
