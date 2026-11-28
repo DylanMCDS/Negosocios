@@ -9,10 +9,10 @@ Priority: P2
 Paths: web/src/features/aliados/
 Depends: HACK-048
 Verify: `npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795910218
-Updated: 1795907518
+Lease-Until: 1795910281
+Updated: 1795907581
 Task-Base: 55c5b21dd10f6e251edda4a11d12b57abb57ad91
-Next: test rojo de `aliados_loading_renders_skeleton_with_final_height`.
+Next: medir CLS 390/1280 en navegador, capturas en .uak-shots/HACK-062, design-critic, uak done
 PR: -
 Evidence: -
 Thread-Read: 0
