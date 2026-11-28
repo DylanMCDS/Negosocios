@@ -15,3 +15,4 @@
 - 1795909687 | REVIEW | dylan-2 | review; approve; SHA b44c293e958a416a60e302c2040b86d2f0d43dcc; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795909762 | INTEGRATED | dylan-5 | merge; smoke and Verify PASS (smoke: full); commit cc9cc350707628b6444296e9fca6a46bfd4c2971; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795910012 | INTEGRATED | dylan-5 | checkpoint; next: uak wait HACK-068 --for approve; si rechazan, corregir y uak done --note | Harness: claude-code | Model: claude-sonnet-5-5
+- 1795910027 | INTEGRATED | dylan-5 | handoff; next: uak wait HACK-068 --for approve; si rechazan, corregir y uak done --note | Harness: claude-code | Model: claude-sonnet-5-5

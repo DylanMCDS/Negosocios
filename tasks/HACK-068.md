@@ -16,7 +16,7 @@ Next: uak wait HACK-068 --for approve; si rechazan, corregir y uak done --note
 PR: https://github.com/DylanMCDS/Negosocios/pull/66
 Evidence: npm --prefix web test -- --run src/features/cierre && build && design-lint exit 0; 3 tests nuevos verdes; capturas 390/1280 en .uak-shots/HACK-068; design-critic SHIP b44c293 · red at 2475562: AssertionError: expected 'Tu renta del local ($1,200) vence en …' to match /Datos de ejemplo/
 Participants: author dylan-5 (unknown); author dylan-5 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-5 (claude-sonnet-5-5)
-Events: 6
+Events: 7
 Checkpoints: 1
 Sessions: 2
 Last-Checkpoint: 1795910012
