@@ -27,3 +27,28 @@ it("profile_hash_navigation_loads_the_next_business", async () => {
   window.location.hash = "#perfil/cafe";
   await waitFor(() => expect(screen.getByRole("heading", { name: "Café cercano" })).toBeInTheDocument());
 });
+
+it("missing_business_shows_does_not_exist_message", async () => {
+  window.location.hash = "#perfil/noexiste";
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ detail: "not found" }), { status: 404 })));
+  render(<Perfil />);
+  expect(await screen.findByText("Este negocio no existe")).toBeInTheDocument();
+  expect(screen.queryByText(/No pudimos cargar este negocio/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
+});
+
+it("network_error_keeps_retry_message", async () => {
+  window.location.hash = "#perfil/rosa";
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 500 })));
+  render(<Perfil />);
+  expect(await screen.findByText(/No pudimos cargar este negocio\. Revisa tu conexión\./)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+});
+
+it("missing_business_links_to_explorar", async () => {
+  window.location.hash = "#perfil/noexiste";
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ detail: "not found" }), { status: 404 })));
+  render(<Perfil />);
+  await screen.findByText("Este negocio no existe");
+  expect(screen.getByRole("link", { name: /explorar/i }).getAttribute("href")).toBe("#explorar");
+});
