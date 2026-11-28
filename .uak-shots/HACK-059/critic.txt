@@ -1,8 +1,0 @@
-VERDICT: SHIP e9caebc
-Scores: Recipe 1, Same product 2, Hierarchy 1, Surfaces 2, Shell 1 (waived: 9-entry nav clip is HACK-005, pre-existing), Content 2, States 1, Craft 2, Landing 2, Signature 1, Numbers 2, Refs 1.
-No P1. h1 "Cobra con CoDi y sabe cuanto ganaste hoy" + awning + phone/QR "Pagado" hero visible at the 1280 fold; entries under h1; banner one line at 1280, tight at 390; negocio banner spacing fixed. design-lint: DESIGN_LINT_PASS.
-P2 landing: no filled primary button at the fold (entries are white cards; make "Cobrar en mi puesto" a filled CTA).
-P2 landing-1280: phone frame cut at fold (~y=800); "Puesto:" line is extra chrome above banner.
-P2 shell: 9-entry top nav clips "Divi..." (out of scope, HACK-005); locked inicio nav had 6 plus Explorar.
-Refs diffs: locked inicio has awning flush under nav (here it sits inset below banner, hurts mildly), left-aligned h1 with Cobrar con QR filled CTA (missing here), generous 96px margins (here 32px, denser, fine).
-Files read: .uak-shots/HACK-059/{landing,negocio}-{1280,390}.png, web/public/design-lock/screens/inicio-1280.png, web/DESIGN.md. No refs dir.
