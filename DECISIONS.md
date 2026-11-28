@@ -116,3 +116,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795901227 | plan --amend | dylan/dylan | amended: HACK-057 HACK-058 | Why: scope or criteria fixed before review
 - 1795901233 | plan | dylan/dylan | tasks added: HACK-063 HACK-064 | Why: backlog without PR (Plan-Channel: claims)
 - 1795901776 | HACK-051 | directory de negocios + búsqueda amplia radius_km=25000; perfil solo enlaza a Explorar | Why: dylan-3 rechazó: aliados filtrados, fuera de radio, perfil sin red, scroll móvil
+- 1795901795 | HACK-056 | FadeIn como contenedor fijo del overlay Pagado; esqueleto h-40 para que el alto no salte | Why: criterio: sin cambio de alto al llegar datos; fixed dentro de un transform se colapsa
