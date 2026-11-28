@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Coffee, Flower, Leaf, MapPin, NavigationArrow, Star, Storefront, X } from "@phosphor-icons/react";
+import { ArrowLeft, Coffee, Flower, Leaf, MapPin, NavigationArrow, Star, Storefront, X } from "@phosphor-icons/react";
 import { api } from "../../lib/api";
 import { Button, Chip, PageHeader, PageLayout, Surface } from "../../lib/ui";
 import type { Profile } from "../perfil/model";
@@ -368,6 +368,11 @@ export default function Explorar() {
         }
       >
         <div className="relative isolate flex flex-col gap-3">
+          {fromProfile && directory[fromProfile] && (
+            <a className="inline-flex min-h-11 items-center gap-2 self-start font-display text-accent underline underline-offset-4" href={`#perfil/${encodeURIComponent(fromProfile)}`}>
+              <ArrowLeft size={20} aria-hidden="true" />{`Volver al perfil de ${directory[fromProfile].name}`}
+            </a>
+          )}
           <div ref={mapEl} tabIndex={-1} className="h-[60dvh] min-h-96 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-300px)] md:min-h-96" aria-label="Mapa de negocios cercanos" />
           {current && <PreviewCard key={current.business_id} business={current} reputation={reputation[current.business_id]} trigger={trigger.current} onClose={closePreview}
             partners={partners} items={pool} onPick={pickPartner} onBack={trail.length ? goBack : null} startOpen={current.business_id === fromProfile} />}
