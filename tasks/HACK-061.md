@@ -9,17 +9,17 @@ Priority: P0
 Paths: app/db.py, app/services/expenses.py, app/services/orders.py, app/tests/test_concurrency.py
 Depends: HACK-002
 Verify: `uv run pytest -q app/tests`
-Lease-Until: 1795919645
-Updated: 1795905245
+Lease-Until: 1795920000
+Updated: 1795905600
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: Humano: Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR
+Next: bash .uak/bin/uak merge HACK-061 (autorizado por humano) y luego uak integrate si aplica
 PR: https://github.com/DylanMCDS/Negosocios/pull/57
 Evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (unknown) approve; merged-by dylan-1 (unknown)
-Events: 6
-Checkpoints: 1
+Events: 7
+Checkpoints: 2
 Sessions: 3
-Last-Checkpoint: 1795902168
+Last-Checkpoint: 1795905600
 Task-Tip: e6603f594547df494be040e77da27ce5f812bd2b
 Progress: 2 commit(s) since the claim · last: e6603f5 chore: remove accidental local db from HACK-061 (51 minutes ago) · 0 uncommitted tracked file(s) · at 1795905245
 Progress-Head: e6603f5/2262605012
