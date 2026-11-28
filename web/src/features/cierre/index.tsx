@@ -39,7 +39,16 @@ export default function Cierre() {
   return (
     <>
       <PageHeader title="Cierre del día" lead="Cobros con CoDi y gastos de hoy" action={demo ? <DataBadge /> : undefined} />
-      <PageLayout aside={<PromoSimulator />}>
+      <PageLayout
+        aside={
+          <details className="rounded-xl border border-hairline">
+            <summary className="flex min-h-14 cursor-pointer items-center px-4 font-display">Simular una promoción</summary>
+            <div className="p-4 pt-0">
+              <PromoSimulator />
+            </div>
+          </details>
+        }
+      >
         {failed && <p role="alert">No pudimos cargar tu cierre. Intenta de nuevo.</p>}
         {!closing && !failed && <SkeletonList rows={3} rowClassName="h-40" label="Cargando tu día" />}
         {closing && (
