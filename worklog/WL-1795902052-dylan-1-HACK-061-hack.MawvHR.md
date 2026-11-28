@@ -6,7 +6,7 @@
 - Why: 500s concurrentes
 - Failing: none
 - Commands: uv run pytest -q app/tests
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
+- Next: Humano: Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR
 
 ## History
 - 1795902052 | CLAIMED | dylan-1 | claim; next: test rojo de `concurrent_closing_reads_all_return_200` con 20 hilos y una base en archivo temporal. | Harness: unknown | Model: unknown
@@ -14,3 +14,4 @@
 - 1795902194 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/57; evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}; reviewer: - | Harness: unknown | Model: unknown
 - 1795905245 | REVIEW | dylan-1 | heartbeat; lease until 1795919645 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1795905522 | REVIEW | dylan-2 | review; approve; SHA e6603f594547df494be040e77da27ce5f812bd2b; reviewer dylan-2 | Harness: unknown | Model: unknown
+- 1795905575 | REVIEW | dylan-1 | merge rechazado; Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR | Harness: unknown | Model: unknown

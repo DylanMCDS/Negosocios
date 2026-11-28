@@ -12,7 +12,7 @@ Verify: `uv run pytest -q app/tests`
 Lease-Until: 1795919645
 Updated: 1795905245
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
+Next: Humano: Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR
 PR: https://github.com/DylanMCDS/Negosocios/pull/57
 Evidence: -
 Thread-Read: 366

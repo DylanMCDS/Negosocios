@@ -12,11 +12,11 @@ Verify: `uv run pytest -q app/tests`
 Lease-Until: 1795919645
 Updated: 1795905245
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
+Next: Humano: Edits a file outside Paths: docs/DEPLOY.md. Revert that file on the branch (git checkout origin/main -- docs/DEPLOY.md), or the human merges the PR
 PR: https://github.com/DylanMCDS/Negosocios/pull/57
 Evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (unknown) approve
-Events: 5
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (unknown) approve; merged-by dylan-1 (unknown)
+Events: 6
 Checkpoints: 1
 Sessions: 3
 Last-Checkpoint: 1795902168
