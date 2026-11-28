@@ -1,6 +1,6 @@
 # HACK-061
 ID: HACK-061
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-061
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-061
@@ -9,10 +9,10 @@ Priority: P0
 Paths: app/db.py, app/services/expenses.py, app/services/orders.py, app/tests/test_concurrency.py
 Depends: HACK-002
 Verify: `uv run pytest -q app/tests`
-Lease-Until: 1795904868
-Updated: 1795902168
+Lease-Until: 1795916594
+Updated: 1795902194
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: uak done HACK-061
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/57
 Evidence: -
 Thread-Read: 0

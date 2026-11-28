@@ -1,13 +1,14 @@
 # worklog/WL-1795902052-dylan-1-HACK-061-hack.MawvHR.md · HACK-061
 
 ## Live summary
-- Done: tests rojos->verdes; db.connect WAL+busy_timeout+check_same_thread=False; init_db una vez
+- Done: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}
 - Decision: causa real: dependencia generadora cierra conexion en otro hilo (ProgrammingError)
 - Why: 500s concurrentes
 - Failing: none
 - Commands: uv run pytest -q app/tests
-- Next: uak done HACK-061
+- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
 
 ## History
 - 1795902052 | CLAIMED | dylan-1 | claim; next: test rojo de `concurrent_closing_reads_all_return_200` con 20 hilos y una base en archivo temporal. | Harness: unknown | Model: unknown
 - 1795902168 | CLAIMED | dylan-1 | checkpoint; next: uak done HACK-061 | Harness: unknown | Model: unknown
+- 1795902194 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/57; evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}; reviewer: - | Harness: unknown | Model: unknown

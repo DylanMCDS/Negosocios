@@ -1,6 +1,6 @@
 # HACK-061
 ID: HACK-061
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-061
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-061
@@ -9,14 +9,15 @@ Priority: P0
 Paths: app/db.py, app/services/expenses.py, app/services/orders.py, app/tests/test_concurrency.py
 Depends: HACK-002
 Verify: `uv run pytest -q app/tests`
-Lease-Until: 1795904868
-Updated: 1795902168
+Lease-Until: 1795916594
+Updated: 1795902194
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: uak done HACK-061
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/57; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/57
+Evidence: uv run pytest -q app/tests exit 0 (suite completa verde, test_concurrency 5 corridas verdes); 20 peticiones simultaneas a closing/today todas 200 con mismo cuerpo; mixtas 20 sin fallos · red at f7ccdd9: E   AssertionError: assert 'expenses' not in {'businesses', 'expenses', 'orders', 'payments', 'webhook_events'}
 Participants: author dylan-1 (unknown)
-Events: 2
+Events: 3
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795902168
+Task-Tip: 46470857cb7e2b1f06da00fb443a8d1a0c2525f0
