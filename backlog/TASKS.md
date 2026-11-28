@@ -598,3 +598,30 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** rosa_profile_has_menu_and_description, rosa_profile_never_overwrites_owner_edits, rosa_profile_is_idempotent, rosa_profile_never_exposes_clabe
 - **Verify:** `uv run pytest -q app/tests/test_profile_rosa.py app/tests/test_profile.py`
 - **Next step:** test rojo de `rosa_profile_has_menu_and_description`.
+## HACK-061 · Servidor: las peticiones simultáneas no deben dar 500 (SQLite sin espera por bloqueo y `init_db` en cada petición)
+
+- **Type:** fix
+- **Priority:** P0
+- **Estimate:** 45 min
+- **Rubric / Spec:** C5, C4, C3 · smoke de navegador en producción 2026-11-28: `GET /api/closing/today?business_id=rosa` con 12 peticiones simultáneas devolvió 500 en 10 de 12; con 8 mezcladas con perfil y alianzas, 6 de 8 fallaron; con una sola petición da 200. Explica el "Cierre a veces no carga" y que los números del día parezcan cambiar entre cargas.
+- **Depends on:** HACK-002
+- **Paths:** app/db.py, app/services/expenses.py, app/services/orders.py, app/tests/test_concurrency.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** Causa probable (confirmar con la prueba roja antes de cambiar nada): cada petición que usa `expenses.get_conn` y `orders.database` llama a `init_db`, un `executescript` con todos los `CREATE TABLE`, sobre el mismo archivo SQLite; `db.connect` no fija espera por bloqueo ni modo WAL, y `orders.database` fija `busy_timeout` después de `init_db`, no antes., `db.connect` fija `PRAGMA busy_timeout` (15000 ms) **antes** de cualquier otra sentencia y `PRAGMA journal_mode = WAL`, y mantiene `foreign_keys = ON`., El esquema se crea una vez por proceso (marca por ruta de base de datos), no en cada petición; el arranque de la app sigue creándolo antes de atender la primera petición., Con 20 peticiones simultáneas a `GET /api/closing/today` **todas** responden 200 y con el mismo cuerpo; lo mismo con 20 mezcladas entre cierre, perfil, alianzas y creación de cobro con `Fake` de pey., Sin cambios en el esquema ni en los contratos HTTP; las pruebas existentes siguen verdes; sin pruebas editadas., Documentar en una línea en `docs/DEPLOY.md` que la base usa WAL (no hace falta tocar ese archivo si ya lo dice otro; avisar en la nota de `done`).
+- **Tests:** concurrent_closing_reads_all_return_200, concurrent_mixed_requests_do_not_fail, init_db_runs_once_per_process, connection_sets_busy_timeout_before_schema_and_wal
+- **Verify:** `uv run pytest -q app/tests`
+- **Next step:** test rojo de `concurrent_closing_reads_all_return_200` con 20 hilos y una base en archivo temporal.
+
+## HACK-062 · Aliados: sin salto de diseño al cargar en móvil
+
+- **Type:** fix
+- **Priority:** P2
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5 · smoke de navegador 2026-11-28: `#aliados` mide CLS 0.35 a 0.43 a 390 px (el resto de pantallas mide 0 a 0.03); el criterio de HACK-048 era "sin saltos de diseño"
+- **Depends on:** HACK-048
+- **Paths:** web/src/features/aliados/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Mientras cargan las alianzas se reserva el alto final con un esqueleto de `web/src/lib/motion/` (`SkeletonList`), y al llegar los datos la lista no cambia de alto ni empuja el contenido de abajo., El deslizador de descuento, el formulario y los negocios sugeridos aparecen sin desplazar lo que ya se ve., Con `prefers-reduced-motion` sin desplazamientos., CLS de `#aliados` a 390 y 1280 por debajo de 0.1 (se mide en el navegador con `PerformanceObserver` de `layout-shift` y se anota en la nota de `done`)., Recipe: list · Hero: lista de alianzas., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** aliados_loading_renders_skeleton_with_final_height, aliados_list_does_not_shift_content_below
+- **Verify:** `npm --prefix web test -- --run src/features/aliados && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `aliados_loading_renders_skeleton_with_final_height`.

@@ -112,3 +112,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795898954 | HACK-055 | hook useSavedCoupons en cupones, compartido por puntos y pagar; sólo vista previa del descuento | Why: redeem exige orden pendiente con total ya descontado; no se puede reservar sobre un cobro a importe completo
 - 1795899142 | HACK-055 | descuento en pagar/puntos es vista previa; el canje real exige cobro nuevo con total descontado | Why: redeem sólo acepta cobros pendientes ya con el total descontado
 - 1795899950 | plan | dylan/dylan | tasks added: HACK-057 HACK-058 HACK-059 HACK-060 | Why: backlog without PR (Plan-Channel: claims)
+- 1795900819 | plan | dylan/dylan | tasks added: HACK-061 HACK-062 | Why: backlog without PR (Plan-Channel: claims)
