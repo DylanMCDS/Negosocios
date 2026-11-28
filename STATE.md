@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795905575
+Updated: 1795905588
 AVAILABLE: HACK-059 HACK-060 HACK-062 HACK-063 HACK-064 HACK-065 HACK-066 HACK-067 HACK-068 HACK-069 
 CLAIMED: -
 BLOCKED: -
@@ -14,11 +14,11 @@ HACK-061 | REVIEW | dylan-1 | until 1795919645
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795902219 | HACK-058 | QR con hash propio #cobrar/qr para que el menú Cobrar sea un cambio real; inflight ref contra doble toque; aviso de cobro parecido (60 s) con waiting | W
 - 1795902250 | HACK-057 | Acciones dentro del aviso si faltan gastos, bajo el total de gastos si no (evita botones duplicados que rompen getByRole existentes) | Why: tests existent
 - 1795903093 | allow | dylan | test change: HACK-057 | Why: Voz renombrado a Gastos, autorizado en criterio y confirmado por el humano en la sesión
 - 1795905379 | plan --amend | dylan/dylan | amended: HACK-059 HACK-063 HACK-064 | Why: scope or criteria fixed before review
 - 1795905385 | plan | dylan/dylan | tasks added: HACK-065 HACK-066 HACK-067 HACK-068 HACK-069 | Why: backlog without PR (Plan-Channel: claims)
+- 1795905588 | HACK-057 | no mezclar sin orden del humano (pidió trabajar hasta review) | Why: merge es acción externa
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

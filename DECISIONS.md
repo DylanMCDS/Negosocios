@@ -124,3 +124,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795903093 | allow | dylan | test change: HACK-057 | Why: Voz renombrado a Gastos, autorizado en criterio y confirmado por el humano en la sesión
 - 1795905379 | plan --amend | dylan/dylan | amended: HACK-059 HACK-063 HACK-064 | Why: scope or criteria fixed before review
 - 1795905385 | plan | dylan/dylan | tasks added: HACK-065 HACK-066 HACK-067 HACK-068 HACK-069 | Why: backlog without PR (Plan-Channel: claims)
+- 1795905588 | HACK-057 | no mezclar sin orden del humano (pidió trabajar hasta review) | Why: merge es acción externa
