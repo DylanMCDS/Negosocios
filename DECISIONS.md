@@ -119,3 +119,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795901795 | HACK-056 | FadeIn como contenedor fijo del overlay Pagado; esqueleto h-40 para que el alto no salte | Why: criterio: sin cambio de alto al llegar datos; fixed dentro de un transform se colapsa
 - 1795901813 | HACK-054 | redeem al confirmar con la clave de idempotencia del cobro; teclado bloqueado tras aplicar | Why: contrato HACK-053: redeem antes de emitir QR
 - 1795902168 | HACK-061 | causa real: dependencia generadora cierra conexion en otro hilo (ProgrammingError) | Why: 500s concurrentes
+- 1795902219 | HACK-058 | QR con hash propio #cobrar/qr para que el menú Cobrar sea un cambio real; inflight ref contra doble toque; aviso de cobro parecido (60 s) con waiting | Why: App.tsx fuera de Paths; el menú con el mismo hash no dispara hashchange

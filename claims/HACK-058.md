@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/cobrar/
 Depends: HACK-052
 Verify: `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795904804
-Updated: 1795902104
+Lease-Until: 1795904919
+Updated: 1795902219
 Task-Base: f7ccdd9aea232c0b53aebddce4e33338392db45c
-Next: test rojo de `double_tap_creates_single_order`.
+Next: design-critic (390/1280, reduced motion) → .uak-shots/HACK-058/critic.txt; gh pr create; uak done HACK-058 --pr URL --evidence ...
 PR: -
 Evidence: -
 Thread-Read: 0
