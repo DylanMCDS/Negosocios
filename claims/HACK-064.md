@@ -15,4 +15,4 @@ Task-Base: 8371846414e02326564c3363b7faca34c390578e
 Next: test rojo de `cobrar_open_qr_controls_have_names`.
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 404
