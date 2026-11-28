@@ -445,18 +445,18 @@ export default function Cobrar() {
                   </Button>
                 </div>
               )}
-              {dup && (
-                <div role="alert" className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
-                  <p>{`Ya tienes un cobro de ${pesos(dup.amount_cents)} pendiente: ¿abrirlo o crear otro?`}</p>
-                  <div className="flex gap-3">
-                    <Button size="sm" onClick={() => { openWaiting(dup); setDup(null); }}>Abrir</Button>
-                    <Button size="sm" variant="secondary" onClick={() => void charge(true)}>Crear otro</Button>
-                  </div>
-                </div>
-              )}
               {(
                 <div data-thumb-bar className="fixed inset-x-0 bottom-16 z-10 border-t border-hairline bg-surface p-3 shadow-bar md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-                  <Button className="w-full" onClick={() => void charge()} disabled={amountCents <= 0 || phase === "creating" || !active}>
+                  {dup && (
+                    <div role="alert" className="mb-3 flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+                      <p>{`Ya tienes un cobro de ${pesos(dup.amount_cents)} pendiente: ¿abrirlo o crear otro?`}</p>
+                      <div className="flex gap-3">
+                        <Button size="sm" onClick={() => { openWaiting(dup); setDup(null); }}>Abrir</Button>
+                        <Button size="sm" variant="secondary" onClick={() => void charge(true)}>Crear otro</Button>
+                      </div>
+                    </div>
+                  )}
+                  <Button className="w-full" variant={dup ? "secondary" : "primary"} onClick={() => void charge()} disabled={amountCents <= 0 || phase === "creating" || !active}>
                     {phase === "creating" ? (
                       <>
                         <CircleNotch size={24} className="motion-pulse" aria-hidden="true" />
