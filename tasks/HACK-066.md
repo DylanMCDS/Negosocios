@@ -9,14 +9,14 @@ Priority: P1
 Paths: web/src/features/cobrar/
 Depends: HACK-058
 Verify: `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795908549
-Updated: 1795905849
+Lease-Until: 1795909243
+Updated: 1795906543
 Task-Base: 9a9b66547f7400af2328e426b1e7874426c59158
-Next: test rojo de `paid_order_speaks_received_amount_once` con `speechSynthesis` simulado.
+Next: capturas 390/1280 en .uak-shots/HACK-066, design-critic, uak done
 PR: -
 Evidence: -
 Participants: author dylan-1 (unknown)
-Events: 1
-Checkpoints: 0
+Events: 2
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1795906543
