@@ -126,3 +126,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795905385 | plan | dylan/dylan | tasks added: HACK-065 HACK-066 HACK-067 HACK-068 HACK-069 | Why: backlog without PR (Plan-Channel: claims)
 - 1795905588 | HACK-057 | no mezclar sin orden del humano (pidió trabajar hasta review) | Why: merge es acción externa
 - 1795905600 | HACK-061 | causa real: get_conn cierra conexion en otro hilo; check_same_thread=False + WAL + busy_timeout primero + init_db una vez | Why: 500s concurrentes en cierre
+- 1795906371 | HACK-063 | Enlace <a href=#perfil/id> sobre el mapa; seleccion de aliado ya funcionaba en jsdom | Why: Unico test rojo era el boton Volver
