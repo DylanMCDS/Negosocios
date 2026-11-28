@@ -121,3 +121,32 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** route_change_uses_transition_and_respects_reduced_motion, loading_states_render_skeleton_not_text, motion_tokens_are_single_source, pagado_screen_fades_in
 - **Verify:** `npm --prefix web test -- --run src/lib src/App && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** quitar de la rama lo que dependa de cierre/cobrar/dividir, correr Verify y `uak done` con la nota de la enmienda.
+## HACK-057 · Gastos: "Agregar gasto" siempre visible en Cierre y la pantalla de dictado se llama "Gastos"
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 40 min
+- **Rubric / Spec:** C5, C4 · informe QA sin contexto 2026-11-28: "Registrar un gasto se logró, pero solo por Voz"; "dejar siempre visible Agregar gasto en Cierre y renombrar Voz como Gastos por voz"
+- **Depends on:** HACK-047
+- **Paths:** web/src/features/cierre/, web/src/features/voz/, web/src/features/negocio/nav.test.tsx, web/src/test/nav.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** Cuando el formulario de gasto rechaza algo (importe vacío o en cero, categoría sin elegir), muestra un mensaje en español junto al campo, tanto en Cierre como en la pantalla de gastos por voz; nunca un rechazo mudo (hallazgo R2-2 y R2-5 del informe QA)., Hoy "Agregar gasto" sólo aparece dentro del aviso "Faltan tus gastos": en cuanto hay un gasto, ya no hay forma de agregar otro desde Cierre. Debe haber un botón **Agregar gasto** y un enlace **Dictar gasto** **siempre visibles** en la sección de gastos de Cierre, con o sin aviso., El aviso "Faltan tus gastos" se conserva y sigue llevando a las mismas acciones., La entrada del menú que hoy dice "Voz" pasa a decir **Gastos** y el título de la pantalla a **Gastos por voz**; en móvil la etiqueta cabe sin recortarse; el orden del menú no cambia., La ruta `#voz` sigue funcionando (no se rompen enlaces ni el botón "Ver en Cierre")., Las pruebas del menú que nombran "Voz" se actualizan a "Gastos" (cambio autorizado de pruebas existentes por Dylan)., Recipe: form · Hero: el importe del gasto., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** expense_form_shows_message_when_rejecting, add_expense_button_visible_even_with_expenses, dictate_expense_link_always_visible, nav_label_is_gastos_and_title_is_gastos_por_voz, voz_route_still_works
+- **Verify:** `npm --prefix web test -- --run src/features/cierre src/features/voz src/features/negocio src/test && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `add_expense_button_visible_even_with_expenses`.
+
+
+## HACK-058 · Cobrar: respuesta inmediata al pulsar "Cobrar" y sin cobros duplicados
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5, C4 · informe QA sin contexto 2026-11-28: "dar retroalimentación al pulsar Cobrar para evitar cobros duplicados" (quedaron 2 cobros de $1 pendientes)
+- **Depends on:** HACK-052
+- **Paths:** web/src/features/cobrar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Con un QR abierto hay un botón **Nuevo cobro** que vuelve al teclado, y tocar **Cobrar** en el menú también regresa al teclado (hoy no hace nada; hallazgo R2-4 del informe QA)., Cuando **Cobrar** está deshabilitado (sin importe, importe en cero o importe inválido), un texto visible debajo explica por qué ("Escribe un importe para cobrar"), en lugar de dejar el botón apagado sin motivo (hallazgo del informe QA)., Al pulsar **Cobrar** el botón se desactiva en el mismo instante y muestra **"Creando tu cobro…"** (con indicador), de modo que un segundo toque no crea otro cobro., Un doble toque o un reintento por red lenta reutiliza la misma clave de idempotencia y produce **un solo cobro**., Si falla, el botón vuelve a estar activo con el mensaje de error actual y sin perder el importe tecleado., Si ya hay un cobro pendiente del mismo importe en el mismo puesto creado en los últimos 60 s, antes de crear otro se avisa "Ya tienes un cobro de $X pendiente: ¿abrirlo o crear otro?"., Con `prefers-reduced-motion` el indicador no se anima con desplazamiento., Recipe: form · Hero: el botón Cobrar y su estado., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** new_charge_button_returns_to_keypad, cobrar_menu_item_returns_to_keypad_when_qr_open, disabled_cobrar_explains_why, cobrar_button_disables_and_shows_creating_text, double_tap_creates_single_order, failure_reenables_button_and_keeps_amount, similar_recent_pending_order_asks_before_creating_another
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `double_tap_creates_single_order`.
+
