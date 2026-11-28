@@ -16,7 +16,7 @@ Next: Integrated in main: f7ccdd9aea232c0b53aebddce4e33338392db45c
 PR: https://github.com/DylanMCDS/Negosocios/pull/56
 Evidence: Verify (tests cupones/pagar/puntos, build, design-lint) exit 0; smoke exit 0; 5 tests nombrados verdes; capturas 390/1280 + design-critic SHIP fdb29ef · red at ffb1b25: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-4 (unknown); author dylan-1 (claude-sonnet-5-5); author dylan-1 (unknown); reviewer dylan-5 (claude-sonnet-5-5) approve; merged-by dylan-1 (unknown)
-Events: 10
+Events: 11
 Checkpoints: 3
 Sessions: 4
 Last-Checkpoint: 1795899142
