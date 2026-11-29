@@ -721,3 +721,30 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** none
 - **Verify:** `bash .uak/bin/smoke-project`
 - **Next step:** crear `docs/RIESGOS-JURADO.md` con el índice de objeciones.
+## HACK-070 · Menú de escritorio: sin scroll horizontal con las 11 entradas
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 45 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 3 (H5, R2-9, R3-5) y medición propia en producción 2026-11-28: el contenedor del menú mide 1075 px con 11 entradas que ocupan 1251 px, igual a 1280, 1440 y 1920 de ancho, así que Dividir queda a medias y hay scroll horizontal
+- **Depends on:** HACK-059
+- **Paths:** web/src/lib/ui/NavBar.tsx, web/src/lib/ui/NavBar.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** A 1280, 1440 y 1920 px el menú superior no tiene scroll horizontal ni entradas cortadas: sus 11 entradas caben, o las menos usadas pasan a un botón **Más** con la misma lista que ya usa el menú móvil, sin ocultar Cobrar, Cierre ni Explorar., La causa es el ancho máximo del contenedor (1075 px) frente al contenido (1251 px): corregirla de raíz (más ancho disponible, menos relleno entre entradas o la entrada **Más**) y no con un `overflow` nuevo., El menú móvil de 5 entradas no cambia, ni las etiquetas ni el orden de los grupos; las pruebas existentes del menú no se editan (lo que haga falta se prueba en un archivo nuevo)., `lib/ui/` lo importan otras tareas: no cambiar props ni exports., Recipe: shell · Hero: la barra de navegación., Captura a 1280, 1440 y 390; design-critic SHIP.
+- **Tests:** desktop_menu_has_no_horizontal_overflow_with_all_entries, overflow_entries_move_under_mas_button, primary_entries_always_visible, mobile_menu_unchanged
+- **Verify:** `npm --prefix web test -- --run src/lib src/test && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `desktop_menu_has_no_horizontal_overflow_with_all_entries` midiendo `scrollWidth` frente a `clientWidth`.
+
+## HACK-071 · Pulido de Cobrar y Dividir: "Pedir por celular", "Aviso de voz" y "$0.50"
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 30 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 3 (R3-1, R2-5, R3-6, R3-4)
+- **Depends on:** HACK-066
+- **Paths:** web/src/features/cobrar/, web/src/features/dividir/
+- **Freeze-Allowed:** yes
+- **Acceptance:** En **Pedir por celular**, un número inválido (por ejemplo "123") muestra **"Escribe un número de 10 dígitos"** junto al campo y el botón Enviar explica por qué está deshabilitado; con 10 dígitos se habilita., El interruptor **Aviso de voz** lleva un texto breve que dice qué hace ("Dice en voz alta cuánto recibiste cuando te pagan") y su estado se lee por nombre accesible., Dividir muestra siempre dos decimales: dividir $1 en 2 da **"$0.50"** y no "$0.5"; revisar el resto de importes de la pantalla., Sin cambios de lógica de cobros ni de dividir., Recipe: form · Hero: el campo de celular y su mensaje., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** invalid_phone_shows_ten_digits_message, voice_toggle_has_explanatory_text, dividir_amounts_always_show_two_decimals
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `dividir_amounts_always_show_two_decimals` con $1 en 2 partes.
