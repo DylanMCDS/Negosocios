@@ -15,4 +15,4 @@ Task-Base: 535ec193ab28b2a79555942b517f1904f38f6e6e
 Next: test rojo de `dividir_amounts_always_show_two_decimals` con $1 en 2 partes.
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 410
