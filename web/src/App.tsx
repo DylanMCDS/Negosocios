@@ -45,13 +45,13 @@ const ALIASES: Record<string, string> = { gastos: "voz" };
 function NotFound() {
   const link = "inline-flex min-h-11 items-center rounded-full px-5 font-display text-[length:var(--text-s)]";
   return (
-    <>
+    <div className="flex min-h-[55dvh] flex-col justify-center">
       <PageHeader title="No encontramos esa página" lead="El enlace no existe o cambió de lugar. Puedes volver al inicio o cobrar." />
-      <div className="flex flex-wrap gap-3 py-8">
+      <div className="flex flex-wrap gap-3 py-6">
         <a href="#landing" className={`${link} bg-accent text-accent-ink`}>Inicio</a>
         <a href="#cobrar" className={`${link} bg-surface text-ink shadow-lift`}>Cobrar</a>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -139,8 +139,8 @@ export default function App() {
         />
       }
     >
-      {view.id !== "pagar" && view.id !== "negocio" && <ActiveBusiness />}
-      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "landing" && <DemoBanner />}
+      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "notfound" && <ActiveBusiness />}
+      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "landing" && view.id !== "notfound" && <DemoBanner />}
       <div key={active} ref={box} className="motion-route">
         {Screen ? <Screen /> : <Soon title={view.label} />}
       </div>
