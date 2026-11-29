@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CaretLeft, CaretRight, CheckCircle, Minus, Plus, QrCode } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, CheckCircle, CircleNotch, Minus, Plus, QrCode } from "@phosphor-icons/react";
 import { api, ApiError, isLive, useTick } from "../../lib/api";
 import type { Business, Closing, Order } from "../../lib/types";
 import { Button, Chip, DataBadge, PageHeader, SkeletonList, Stat, Surface } from "../../lib/ui";
@@ -137,7 +137,10 @@ function SplitForm({ orderId, total, concept, onDone }: { orderId: string; total
   const partsOk = amounts.every((a) => Number.isFinite(a) && a >= 1) && (custom || n <= total);
   const valid = custom ? diff === 0 && partsOk : partsOk;
 
+  const taken = useRef(false);
   async function create() {
+    if (taken.current) return;
+    taken.current = true;
     setBusy(true);
     setFailed(null);
     try {
@@ -150,6 +153,7 @@ function SplitForm({ orderId, total, concept, onDone }: { orderId: string; total
       else if (error.status === 409 && /dividida/i.test(error.detail ?? "")) setFailed({ kind: "split" });
       else setFailed({ kind: "reason", text: `No pudimos crear los cobros. ${error.detail ?? ""}`.trim() });
     } finally {
+      taken.current = false;
       setBusy(false);
     }
   }
@@ -208,7 +212,14 @@ function SplitForm({ orderId, total, concept, onDone }: { orderId: string; total
           </p>
         )}
         {failed?.kind === "reason" && <p role="alert" className="rounded-md bg-bad p-3 text-bad-ink">{failed.text}</p>}
-        <Button onClick={create} disabled={!valid || busy}>Crear cobros</Button>
+        <Button onClick={create} disabled={!valid || busy} aria-busy={busy}>
+          {busy ? (
+            <>
+              <CircleNotch size={24} className="motion-pulse" aria-hidden="true" />
+              {`Creando tus cobros… (${amounts.length} partes)`}
+            </>
+          ) : "Crear cobros"}
+        </Button>
       </Surface>
     </div>
   );
