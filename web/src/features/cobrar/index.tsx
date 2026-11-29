@@ -69,7 +69,7 @@ function PushToPhone({ orderId }: { orderId: string }) {
     }
   };
   if (!open) {
-    return <Button variant="secondary" size="sm" aria-label="Enviar al celular del cliente" onClick={() => setOpen(true)}>Pedir por celular</Button>;
+    return <Button data-push variant="secondary" size="sm" className="min-h-11 w-full"onClick={() => setOpen(true)}>Enviar al celular del cliente</Button>;
   }
   return (
     <div className="flex flex-col gap-2">
@@ -130,6 +130,7 @@ export default function Cobrar() {
   }, []);
   const amountCents = toCents(digits);
   const [waitingAll, setWaiting] = useState<Order[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
   useTick();
   const waiting = waitingAll.filter(isLive);
   useEffect(() => {
@@ -146,6 +147,32 @@ export default function Cobrar() {
       writePending(open.map((o) => o.id));
       setWaiting(open);
     });
+    return () => { live = false; };
+  }, []);
+
+  // Reload on "#cobrar/qr/<id>": ask the server for that order and show its QR again.
+  useEffect(() => {
+    const m = /^#cobrar\/qr\/([^/?]+)/.exec(window.location.hash);
+    if (!m) return;
+    let live = true;
+    const back = (msg: string) => {
+      if (!live) return;
+      window.history.replaceState(null, "", "#cobrar");
+      setNotice(msg);
+    };
+    api<{ order: Order }>(`/orders/${m[1]}`).then(
+      ({ order: o }) => {
+        if (!live) return;
+        if (o.status === "paid") back("Ese cobro ya se pagó.");
+        else if (o.status !== "pending" || !isLive(o)) back("Ese cobro ya venció. Crea uno nuevo.");
+        else {
+          idempotencyKey.current = o.idempotency_key;
+          setOrder(o);
+          setPhase("pending");
+        }
+      },
+      () => back("No encontramos ese cobro. Crea uno nuevo."),
+    );
     return () => { live = false; };
   }, []);
 
@@ -236,6 +263,9 @@ export default function Cobrar() {
   const retry = () => void create();
 
   const reset = () => {
+    // A charge still waiting for payment stays one tap away as a chip.
+    if (phase === "pending" && order) setWaiting((list) => [...list.filter((x) => x.id !== order.id), order]);
+    setNotice(null);
     setDigits("");
     setConcept("");
     setRefCode("");
@@ -289,7 +319,7 @@ export default function Cobrar() {
   const qrOpen = phase === "pending" && !!orderId;
   useEffect(() => {
     if (!qrOpen) return;
-    window.history.replaceState(null, "", "#cobrar/qr");
+    window.history.replaceState(null, "", `#cobrar/qr/${orderId}`);
     const back = () => {
       if (window.location.hash === "#cobrar") {
         setOrder(null);
@@ -299,9 +329,9 @@ export default function Cobrar() {
     window.addEventListener("hashchange", back);
     return () => {
       window.removeEventListener("hashchange", back);
-      if (window.location.hash === "#cobrar/qr") window.history.replaceState(null, "", "#cobrar");
+      if (window.location.hash.startsWith("#cobrar/qr")) window.history.replaceState(null, "", "#cobrar");
     };
-  }, [qrOpen]);
+  }, [qrOpen, orderId]);
 
   const keypad = (
     <div className="grid w-full max-w-[420px] grid-cols-3 gap-3" role="group" aria-label="Teclado numérico">
@@ -320,6 +350,23 @@ export default function Cobrar() {
         <Backspace size={24} aria-hidden="true" />
       </Button>
     </div>
+  );
+
+  const actions = order && phase === "pending" && (
+    <>
+      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.id}`}>
+        Abrir página de pago
+      </a>
+      <div className="col-span-2"><PushToPhone orderId={order.id} /></div>
+      {order.amount_cents > 1 && (
+        <Button variant="secondary" size="sm" className="min-h-11" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
+          Dividir este cobro
+        </Button>
+      )}
+      <Button variant="secondary" size="sm" className="min-h-11" onClick={reset}>
+        Nuevo cobro
+      </Button>
+    </>
   );
 
   return (
@@ -364,8 +411,20 @@ export default function Cobrar() {
             )}
           </Surface>
           {showOrder && order.qr_string ? (
-            <div className="order-1 relative flex justify-center rounded-lg lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 border border-line bg-tint p-3 md:p-12">
-              <QrCubes value={order.qr_string} dim={phase === "paid"} />
+            <div data-testid="qr-block" className="order-1 flex flex-col items-center gap-3 lg:contents">
+              <div className="relative flex w-full flex-col items-center gap-2 rounded-lg border border-line bg-tint p-3 md:p-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                {phase === "pending" && (
+                  <p aria-hidden="true" className="flex items-center gap-2 font-display lg:hidden">{pesos(order.amount_cents)} <Chip size="sm" tone="warn">Pendiente</Chip></p>
+                )}
+                <div className="w-full max-w-[170px] md:max-w-[300px]">
+                  <QrCubes value={order.qr_string} dim={phase === "paid"} />
+                </div>
+              </div>
+              {phase === "pending" && (
+                <div data-testid="qr-actions" className="grid w-full max-w-[420px] grid-cols-2 gap-2 lg:col-start-2 lg:row-start-2 lg:max-w-none">
+                  {actions}
+                </div>
+              )}
             </div>
           ) : (
             keypad
@@ -374,22 +433,6 @@ export default function Cobrar() {
         <aside className={showOrder ? "flex min-w-0 flex-col gap-6 lg:col-start-2 lg:row-start-2" : "flex min-w-0 flex-col gap-6"}>
           {showOrder ? (
             <>
-              {phase === "pending" && (
-                <a className="inline-flex min-h-11 items-center text-ink-2 underline" href={`#pagar/${order.id}`}>
-                  Abrir página de pago
-                </a>
-              )}
-              {phase === "pending" && <PushToPhone orderId={order.id} />}
-              {phase === "pending" && (
-                <Button variant="secondary" onClick={reset}>
-                  Nuevo cobro
-                </Button>
-              )}
-              {phase === "pending" && order.amount_cents > 1 && (
-                <Button variant="secondary" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
-                  Dividir este cobro
-                </Button>
-              )}
               {phase === "paid" && (
                 <FadeIn className="fixed inset-0 z-20 bg-bg">
                   <div role="status" className="flex h-full flex-col items-center justify-center gap-8 p-6 text-center">
@@ -460,6 +503,7 @@ export default function Cobrar() {
                   )}
                 </div>
               </Surface>
+              {notice && <p role="status" className="rounded-md bg-surface p-3 text-ink">{notice}</p>}
               {phase === "failed" && (
                 <div role="alert" className="flex flex-col gap-3 text-ink">
                   <p>No pudimos crear el cobro. Tu cliente no ha pagado nada.</p>

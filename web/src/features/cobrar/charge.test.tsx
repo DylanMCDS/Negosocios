@@ -42,7 +42,7 @@ describe("Cobrar: nuevo cobro y menú", () => {
 
   it("cobrar_menu_item_returns_to_keypad_when_qr_open", async () => {
     await charged();
-    expect(window.location.hash).toBe("#cobrar/qr");
+    expect(window.location.hash).toMatch(/^#cobrar\/qr\/\w+$/);
     await act(async () => {
       window.location.hash = "cobrar"; // what the menu does when Cobrar is tapped
       window.dispatchEvent(new HashChangeEvent("hashchange"));
