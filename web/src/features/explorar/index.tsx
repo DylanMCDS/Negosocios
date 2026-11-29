@@ -343,7 +343,7 @@ export default function Explorar() {
 
   return (
     <>
-      <PageHeader title="Explorar" lead="Negocios cerca de ti que cobran con CoDi." />
+      <PageHeader title="Explorar" />
       <PageLayout
         aside={
           <div className="flex flex-col gap-6">
@@ -391,7 +391,7 @@ export default function Explorar() {
             </a>
           )}
           <div className="relative isolate">
-          <div ref={mapEl} tabIndex={-1} className="h-[60dvh] min-h-96 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-300px)] md:min-h-96" aria-label="Mapa de negocios cercanos" />
+          <div ref={mapEl} tabIndex={-1} className="h-[45dvh] min-h-72 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-200px)] md:min-h-96" aria-label="Mapa de negocios cercanos" />
           {current && <PreviewCard key={current.business_id} business={current} reputation={reputation[current.business_id]} trigger={trigger.current} onClose={closePreview}
             partners={partners} items={pool} onPick={pickPartner} onBack={trail.length ? goBack : null} startOpen={current.business_id === fromProfile} />}
           </div>
