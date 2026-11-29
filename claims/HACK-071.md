@@ -15,4 +15,4 @@ Task-Base: 535ec193ab28b2a79555942b517f1904f38f6e6e
 Next: humano decide: arreglar nav del shell (otra tarea) o aceptar el FIX; luego uak done HACK-071
 PR: -
 Evidence: -
-Thread-Read: 410
+Thread-Read: 412
