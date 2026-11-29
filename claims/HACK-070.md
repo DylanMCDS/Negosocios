@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/lib/ui/NavBar.tsx, web/src/lib/ui/NavBar.test.tsx
 Depends: HACK-059
 Verify: `npm --prefix web test -- --run src/lib src/test && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795914923
-Updated: 1795912223
+Lease-Until: 1795914988
+Updated: 1795912288
 Task-Base: 535ec193ab28b2a79555942b517f1904f38f6e6e
 Next: test rojo de `desktop_menu_has_no_horizontal_overflow_with_all_entries` midiendo `scrollWidth` frente a `clientWidth`.
 PR: -
