@@ -412,8 +412,8 @@ export default function Cobrar() {
           </Surface>
           {showOrder && order.qr_string ? (
             <div data-testid="qr-block" className="order-1 flex flex-col items-center gap-4 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
-              <div className="relative flex w-full justify-center rounded-lg border border-line bg-tint p-3 md:p-12">
-                <div className="w-full max-w-[220px] md:max-w-[420px]">
+              <div className="relative flex w-full justify-center rounded-lg border border-line bg-tint p-3 md:p-6">
+                <div className="w-full max-w-[220px] md:max-w-[320px]">
                   <QrCubes value={order.qr_string} dim={phase === "paid"} />
                 </div>
               </div>
