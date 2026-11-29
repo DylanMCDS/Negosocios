@@ -69,7 +69,7 @@ function PushToPhone({ orderId }: { orderId: string }) {
     }
   };
   if (!open) {
-    return <Button data-push variant="secondary" className="min-h-11" onClick={() => setOpen(true)}>Enviar al celular del cliente</Button>;
+    return <Button data-push variant="secondary" size="sm" className="min-h-11 w-full"onClick={() => setOpen(true)}>Enviar al celular del cliente</Button>;
   }
   return (
     <div className="flex flex-col gap-2">
@@ -354,16 +354,16 @@ export default function Cobrar() {
 
   const actions = order && phase === "pending" && (
     <>
-      <a className="inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-3 text-center text-ink-2 underline" href={`#pagar/${order.id}`}>
+      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.id}`}>
         Abrir página de pago
       </a>
-      <PushToPhone orderId={order.id} />
+      <div className="col-span-2"><PushToPhone orderId={order.id} /></div>
       {order.amount_cents > 1 && (
-        <Button variant="secondary" className="min-h-11" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
+        <Button variant="secondary" size="sm" className="min-h-11" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
           Dividir este cobro
         </Button>
       )}
-      <Button variant="secondary" className="min-h-11" onClick={reset}>
+      <Button variant="secondary" size="sm" className="min-h-11" onClick={reset}>
         Nuevo cobro
       </Button>
     </>
@@ -411,14 +411,17 @@ export default function Cobrar() {
             )}
           </Surface>
           {showOrder && order.qr_string ? (
-            <div data-testid="qr-block" className="order-1 flex flex-col items-center gap-4 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
-              <div className="relative flex w-full justify-center rounded-lg border border-line bg-tint p-3 md:p-6">
-                <div className="w-full max-w-[220px] md:max-w-[320px]">
+            <div data-testid="qr-block" className="order-1 flex flex-col items-center gap-3 lg:contents">
+              <div className="relative flex w-full flex-col items-center gap-2 rounded-lg border border-line bg-tint p-3 md:p-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                {phase === "pending" && (
+                  <p aria-hidden="true" className="flex items-center gap-2 font-display lg:hidden">{pesos(order.amount_cents)} <Chip size="sm" tone="warn">Pendiente</Chip></p>
+                )}
+                <div className="w-full max-w-[170px] md:max-w-[300px]">
                   <QrCubes value={order.qr_string} dim={phase === "paid"} />
                 </div>
               </div>
               {phase === "pending" && (
-                <div data-testid="qr-actions" className="grid w-full max-w-[420px] grid-cols-2 gap-2">
+                <div data-testid="qr-actions" className="grid w-full max-w-[420px] grid-cols-2 gap-2 lg:col-start-2 lg:row-start-2 lg:max-w-none">
                   {actions}
                 </div>
               )}
