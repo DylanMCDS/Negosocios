@@ -144,3 +144,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795910172 | plan --amend | dylan/dylan-1 | amended: HACK-064 Paths: web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/explorar/, web/src/features/cupones/ → web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/cupones/; Verify changed; | Why: scope or criteria fixed before review
 - 1795910379 | HACK-067 | grid cells 60px by zoom, keep selected+allies as pins, group tap zooms +2 | Why: no new libs, package.json untouched
 - 1795912120 | plan | dylan/dylan-1 | tasks added: HACK-070 HACK-071 | Why: backlog without PR (Plan-Channel: claims)
+- 1795912634 | HACK-070 | Negocio y Gastos quedan en línea por prueba existente; Más lista el resto | Why: contenedor 1075 vs 1251 px
