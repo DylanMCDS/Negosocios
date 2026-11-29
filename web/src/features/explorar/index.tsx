@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Coffee, Flower, Leaf, MapPin, NavigationArrow, Star, Storefront, X } from "@phosphor-icons/react";
 import { api } from "../../lib/api";
-import { Button, Chip, PageHeader, PageLayout, Surface } from "../../lib/ui";
+import { Button, Chip, PageLayout, Surface } from "../../lib/ui";
 import type { Profile } from "../perfil/model";
 import { clusterPins } from "./cluster";
 
