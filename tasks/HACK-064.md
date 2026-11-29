@@ -1,6 +1,6 @@
 # HACK-064
 ID: HACK-064
-State: CLAIMED
+State: REVIEW
 Owner: dylan-5
 Branch: feat/hack-064
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-064
@@ -9,14 +9,14 @@ Priority: P2
 Paths: web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/features/cupones/
 Depends: HACK-057, HACK-058, HACK-063
 Verify: `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795913036
-Updated: 1795910336
+Lease-Until: 1795924952
+Updated: 1795910552
 Task-Base: 8371846414e02326564c3363b7faca34c390578e
-Next: test rojo de `cobrar_open_qr_controls_have_names`.
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/68; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/68
+Evidence: npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint exit 0; 4 pruebas *_have_names + self-test del helper verdes; 0 controles sin nombre en Cobrar QR, Dividir, Puntos, Mis cupones y hoja Más; sin cambios de UI ni dependencias · red at 8371846: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-5 (unknown); author dylan-5 (claude-sonnet-5-5)
-Events: 2
+Events: 3
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: 8371846 Merge HACK-059 reviewed b
 Progress-Head: 8371846/4294967295
 Progress-Changed: 1795910318
 Away: 1795910318
+Task-Tip: 86b8a6fd38784f9f1557111a961a3620f47e8916
