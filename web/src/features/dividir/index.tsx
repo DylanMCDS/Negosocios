@@ -4,7 +4,6 @@ import { api, ApiError, isLive, useTick } from "../../lib/api";
 import type { Business, Closing, Order } from "../../lib/types";
 import { Button, Chip, DataBadge, PageHeader, SkeletonList, Stat, Surface } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
-import { mxn } from "../../lib/ui/locked/demoDay";
 import { getBusinessId } from "../negocio/businessId";
 import QrCubes from "./QrCubes";
 
@@ -32,6 +31,8 @@ interface Split {
 }
 
 const isSplit = (d: unknown): d is Split => typeof d === "object" && d !== null && Array.isArray((d as Split).parts);
+// Always two decimals: $0.50, never $0.5.
+const mxn = (cents: number) => `${cents < 0 ? "-" : ""}$${Math.floor(Math.abs(cents) / 100).toLocaleString("es-MX")}.${String(Math.abs(cents) % 100).padStart(2, "0")}`;
 const toCents = (pesos: string) => Math.round(Number(pesos.replace(",", ".")) * 100);
 
 /** Equal parts in integer centavos: the leftover cents go to the first part (same rule as the server). */
@@ -219,6 +220,7 @@ function PartPush({ orderId, idx }: { orderId: string; idx: number }) {
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<{ kind: "idle" } | { kind: "sent"; last4: string } | { kind: "error" }>({ kind: "idle" });
   const digits = phone.replace(/\D/g, "");
+  const invalid = digits.length > 0 && digits.length !== 10;
   async function send() {
     setState({ kind: "idle" });
     try {
@@ -243,9 +245,10 @@ function PartPush({ orderId, idx }: { orderId: string; idx: number }) {
     <div className="flex w-full flex-col gap-2">
       <label className="flex flex-col gap-1 text-[length:var(--text-s)] text-ink-2">
         Celular de tu cliente (10 dígitos)
-        <input className={field} type="tel" inputMode="tel" autoComplete="tel-national" maxLength={14} value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <input className={field} type="tel" inputMode="tel" autoComplete="tel-national" maxLength={14} value={phone} aria-invalid={invalid} aria-describedby={invalid ? "part-phone-hint" : undefined} onChange={(e) => setPhone(e.target.value)} />
       </label>
-      <Button size="sm" disabled={digits.length !== 10} onClick={() => void send()}>Enviar</Button>
+      {invalid && <p id="part-phone-hint" className="text-[length:var(--text-s)] text-bad-ink">Escribe un número de 10 dígitos</p>}
+      <Button size="sm" disabled={digits.length !== 10} aria-describedby={invalid ? "part-phone-hint" : undefined} onClick={() => void send()}>Enviar</Button>
       {state.kind === "sent" && <p aria-live="polite" className="rounded-md bg-ok p-3 text-ok-ink">{`Enviamos el cobro al celular terminado en ${state.last4}. Tu cliente lo aprueba en su app.`}</p>}
       {state.kind === "error" && <p role="alert" className="rounded-md bg-bad p-3 text-bad-ink">No pudimos enviar el cobro al celular. Muestra el QR.</p>}
     </div>

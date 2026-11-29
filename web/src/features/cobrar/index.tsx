@@ -58,6 +58,7 @@ function PushToPhone({ orderId }: { orderId: string }) {
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<{ kind: "idle" } | { kind: "sent"; last4: string } | { kind: "error" }>({ kind: "idle" });
   const digits = phone.replace(/\D/g, "");
+  const invalid = digits.length > 0 && digits.length !== 10;
   const send = async () => {
     setState({ kind: "idle" });
     try {
@@ -74,9 +75,10 @@ function PushToPhone({ orderId }: { orderId: string }) {
     <div className="flex flex-col gap-2">
       <label className="flex flex-col gap-1 text-ink-2">
         Celular del cliente (10 dígitos)
-        <input className="min-h-14 rounded-lg border border-line bg-white px-4 text-ink" type="tel" inputMode="tel" autoComplete="tel-national" value={phone} maxLength={14} onChange={(e) => setPhone(e.target.value)} />
+        <input className="min-h-14 rounded-lg border border-line bg-white px-4 text-ink" type="tel" inputMode="tel" autoComplete="tel-national" value={phone} maxLength={14} aria-invalid={invalid} aria-describedby={invalid ? "push-phone-hint" : undefined} onChange={(e) => setPhone(e.target.value)} />
       </label>
-      <Button variant="secondary" size="sm" onClick={() => void send()} disabled={digits.length !== 10}>Enviar</Button>
+      {invalid && <p id="push-phone-hint" className="text-bad-ink">Escribe un número de 10 dígitos</p>}
+      <Button variant="secondary" size="sm" onClick={() => void send()} disabled={digits.length !== 10} aria-describedby={invalid ? "push-phone-hint" : undefined}>Enviar</Button>
       {state.kind === "sent" && <p aria-live="polite" className="rounded-md bg-ok p-3 text-ok-ink">{`Enviamos el cobro al celular terminado en ${state.last4}. Tu cliente lo aprueba en su app.`}</p>}
       {state.kind === "error" && <p role="alert" className="rounded-md bg-bad p-3 text-bad-ink">No pudimos enviar el cobro al celular. Muestra el QR.</p>}
     </div>
@@ -419,12 +421,14 @@ export default function Cobrar() {
                   <input
                     type="checkbox"
                     role="switch"
+                    aria-describedby="voice-hint"
                     className="peer sr-only"
                     checked={voiceOn}
                     onChange={(e) => { setVoiceOn(e.target.checked); writeVoiceEnabled(e.target.checked); }}
                   />
                   <span aria-hidden="true" className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2" />
                 </label>
+                <p id="voice-hint" className="-mt-2 text-[length:var(--text-s)] text-ink-2">Dice en voz alta cuánto recibiste cuando te pagan</p>
                 <div className="flex flex-col gap-2">
                   <label className="flex flex-col gap-2 text-ink-2">
                     Cliente referido por (código)
