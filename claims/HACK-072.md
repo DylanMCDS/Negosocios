@@ -12,7 +12,7 @@ Verify: `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix
 Lease-Until: 1795929110
 Updated: 1795914710
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/71; run .uak/bin/smoke
+Next: Humano: New file outside Paths: web/src/App.route.test.tsx. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 PR: https://github.com/DylanMCDS/Negosocios/pull/71
 Evidence: -
 Thread-Read: 419
