@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 9456ad0 Merge HACK-071 reviewed by dylan-2 (13 minutes ago) · 0 uncommitted tracked file(s) · at 1795914478
+Progress-Head: 9456ad0/4294967295
+Progress-Changed: 1795914478
+Away: 1795914478
