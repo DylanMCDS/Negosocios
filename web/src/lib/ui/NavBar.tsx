@@ -78,13 +78,12 @@ export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
                 on ? "bg-tint text-accent" : "text-ink-2",
               )
             : cx(
-                "inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-display text-[length:var(--text-s)] 2xl:px-3",
+                "inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 font-display text-[length:var(--text-s)]",
                 on ? "bg-accent text-accent-ink" : "text-ink hover:bg-tint",
               )
         }
       >
-        {/* Below 2xl only the open page keeps its icon, so the whole row fits at 1280 without clipping. */}
-        <span className={mobile || on ? "contents" : "hidden 2xl:contents"}><Icon size={24} aria-hidden="true" /></span>
+        <Icon size={24} aria-hidden="true" />
         {entry.label}
       </button>
     );
