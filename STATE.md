@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795913687
+Updated: 1795914258
 AVAILABLE: -
 CLAIMED: -
 BLOCKED: -
@@ -13,11 +13,11 @@ Claims (first 24; status --task ID shows detail):
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795910172 | plan --amend | dylan/dylan-1 | amended: HACK-064 Paths: web/src/lib/ui/, web/src/features/cobrar/, web/src/features/dividir/, web/src/features/puntos/, web/src/featu
 - 1795910379 | HACK-067 | grid cells 60px by zoom, keep selected+allies as pins, group tap zooms +2 | Why: no new libs, package.json untouched
 - 1795912120 | plan | dylan/dylan-1 | tasks added: HACK-070 HACK-071 | Why: backlog without PR (Plan-Channel: claims)
 - 1795912634 | HACK-070 | Negocio y Gastos quedan en línea por prueba existente; Más lista el resto | Why: contenedor 1075 vs 1251 px
 - 1795912819 | HACK-071 | Formateo propio de pesos en dividir (mxn compartido es de otra ruta); hint de voz fuera del label | Why: no cambiar nombre accesible ni archivos fuera de 
+- 1795914258 | plan | dylan/dylan-1 | tasks added: HACK-072 HACK-073 | Why: backlog without PR (Plan-Channel: claims)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

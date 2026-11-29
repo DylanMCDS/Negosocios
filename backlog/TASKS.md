@@ -748,3 +748,30 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** invalid_phone_shows_ten_digits_message, voice_toggle_has_explanatory_text, dividir_amounts_always_show_two_decimals
 - **Verify:** `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `dividir_amounts_always_show_two_decimals` con $1 en 2 partes.
+## HACK-072 · Rutas desconocidas y marcado del menú: sin pantallas mudas ni dos opciones activas
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 35 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 4 (R4-1, R4-2, R4-5): `#gastos` y `#rutainventada` abren Cobrar en silencio; "Inicio" y "Más" se marcan a la vez; el botón central de la barra inferior no tiene nombre en Cobrar
+- **Depends on:** HACK-070
+- **Paths:** web/src/App.tsx, web/src/lib/ui/NavBar.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** Una ruta que no existe (`#rutainventada`) muestra una pantalla **"No encontramos esa página"** con botones a **Inicio** y **Cobrar**, y no abre Cobrar en silencio; la URL no se reescribe a otra cosa., Alias razonables llevan a su pantalla real: `#gastos` abre la de gastos (`#voz`) y la URL se corrige a la real., Con la hoja **Más** abierta solo queda marcada **Más**; al cerrarla vuelve a marcarse la pantalla actual., El botón central de la barra inferior tiene nombre accesible en todas las pantallas, también en Cobrar., Las rutas válidas (`#cobrar`, `#cierre`, `#explorar`, `#perfil/<id>`, `#pagar/<id>`, `/pagar/<id>`) no cambian de comportamiento; sin cambios de props ni exports en `lib/ui/`., Recipe: detail · Hero: el mensaje de ruta no encontrada., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** unknown_route_shows_not_found_with_links, gastos_alias_opens_voz_and_fixes_url, mas_sheet_marks_only_mas, center_button_has_accessible_name_in_cobrar, valid_routes_unchanged
+- **Verify:** `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `unknown_route_shows_not_found_with_links`.
+
+## HACK-073 · Cobrar en móvil: el QR sobrevive a recargar, los pendientes aparecen al instante y los botones del QR se ven
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 45 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 4 (R4-3, R4-6, R4-7, R4-8): recargar en `#cobrar/qr` pierde el QR; tras "Nuevo cobro" los chips de pendientes no aparecen hasta volver a entrar; los botones quedan una pantalla debajo del QR en móvil; el nombre accesible de "Pedir por celular" no coincide con su texto visible
+- **Depends on:** HACK-071
+- **Paths:** web/src/features/cobrar/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Al recargar con el QR abierto vuelve a verse **ese QR**: el id del cobro queda en la ruta (`#cobrar/qr/<id>`) y se pide al servidor; si el cobro ya no existe o venció, se explica y se vuelve al teclado., Tras pulsar **Nuevo cobro**, el recuadro **"Tienes N cobros pendientes"** aparece de inmediato con el cobro anterior, sin salir y volver a entrar., En móvil, **Abrir página de pago**, **Pedir por celular**, **Dividir este cobro** y **Nuevo cobro** se ven sin bajar una pantalla desde el QR (junto o encima de él), con objetivos táctiles de al menos 44 px., El nombre accesible de **Pedir por celular** empieza por su texto visible (por ejemplo "Pedir por celular al cliente")., Un cobro pagado, vencido o inexistente en la ruta no rompe la pantalla., Recipe: detail · Hero: el QR y sus acciones., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** reload_on_qr_route_restores_same_order, expired_order_on_qr_route_explains_and_returns_to_keypad, new_order_shows_pending_chips_immediately, qr_actions_are_visible_without_scrolling_on_mobile, push_to_phone_accessible_name_starts_with_visible_text
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `reload_on_qr_route_restores_same_order`.
