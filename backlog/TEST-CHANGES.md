@@ -8,3 +8,4 @@ Append-only. Format: - ID | epoch | human | reason. Why: a test is a spec; chang
 - HACK-045 | 1795820961 | dylan | Autorizado por Dylan: cambiar la aserción 'Elige tu cuenta' por 'Elige tu cobro' en la UI de HACK-045
 - HACK-052 | 1795894870 | dylan | dividir.test lists_pending_charges_to_split: expires_at del fixture relativo a la hora actual
 - HACK-057 | 1795903093 | dylan | Voz renombrado a Gastos, autorizado en criterio y confirmado por el humano en la sesión
+- HACK-073 | 1795915396 | Dylan-Martinez | Autorizado por la persona responsable: la ruta del QR pasa a #cobrar/qr/<id> (R4-3); charge.test.tsx:45 actualizado

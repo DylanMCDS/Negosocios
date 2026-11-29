@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1795915074
+Updated: 1795915396
 AVAILABLE: -
 CLAIMED: HACK-073 
 BLOCKED: -
@@ -14,11 +14,11 @@ HACK-073 | CLAIMED | dylan-5 | until 1795917375
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1795912819 | HACK-071 | Formateo propio de pesos en dividir (mxn compartido es de otra ruta); hint de voz fuera del label | Why: no cambiar nombre accesible ni archivos fuera de 
 - 1795914258 | plan | dylan/dylan-1 | tasks added: HACK-072 HACK-073 | Why: backlog without PR (Plan-Channel: claims)
 - 1795914295 | plan --amend | dylan/dylan-1 | amended: HACK-072 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx → web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css;
 - 1795914607 | HACK-072 | md→lg en NavBar; padding inferior en index.css | Why: 832x390 usaba barra de escritorio
 - 1795914675 | HACK-073 | Texto visible del botón = 'Enviar al celular del cliente' sin aria-label (tests existentes lo exigen) | Why: no puedo editar tests existentes
+- 1795915396 | allow | Dylan-Martinez | test change: HACK-073 | Why: Autorizado por la persona responsable: la ruta del QR pasa a #cobrar/qr/<id> (R4-3); charge.test.tsx:45 actuali
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
