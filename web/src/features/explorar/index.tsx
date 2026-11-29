@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Coffee, Flower, Leaf, MapPin, NavigationArrow, Star, Storefront, X } from "@phosphor-icons/react";
 import { api } from "../../lib/api";
-import { Button, Chip, PageHeader, PageLayout, Surface } from "../../lib/ui";
+import { Button, Chip, PageLayout, Surface } from "../../lib/ui";
 import type { Profile } from "../perfil/model";
+import { clusterPins } from "./cluster";
 
 // Demo tianguis (CDMX centro): where the map opens and the list is measured from until the person shares a location.
 const DEMO_CENTER = { lat: 19.432, lng: -99.133 };
@@ -152,6 +153,7 @@ export default function Explorar() {
   const [reputation, setReputation] = useState<Record<string, Reputation | null>>({});
   const [failed, setFailed] = useState(false);
   const [mapState, setMapState] = useState<"loading" | "ready" | "failed" | "no-tiles">("loading");
+  const [zoom, setZoom] = useState(15);
   const [note, setNote] = useState<string | null>(null);
   const mapEl = useRef<HTMLDivElement>(null);
   const paneEl = useRef<HTMLDivElement>(null);
@@ -228,6 +230,8 @@ export default function Explorar() {
         tiles.on("tileerror", () => setMapState((s) => (s === "ready" ? "no-tiles" : s)));
         tiles.addTo(map as never);
         mapRef.current = { L, map };
+        const syncZoom = () => { const z = (map as unknown as { getZoom?: () => number }).getZoom?.(); if (typeof z === "number") setZoom(z); };
+        (map as unknown as { on: (e: string, f: () => void) => void }).on("zoomend", syncZoom);
         setMapState("ready");
       } catch {
         if (!cancelled) setMapState("failed");
@@ -263,13 +267,22 @@ export default function Explorar() {
     const ref = mapRef.current;
     if (!ref || mapState === "failed") return;
     markers.current.forEach((m) => m.remove());
-    markers.current = shown.map((p) => {
+    // Close pins share a numbered circle; the selected business and its allies always keep their own pin.
+    const keep = selected ? [selected, ...partners.map((x) => x.partner_id)] : [];
+    markers.current = clusterPins(shown, zoom, keep).map((c) => {
+      if (c.kind === "group") {
+        const icon = ref.L.divIcon({ html: pinHtml(String(c.items.length), false), className: "", iconSize: [40, 40] });
+        const marker = ref.L.marker([c.lat, c.lng], { icon, title: `${c.items.length} negocios` }).addTo(ref.map as never);
+        marker.on("click", () => (ref.map as unknown as { setView: (l: number[], z: number) => void }).setView([c.lat, c.lng], Math.min(zoom + 2, 18)));
+        return marker;
+      }
+      const p = c.item;
       const icon = ref.L.divIcon({ html: pinHtml(p.category.charAt(0).toUpperCase(), false), className: "", iconSize: [40, 40] });
       const marker = ref.L.marker([p.lat, p.lng], { icon, title: p.name }).addTo(ref.map as never);
       marker.on("click", () => selectBusiness(p.business_id, marker.getElement() ?? mapEl.current));
       return marker;
     });
-  }, [shown, mapState, selectBusiness]);
+  }, [shown, mapState, selectBusiness, zoom, selected]); // eslint-disable-line react-hooks/exhaustive-deps
   // Recentre only when the centre changes: re-running it with the pins would undo the framing of a selected network.
   useEffect(() => {
     if (mapRef.current && mapState !== "failed") mapRef.current.map.setView([center.lat, center.lng], 15);
@@ -330,7 +343,7 @@ export default function Explorar() {
 
   return (
     <>
-      <PageHeader title="Explorar" lead="Negocios cerca de ti que cobran con CoDi." />
+      <h1 className="sr-only">Explorar</h1>
       <PageLayout
         aside={
           <div className="flex flex-col gap-6">
@@ -378,7 +391,7 @@ export default function Explorar() {
             </a>
           )}
           <div className="relative isolate">
-          <div ref={mapEl} tabIndex={-1} className="h-[60dvh] min-h-96 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-300px)] md:min-h-96" aria-label="Mapa de negocios cercanos" />
+          <div ref={mapEl} tabIndex={-1} className="h-[45dvh] min-h-72 w-full overflow-hidden rounded-lg border border-line bg-tint md:h-[calc(100dvh-260px)] md:min-h-[460px]" aria-label="Mapa de negocios cercanos" />
           {current && <PreviewCard key={current.business_id} business={current} reputation={reputation[current.business_id]} trigger={trigger.current} onClose={closePreview}
             partners={partners} items={pool} onPick={pickPartner} onBack={trail.length ? goBack : null} startOpen={current.business_id === fromProfile} />}
           </div>
