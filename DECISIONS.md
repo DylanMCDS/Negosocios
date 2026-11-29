@@ -147,3 +147,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795912634 | HACK-070 | Negocio y Gastos quedan en línea por prueba existente; Más lista el resto | Why: contenedor 1075 vs 1251 px
 - 1795912819 | HACK-071 | Formateo propio de pesos en dividir (mxn compartido es de otra ruta); hint de voz fuera del label | Why: no cambiar nombre accesible ni archivos fuera de Paths
 - 1795914258 | plan | dylan/dylan-1 | tasks added: HACK-072 HACK-073 | Why: backlog without PR (Plan-Channel: claims)
+- 1795914295 | plan --amend | dylan/dylan-1 | amended: HACK-072 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx → web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css; HACK-073 Paths: web/src/features/cobrar/ → web/src/features/cobrar/, web/src/features/dividir/; Verify changed; | Why: scope or criteria fixed before review

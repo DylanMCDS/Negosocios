@@ -221,3 +221,31 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** cobrar_open_qr_controls_have_names, dividir_parts_controls_have_names, puntos_list_controls_have_names, cupones_and_more_sheet_controls_have_names
 - **Verify:** `npm --prefix web test -- --run src/lib src/features/cobrar src/features/dividir src/features/puntos src/features/cupones && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `cobrar_open_qr_controls_have_names`.
+## HACK-072 · Menú y rutas: celular en horizontal sin scroll, rutas desconocidas con aviso y una sola opción marcada
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 50 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 4 (R4-4, R4-1, R4-2, R4-5): en un celular en horizontal (~832×390) aparece el menú de escritorio de 65 px de alto con scroll horizontal (HACK-070 arregló sólo el escritorio ancho); `#gastos` y `#rutainventada` abren Cobrar en silencio; "Inicio" y "Más" se marcan a la vez; el botón central de la barra inferior no tiene nombre en Cobrar
+- **Depends on:** HACK-070
+- **Paths:** web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css
+- **Freeze-Allowed:** yes
+- **Acceptance:** En celular en horizontal (~832×390) y en anchos de 768 a 1023 px **no hay scroll horizontal** ni un menú de escritorio de 65 px que ocupe casi la quinta parte del alto: se usa la barra inferior móvil (o el colapso a **Más**) hasta 1024 px de ancho; el escritorio de 1280 o más no cambia (lo dejó listo HACK-070)., Una ruta que no existe (`#rutainventada`) muestra una pantalla **"No encontramos esa página"** con botones a **Inicio** y **Cobrar**, y no abre Cobrar en silencio; la URL no se reescribe a otra cosa., Alias razonables llevan a su pantalla real: `#gastos` abre la de gastos (`#voz`) y la URL se corrige a la real., Con la hoja **Más** abierta solo queda marcada **Más**; al cerrarla vuelve a marcarse la pantalla actual., El botón central de la barra inferior tiene nombre accesible en todas las pantallas, también en Cobrar., Las rutas válidas (`#cobrar`, `#cierre`, `#explorar`, `#perfil/<id>`, `#pagar/<id>`, `/pagar/<id>`) no cambian de comportamiento; sin cambios de props ni exports en `lib/ui/`., Recipe: detail · Hero: el mensaje de ruta no encontrada., Captura a 390, 832×390 y 1280; design-critic SHIP.
+- **Tests:** landscape_832_has_no_horizontal_scroll_and_no_tall_top_bar, unknown_route_shows_not_found_with_links, gastos_alias_opens_voz_and_fixes_url, mas_sheet_marks_only_mas, center_button_has_accessible_name_in_cobrar, valid_routes_unchanged
+- **Verify:** `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `unknown_route_shows_not_found_with_links`.
+
+
+## HACK-073 · Cobrar en móvil: el QR sobrevive a recargar, los pendientes aparecen al instante y los botones del QR se ven
+
+- **Type:** fix
+- **Priority:** P1
+- **Estimate:** 45 min
+- **Rubric / Spec:** C5, C4 · informe QA corrida 4 (R4-3, R4-6, R4-7, R4-8): recargar en `#cobrar/qr` pierde el QR; tras "Nuevo cobro" los chips de pendientes no aparecen hasta volver a entrar; los botones quedan una pantalla debajo del QR en móvil; el nombre accesible de "Pedir por celular" no coincide con su texto visible
+- **Depends on:** HACK-071
+- **Paths:** web/src/features/cobrar/, web/src/features/dividir/
+- **Freeze-Allowed:** yes
+- **Acceptance:** Al pulsar **Crear cobros** en Dividir, el botón se desactiva y se ve **"Creando tus cobros…"** con el número de partes mientras se piden los QR (puede tardar más de 8 s); un segundo toque no crea otro juego de cobros (R4-10)., Al recargar con el QR abierto vuelve a verse **ese QR**: el id del cobro queda en la ruta (`#cobrar/qr/<id>`) y se pide al servidor; si el cobro ya no existe o venció, se explica y se vuelve al teclado., Tras pulsar **Nuevo cobro**, el recuadro **"Tienes N cobros pendientes"** aparece de inmediato con el cobro anterior, sin salir y volver a entrar., En móvil, **Abrir página de pago**, **Pedir por celular**, **Dividir este cobro** y **Nuevo cobro** se ven sin bajar una pantalla desde el QR (junto o encima de él), con objetivos táctiles de al menos 44 px., El nombre accesible de **Pedir por celular** empieza por su texto visible (por ejemplo "Pedir por celular al cliente")., Un cobro pagado, vencido o inexistente en la ruta no rompe la pantalla., Recipe: detail · Hero: el QR y sus acciones., Captura a 390 y 1280; design-critic SHIP.
+- **Tests:** dividir_shows_creating_status_and_blocks_second_tap, reload_on_qr_route_restores_same_order, expired_order_on_qr_route_explains_and_returns_to_keypad, new_order_shows_pending_chips_immediately, qr_actions_are_visible_without_scrolling_on_mobile, push_to_phone_accessible_name_starts_with_visible_text
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** test rojo de `reload_on_qr_route_restores_same_order`.
