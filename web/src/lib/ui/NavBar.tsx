@@ -36,6 +36,12 @@ export function buildMenu(modules: Record<string, { nav: FeatureNav }>): Menu {
   };
 }
 
+const MAIN_IDS = ["cierre", "cobrar", "explorar"];
+/** Above this many visible entries the top bar cannot fit them all (1251 px of content in 1075 px): the rest go under Más. */
+const INLINE_LIMIT = 7;
+/** Also kept inline on desktop (there is room): the mobile bar sends these two to Más. */
+const DESKTOP_IDS = [...MAIN_IDS, "negocio", "voz"];
+
 const GROUPS: Array<{ key: "negocio" | "clientes"; label: string }> = [
   { key: "negocio", label: "Mi negocio" },
   { key: "clientes", label: "Clientes" },
@@ -47,7 +53,15 @@ type Props = { menu: Menu; active: string; onSelect: (id: string) => void; group
    At 390 px the bottom bar has 5 entries: Inicio, Cierre, Cobrar (centre, highlighted), Explorar and Más, which opens the rest. */
 export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
   const order = groupOrder ?? ["negocio", "clientes"];
-  const groups = GROUPS.filter((g) => menu[g.key].length > 0).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+  const [moreOpen, setMoreOpen] = useState(false);
+  useEffect(() => setMoreOpen(false), [active]);
+  const visibleAll = [...menu.inicio, ...menu.negocio, ...menu.clientes];
+  const collapse = visibleAll.length > INLINE_LIMIT;
+  const home = menu.inicio[0];
+  const overflow = collapse ? visibleAll.filter((e) => e !== home && !DESKTOP_IDS.includes(e.id)) : [];
+  const inline = (list: MenuEntry[]) => list.filter((e) => !overflow.includes(e));
+  const overflowActive = overflow.some((e) => e.id === active);
+  const groups = GROUPS.filter((g) => inline(menu[g.key]).length > 0).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const button = (entry: MenuEntry, mobile: boolean) => {
     const Icon = entry.icon;
     const on = entry.id === active;
@@ -80,13 +94,55 @@ export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
       <nav aria-label="Principal" className="sticky top-0 z-10 hidden border-b border-hairline bg-bg md:block">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-8">
           <a href="#landing" className="shrink-0 font-display text-[length:var(--text-l)] text-accent">negosocios</a>
-          <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-surface p-1 shadow-lift">
-            {menu.inicio.map((e) => button(e, false))}
+          <div className="flex min-w-0 items-center gap-1 rounded-full bg-surface p-1 shadow-lift">
+            {inline(menu.inicio).map((e) => button(e, false))}
             {groups.map((g) => (
               <div key={g.key} role="group" aria-label={g.label} className="flex shrink-0 items-center gap-1 border-l border-hairline pl-1">
-                {menu[g.key].map((e) => button(e, false))}
+                {inline(menu[g.key]).map((e) => button(e, false))}
               </div>
             ))}
+            {collapse && (
+              <div className="relative shrink-0 border-l border-hairline pl-1">
+                <button
+                  type="button"
+                  aria-expanded={moreOpen}
+                  aria-current={overflowActive ? "page" : undefined}
+                  onClick={() => setMoreOpen((o) => !o)}
+                  className={cx(
+                    "inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 font-display text-[length:var(--text-s)]",
+                    overflowActive || moreOpen ? "bg-accent text-accent-ink" : "text-ink hover:bg-tint",
+                  )}
+                >
+                  <DotsThree size={24} weight="bold" aria-hidden="true" />
+                  Más
+                </button>
+                {moreOpen && (
+                  <div role="dialog" aria-label="Más opciones" className="absolute right-0 top-full z-20 mt-2 w-72 rounded-lg border border-hairline bg-surface p-2 shadow-lift">
+                    <ul className="grid gap-1">
+                      {overflow.map((e) => {
+                        const Icon = e.icon;
+                        return (
+                          <li key={e.id}>
+                            <button
+                              type="button"
+                              aria-current={e.id === active ? "page" : undefined}
+                              onClick={() => onSelect(e.id)}
+                              className={cx(
+                                "flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 font-display text-[length:var(--text-s)]",
+                                e.id === active ? "bg-tint text-accent" : "text-ink hover:bg-tint",
+                              )}
+                            >
+                              <Icon size={24} aria-hidden="true" />
+                              {e.label}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </nav>
@@ -94,8 +150,6 @@ export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
     </>
   );
 }
-
-const MAIN_IDS = ["cierre", "cobrar", "explorar"];
 
 function MobileBar({ menu, active, onSelect }: Props) {
   const [open, setOpen] = useState(false);
