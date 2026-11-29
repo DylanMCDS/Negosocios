@@ -9,17 +9,17 @@ Priority: P1
 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css
 Depends: HACK-070
 Verify: `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917166
-Updated: 1795914466
+Lease-Until: 1795917307
+Updated: 1795914607
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
-Next: test rojo de `unknown_route_shows_not_found_with_links`.
+Next: esperar SHIP de design-critic y uak done
 PR: -
 Evidence: -
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 2
-Checkpoints: 0
+Events: 3
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1795914607
 Progress: 0 commit(s) since the claim · last: 9456ad0 Merge HACK-071 reviewed by dylan-2 (13 minutes ago) · 0 uncommitted tracked file(s) · at 1795914466
 Progress-Head: 9456ad0/4294967295
 Progress-Changed: 1795914443

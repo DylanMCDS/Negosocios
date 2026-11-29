@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css
 Depends: HACK-070
 Verify: `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917166
-Updated: 1795914466
+Lease-Until: 1795917307
+Updated: 1795914607
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
-Next: test rojo de `unknown_route_shows_not_found_with_links`.
+Next: esperar SHIP de design-critic y uak done
 PR: -
 Evidence: -
 Thread-Read: 419
