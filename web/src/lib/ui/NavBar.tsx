@@ -49,7 +49,7 @@ const GROUPS: Array<{ key: "negocio" | "clientes"; label: string }> = [
 
 type Props = { menu: Menu; active: string; onSelect: (id: string) => void; groupOrder?: Array<"negocio" | "clientes"> };
 
-/* MenuBar: top bar from 768 px, bottom bar below. Inicio first, then one group per audience (empty groups are not drawn).
+/* MenuBar: top bar from 1024 px, bottom bar below (phones in landscape and tablets included). Inicio first, then one group per audience (empty groups are not drawn).
    At 390 px the bottom bar has 5 entries: Inicio, Cierre, Cobrar (centre, highlighted), Explorar and Más, which opens the rest. */
 export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
   const order = groupOrder ?? ["negocio", "clientes"];
@@ -90,7 +90,7 @@ export function MenuBar({ menu, active, onSelect, groupOrder }: Props) {
   };
   return (
     <>
-      <nav aria-label="Principal" className="sticky top-0 z-10 hidden border-b border-hairline bg-bg md:block">
+      <nav aria-label="Principal" className="sticky top-0 z-10 hidden border-b border-hairline bg-bg lg:block">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-8">
           <a href="#landing" className="shrink-0 font-display text-[length:var(--text-l)] text-accent">negosocios</a>
           <div className="flex min-w-0 items-center gap-1 rounded-full bg-surface p-1 shadow-lift">
@@ -161,12 +161,13 @@ function MobileBar({ menu, active, onSelect }: Props) {
   const cell = (entry: MenuEntry | undefined) => {
     if (!entry) return null;
     const Icon = entry.icon;
-    const on = entry.id === active;
+    const on = !open && entry.id === active; // with the Más sheet open only Más is marked
     const hero = entry.id === "cobrar";
     return (
       <button
         key={entry.id}
         type="button"
+        aria-label={entry.label}
         aria-current={on ? "page" : undefined}
         onClick={() => onSelect(entry.id)}
         className={cx(
@@ -186,7 +187,7 @@ function MobileBar({ menu, active, onSelect }: Props) {
     );
   };
   return (
-    <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-surface shadow-bar md:hidden">
+    <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-surface shadow-bar lg:hidden">
       {open && (
         <div role="dialog" aria-label="Más opciones" className="absolute inset-x-0 bottom-full border-t border-hairline bg-surface p-3 shadow-bar">
           <ul className="grid grid-cols-2 gap-2">
@@ -196,11 +197,10 @@ function MobileBar({ menu, active, onSelect }: Props) {
                 <li key={e.id}>
                   <button
                     type="button"
-                    aria-current={e.id === active ? "page" : undefined}
                     onClick={() => onSelect(e.id)}
                     className={cx(
                       "flex h-14 w-full cursor-pointer items-center gap-3 rounded-lg px-4 font-display text-[length:var(--text-body)]",
-                      e.id === active ? "bg-tint text-accent" : "bg-bg text-ink",
+                      "bg-bg text-ink",
                     )}
                   >
                     <Icon size={24} aria-hidden="true" />
@@ -220,7 +220,7 @@ function MobileBar({ menu, active, onSelect }: Props) {
         <button
           type="button"
           aria-expanded={open}
-          aria-current={moreActive ? "page" : undefined}
+          aria-current={moreActive || open ? "page" : undefined}
           onClick={() => setOpen((o) => !o)}
           className={cx("flex h-16 min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 font-display text-[0.875rem]", moreActive || open ? "bg-tint text-accent" : "text-ink-2")}
         >

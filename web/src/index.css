@@ -95,3 +95,8 @@ html:not([data-vt]) .motion-route { animation: motion-in var(--motion-route) var
   .motion-pulse { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* The bottom bar stays until 1024 px: keep room under the content from 768 to 1023 (AppShell drops it at md). */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  main { padding-bottom: 7rem; }
+}

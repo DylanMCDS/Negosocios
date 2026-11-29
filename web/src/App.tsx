@@ -39,6 +39,22 @@ const read = () => {
   return window.location.hash.slice(1).split("/")[0];
 };
 
+// Reasonable aliases: the name people guess -> the real route.
+const ALIASES: Record<string, string> = { gastos: "voz" };
+
+function NotFound() {
+  const link = "inline-flex min-h-11 items-center rounded-full px-5 font-display text-[length:var(--text-s)]";
+  return (
+    <>
+      <PageHeader title="No encontramos esa página" lead="El enlace no existe o cambió de lugar. Puedes volver al inicio o cobrar." />
+      <div className="flex flex-wrap gap-3 py-8">
+        <a href="#landing" className={`${link} bg-accent text-accent-ink`}>Inicio</a>
+        <a href="#cobrar" className={`${link} bg-surface text-ink shadow-lift`}>Cobrar</a>
+      </div>
+    </>
+  );
+}
+
 // The active business is always visible, desktop and phone, so the owner knows which puesto they are in.
 function ActiveBusiness() {
   const [name, setName] = useState(activeBusinessName);
@@ -56,15 +72,23 @@ function ActiveBusiness() {
 }
 
 export default function App() {
-  const [active, setActive] = useState(() => (views.some((v) => v.id === read()) ? read() : "cobrar"));
+  // "" (no hash) opens Cobrar; an alias is fixed in the URL; anything else is a real "not found".
+  const resolve = () => {
+    const r = read();
+    if (r === "") return "cobrar";
+    const id = ALIASES[r] ?? r;
+    if (id !== r && views.some((v) => v.id === id)) window.history.replaceState(null, "", "#" + id + window.location.hash.slice(1 + r.length));
+    return views.some((v) => v.id === id) ? id : "notfound";
+  };
+  const [active, setActive] = useState(resolve);
   // Scroll: a new screen starts at the top (smoothly); going back restores where the person was.
   const positions = useRef(new Map<string, number>());
   const current = useRef(active);
   const popped = useRef(false);
   useEffect(() => {
     const sync = () => {
-      const next = read();
-      if (views.some((v) => v.id === next) && next !== current.current) {
+      const next = resolve();
+      if (next !== current.current) {
         positions.current.set(current.current, window.scrollY);
         current.current = next;
         changeRoute(() => flushSync(() => setActive(next)));
@@ -100,8 +124,8 @@ export default function App() {
     for (const e of ["wheel", "touchstart", "keydown"]) window.addEventListener(e, stop, { passive: true });
     return stop;
   }, [active]);
-  const view = views.find((v) => v.id === active)!;
-  const Screen = features[view.id] ?? fallbacks[view.id];
+  const view = views.find((v) => v.id === active) ?? { id: "notfound", label: "No encontramos esa página" };
+  const Screen = view.id === "notfound" ? NotFound : (features[view.id] ?? fallbacks[view.id]);
   return (
     <AppShell
       nav={
