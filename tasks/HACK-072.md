@@ -1,6 +1,6 @@
 # HACK-072
 ID: HACK-072
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-072
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-072
@@ -9,14 +9,14 @@ Priority: P1
 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css
 Depends: HACK-070
 Verify: `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917307
-Updated: 1795914607
+Lease-Until: 1795929110
+Updated: 1795914710
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
-Next: esperar SHIP de design-critic y uak done
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/71; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/71
+Evidence: npm --prefix web test -- --run src/lib src/test src/App && build && design-lint exit 0; 6 pruebas verdes; capturas 390/832x390/1280 sin scroll horizontal; design-critic SHIP 13d21fe · red at 9456ad0: AssertionError: expected 'sticky top-0 z-10 hidden border-b bor…' to contain 'lg:block'
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 3
+Events: 4
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1795914607
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: 9456ad0 Merge HACK-071 reviewed b
 Progress-Head: 9456ad0/4294967295
 Progress-Changed: 1795914443
 Away: 1795914443
+Task-Tip: 13d21fe565c9293861cded75b13157ad7cc06d98

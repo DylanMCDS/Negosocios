@@ -1,6 +1,6 @@
 # HACK-072
 ID: HACK-072
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-072
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-072
@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css
 Depends: HACK-070
 Verify: `npm --prefix web test -- --run src/lib src/test src/App && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917307
-Updated: 1795914607
+Lease-Until: 1795929110
+Updated: 1795914710
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
-Next: esperar SHIP de design-critic y uak done
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/71; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/71
 Evidence: -
 Thread-Read: 419
