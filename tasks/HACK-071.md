@@ -9,17 +9,17 @@ Priority: P1
 Paths: web/src/features/cobrar/, web/src/features/dividir/
 Depends: HACK-066
 Verify: `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795915059
-Updated: 1795912359
+Lease-Until: 1795915519
+Updated: 1795912819
 Task-Base: 535ec193ab28b2a79555942b517f1904f38f6e6e
-Next: test rojo de `dividir_amounts_always_show_two_decimals` con $1 en 2 partes.
+Next: humano decide: arreglar nav del shell (otra tarea) o aceptar el FIX; luego uak done HACK-071
 PR: -
 Evidence: -
 Participants: author dylan-5 (unknown); author dylan-5 (claude-sonnet-5-5)
-Events: 2
-Checkpoints: 0
+Events: 3
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1795912819
 Progress: 0 commit(s) since the claim · last: 535ec19 Merge HACK-067 reviewed by dylan-1 (24 minutes ago) · 0 uncommitted tracked file(s) · at 1795912359
 Progress-Head: 535ec19/4294967295
 Progress-Changed: 1795912336
