@@ -149,3 +149,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795914258 | plan | dylan/dylan-1 | tasks added: HACK-072 HACK-073 | Why: backlog without PR (Plan-Channel: claims)
 - 1795914295 | plan --amend | dylan/dylan-1 | amended: HACK-072 Paths: web/src/App.tsx, web/src/lib/ui/NavBar.tsx → web/src/App.tsx, web/src/lib/ui/NavBar.tsx, web/src/index.css; HACK-073 Paths: web/src/features/cobrar/ → web/src/features/cobrar/, web/src/features/dividir/; Verify changed; | Why: scope or criteria fixed before review
 - 1795914607 | HACK-072 | md→lg en NavBar; padding inferior en index.css | Why: 832x390 usaba barra de escritorio
+- 1795914675 | HACK-073 | Texto visible del botón = 'Enviar al celular del cliente' sin aria-label (tests existentes lo exigen) | Why: no puedo editar tests existentes
