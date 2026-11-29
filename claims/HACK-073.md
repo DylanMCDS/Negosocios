@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/cobrar/, web/src/features/dividir/
 Depends: HACK-071
 Verify: `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
-Lease-Until: 1795917090
-Updated: 1795914390
+Lease-Until: 1795917196
+Updated: 1795914496
 Task-Base: 9456ad0cf7e779973f1a1417ae709edb81af32de
 Next: test rojo de `reload_on_qr_route_restores_same_order`.
 PR: -
