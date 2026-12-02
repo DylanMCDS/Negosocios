@@ -151,3 +151,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1795914607 | HACK-072 | md→lg en NavBar; padding inferior en index.css | Why: 832x390 usaba barra de escritorio
 - 1795914675 | HACK-073 | Texto visible del botón = 'Enviar al celular del cliente' sin aria-label (tests existentes lo exigen) | Why: no puedo editar tests existentes
 - 1795915396 | allow | Dylan-Martinez | test change: HACK-073 | Why: Autorizado por la persona responsable: la ruta del QR pasa a #cobrar/qr/<id> (R4-3); charge.test.tsx:45 actualizado
+- 1796181261 | deadline freeze/event/1795996740 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
