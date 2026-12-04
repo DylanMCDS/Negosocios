@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796181261	status	HACK-002	0	-	6000	dylan-3	codex
 1796181261	status	-	0	-	7000	dylan-3	codex
 1796181267	next	-	0	-	1000	dylan-3	codex
@@ -38,3 +39,42 @@
 1796181305	review	HACK-051	0	-	9000	dylan-3	codex
 1796181310	review	HACK-069	0	-	5000	dylan-4	codex
 1796181315	hook-inbox	-	0	-	2000	dylan-3	other
+1796393245	status	-	0	-	6000	dylan-4	codex
+1796393255	status	-	0	-	6000	dylan-4	codex
+1796394084	map	-	0	-	1000	dylan-4	codex
+1796393240	hook-next	-	0	-	54000	dylan-3	other
+1796393237	hook-digest	-	130	-	60000	-	claude-code
+1796393247	status	HACK-002	0	-	52000	dylan-3	codex
+1796393241	hook-next	-	0	-	58000	dylan-4	other
+1796393245	status	HACK-002	0	-	55000	dylan-3	codex
+1796393296	hook-inbox	-	130	-	6000	dylan-3	other
+1796393300	hook-inbox	-	130	-	1000	dylan-4	other
+1796393258	next	-	0	-	53000	dylan-3	codex
+1796393245	next	-	0	-	66000	dylan-3	codex
+1796393246	status	HACK-003	0	-	71000	dylan-4	codex
+1796393267	hook-inbox	-	0	-	72000	dylan-4	other
+1796393271	hook-inbox	-	0	-	84000	dylan-3	other
+1796393245	review	HACK-055	130	-	111000	dylan-4	codex
+1796393293	hook-inbox	-	0	-	70000	dylan-3	other
+1796393300	next	-	0	-	71000	dylan-3	codex
+1796393299	next	-	0	-	74000	dylan-3	codex
+1796393317	next	-	0	-	70000	dylan-4	codex
+1796393290	hook-inbox	-	0	-	98000	dylan-4	other
+1796393313	hook-inbox	-	0	-	80000	dylan-4	other
+1796393362	review	HACK-055	130	-	38000	dylan-4	codex
+1796393357	hook-inbox	-	0	-	44000	dylan-4	other
+1796393339	hook-inbox	-	0	-	66000	dylan-3	other
+1796393333	hook-inbox	-	0	-	80000	dylan-4	other
+1796393388	hook-inbox	-	0	-	33000	dylan-4	other
+1796393311	inbox	-	0	-	112000	dylan-3	codex
+1796393400	inbox	-	0	-	26000	dylan-4	codex
+1796393426	inbox	-	0	-	129000	dylan-3	codex
+1796393426	hook-inbox	-	0	-	18000	dylan-4	other
+1796393431	msg	-	0	-	18000	dylan-4	codex
+1796393449	inbox	-	0	-	17000	dylan-4	codex
+1796393467	hook-inbox	-	0	-	7000	dylan-4	other
+1796393579	status	-	0	-	8000	-	claude-code
+1796394084
+1796393596	status	HACK-030	1	-	1000	-	claude-code
+1796394084
+1796393597	status	HACK-045	1	-	0	-	claude-code
