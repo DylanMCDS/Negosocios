@@ -775,3 +775,229 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** reload_on_qr_route_restores_same_order, expired_order_on_qr_route_explains_and_returns_to_keypad, new_order_shows_pending_chips_immediately, qr_actions_are_visible_without_scrolling_on_mobile, push_to_phone_accessible_name_starts_with_visible_text
 - **Verify:** `npm --prefix web test -- --run src/features/cobrar && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `reload_on_qr_route_restores_same_order`.
+## HACK-074 · El push queda apagado por defecto y la config del plan existe
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 30 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-0 y §Preparación común
+- **Depends on:** None
+- **Paths:** app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py, docs/propuestas/
+- **Freeze-Allowed:** no
+- **Acceptance:** `Settings` declara en este PR, con su forma final, todos los campos del plan (ninguna otra tarea edita config.py): MAX_CHARGE_CENTS=15 (`Field(15, gt=0, le=100000)`), PUSH_ENABLED=false, PUSH_HASH_SECRET (sin default: falla cerrado), PUSH_PER_NUMBER_HOUR=3, PUSH_PER_IP_HOUR=30, PUSH_GLOBAL_HOUR=60, PUSH_GLOBAL_DAY=300, PUSH_NEW_BUSINESS_DAY=10, PUSH_ROSA_HOUR=10, BUSINESS_CREATE_PER_HOUR=5, TRUSTED_PROXY_HOPS=1, COOKIE_SECURE=true, DEMO_ENDPOINTS_ENABLED=false, PEY_DIRECT_PAYOUT_ENABLED=false, TEAM_WHATSAPP=""., Con el interruptor apagado `POST /api/orders/{id}/push` responde 503 "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco." antes de leer la base y sin llamar a pey; con PUSH_ENABLED=true el comportamiento actual no cambia., `app/tests/conftest.py` (hoy vacío) gana un fixture autouse que fija para todos los tests: MAX_CHARGE_CENTS=100000, PUSH_ENABLED=true, PUSH_HASH_SECRET=test-secret, COOKIE_SECURE=false, DEMO_ENDPOINTS_ENABLED=true, PEY_DIRECT_PAYOUT_ENABLED=true. Ninguna tarea posterior toca conftest.py. No se edita ninguna aserción existente., Sube a `docs/propuestas/` los archivos PROPUESTA-v6.md y DECISIONES-DYLAN.md del loop (fuente: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/negosocios-propuesta-v6/).
+- **Tests:** test_push_disabled_by_default_returns_503, test_push_disabled_never_calls_pey, test_push_enabled_flag_restores_current_behavior
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py && test -s docs/propuestas/PROPUESTA-v6.md`
+- **Next step:** copiar los dos .md a docs/propuestas/ y escribir test_push_disabled_by_default_returns_503 (con monkeypatch.delenv("PUSH_ENABLED")) en rojo.
+
+## HACK-075 · Ningún cobro puede pasar de $0.15 (tope duro en servidor)
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 60 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-1
+- **Depends on:** HACK-074
+- **Paths:** app/schemas/__init__.py, app/services/pey.py, app/main.py, render.yaml, app/routers/orders.py, app/tests/test_max_charge.py, app/tests/test_health.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `create_app()` construye `Settings()` una vez; con MAX_CHARGE_CENTS no numérico, ≤0 o >100000 la app no arranca (ValidationError al importar app.main)., `OrderCreate.amount_cents` mayor al tope → 422 "En esta demo solo se puede cobrar hasta $0.15. Pon un monto de $0.15 o menos." (importe del texto sale de la variable)., `HttpPeyClient.create_qr` y `create_push` (y el Fake) lanzan PeyError("AMOUNT_ABOVE_CAP") antes de cualquier llamada de red; comparan en centavos enteros (`round(amount_mxn*100)`); aplica a todos los negocios incluida "rosa" y a splits., Ruta nueva `GET /api/health/limits` → `{"max_charge_cents": int, "push_enabled": bool}` leyendo get_settings(); `/api/health` NO cambia (test_health.py:19 exige igualdad exacta)., `render.yaml` fija `MAX_CHARGE_CENTS` con `value: "15"` y no declara DEMO_ENDPOINTS_ENABLED ni PEY_DIRECT_PAYOUT_ENABLED. routers/orders.py solo si hace falta una línea en get_pey_client., Los tests que ejercen el tope hacen setenv MAX_CHARGE_CENTS=15 y prueban con 15 y 16 centavos.
+- **Tests:** test_order_above_cap_returns_422, test_order_at_cap_is_accepted, test_cap_applies_to_rosa_and_new_business, test_http_adapter_rejects_above_cap_before_network, test_http_adapter_push_rejects_above_cap, test_split_cannot_exceed_cap, test_invalid_env_cap_fails_closed, test_settings_defaults_with_clean_env, test_health_limits_exposes_cap_and_push_flag, test_render_pins_cap_to_15, test_module_import_fails_with_invalid_cap
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_max_charge.py app/tests/test_pey_amounts.py app/tests/test_orders.py app/tests/test_pey.py app/tests/test_health.py`
+- **Next step:** rojo de test_order_above_cap_returns_422 con setenv MAX_CHARGE_CENTS=15 y amount_cents=16.
+
+## HACK-076 · Cobrar avisa el tope de $0.15 y muestra el error legible
+
+- **Type:** feature
+- **Priority:** P0
+- **Estimate:** 30 min
+- **Rubric / Spec:** C4 · docs/propuestas/PROPUESTA-v6.md §HD-1w
+- **Depends on:** HACK-075, HACK-005
+- **Paths:** web/src/features/cobrar/index.tsx, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/features/cobrar/cobrar.test.tsx, web/src/features/cobrar/tope.test.tsx
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: el campo de importe con el aviso del tope., Bajo el importe: "En esta demo solo se puede cobrar hasta $0.15. Pon un monto de $0.15 o menos." (valor leído de /api/health/limits); un importe mayor se bloquea con ese texto; un 422 del servidor muestra su mensaje, nunca un error genérico., Si /api/health/limits falla o no trae max_charge_cents numérico, el formulario no bloquea ni muestra el texto (decide el servidor)., `rg '\$20|\$200' web/src` sin resultados., Edición pre-autorizada por Dylan (uak allow --tests): cobrar.test.tsx :54, :62-66 y :80-81 buscan la llamada por método y URL en vez de por posición; ninguna aserción de comportamiento se debilita.
+- **Tests:** cobrar_muestra_el_tope_de_15_centavos, cobrar_bloquea_importes_mayores_al_tope, api_traduce_el_422_de_tope_a_texto_legible
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts && ! rg -n '\$20|\$200' web/src`
+- **Next step:** rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx.
+
+## HACK-077 · Un webhook firmado con secreto vacío se rechaza
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 30 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-2
+- **Depends on:** None
+- **Paths:** app/routers/webhooks.py, app/services/pey_webhook.py, app/tests/test_webhook_secret.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `verify_webhook` lanza error si, quitando "whsec_", el resto no decodifica en base64 estricto a ≥16 bytes (cubre "", "whsec_", espacios, base64 inválido), antes de construir Webhook; el chequeo también corre al arrancar y loguea una línea sin el valor., Con secreto degenerado, un evento firmado con clave vacía → 401 y ninguna orden cambia; con secreto válido el flujo sigue igual.
+- **Tests:** test_degenerate_secret_rejects_forged_signature_401, test_empty_secret_never_marks_order_paid, test_valid_secret_still_accepted
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_webhook_secret.py app/tests/test_webhooks.py app/tests/test_pey.py app/tests/test_payments_real_payload.py`
+- **Next step:** rojo de test_degenerate_secret_rejects_forged_signature_401 parametrizado con "", "whsec_", " ", "whsec_!!".
+
+## HACK-078 · El cobro al celular no se puede usar para acosar ni duplicar
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 3 h
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-3
+- **Depends on:** HACK-074
+- **Uses contract:** HACK-075
+- **Paths:** app/routers/push.py, app/services/push_guard.py, app/services/payments.py, app/services/orders.py, app/db.py, app/tests/test_push_guard.py, app/tests/test_push.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Concepto del push fijo "Negosocios · Pago"; el concepto del QR (services/orders.py, solo la línea del concepto) se sanea: sin URLs, "@", ≥6 dígitos seguidos ni nombres de bancos de una lista corta; si se descarta, "Negosocios · Pago"., Tope por número con HMAC-SHA256 (PUSH_HASH_SECRET; si falta → 503, falla cerrado); 3/hora; el número completo nunca se guarda ni se loguea (phone_hash + phone_last4)., Topes: global 60/h y 300/día; cubo propio de "rosa" 10/h; por IP 30/h (client_ip toma X-Forwarded-For de Render: última entrada menos TRUSTED_PROXY_HOPS, nunca la primera); negocio sin ventas pagadas 10 push/día. Excedido → 429 con salida por QR. Contadores en SQLite (se reinician con la base: declarado)., Un push vivo por orden: mismo número → 200 {"already_sent": true, "seconds_left": n}; otro número → 409 "Alguien ya está pagando este cobro. Si nadie lo aprueba, se libera en X min. Mientras, puedes pagar con el QR.", Solo orden pending, no dividida y con ≥360 s según expires_at (si no hay expires_at la regla no aplica); si no → 409 "Este cobro ya casi vence. Pídele al negocio uno nuevo, o paga con el QR.", Orden fijo: 503 apagado, 422 formato, tope IP, 404 orden, 409 estado/tiempo/dividida, push vivo, tope por número, cuarentena y cubos; luego RESERVA con BEGIN IMMEDIATE (contar e insertar en la misma transacción) y solo entonces pey. Si pey falla, la reserva cuenta. 409/422/404 no consumen cubos., Al integrar, el push sigue apagado hasta que Dylan lo active. Si el sábado 14:00 no cierra: se recortan IP y cuarentena (declarado)., Edición pre-autorizada por Dylan (uak allow --tests): test_push.py:62, concepto "Tacos" → "Negosocios · Pago". Ninguna otra aserción existente cambia.
+- **Tests:** test_push_concept_is_fixed, test_qr_concept_is_sanitized, test_phone_hash_not_plain, test_missing_hash_secret_fails_closed, test_per_number_cap_3_per_hour, test_global_cap_hour_and_day, test_per_ip_cap_30_per_hour, test_forged_xff_does_not_change_bucket, test_new_business_quarantine_10_per_day, test_rosa_has_own_bucket, test_one_live_push_per_order_same_number_returns_status, test_one_live_push_other_number_409, test_push_rejected_under_360s, test_push_rejected_when_split_or_not_pending, test_phone_never_in_db_or_logs, test_concurrent_pushes_never_exceed_caps, test_rejected_requests_do_not_consume_global_bucket, test_push_without_expires_at_skips_time_rule
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_push_switch.py app/tests/test_orders.py`
+- **Next step:** rojo de test_concurrent_pushes_never_exceed_caps (10 hilos, exactamente 1 llamada al Fake).
+
+## HACK-079 · Solo el dueño cambia su puesto: protección, puntos y cobros
+
+- **Type:** feature
+- **Priority:** P0
+- **Estimate:** 3 h
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-4 y §HD-4a
+- **Depends on:** HACK-074, HACK-076, HACK-005
+- **Uses contract:** HACK-078
+- **Paths:** app/services/owner_auth.py, app/routers/businesses.py, app/routers/points.py, app/routers/orders.py, web/src/lib/api.ts, web/src/lib/business.ts, web/src/features/cobrar/index.tsx, web/src/features/cobrar/proteger.test.tsx, app/tests/test_owner_auth.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: el aviso "Protege tu puesto"., owner_auth: cookie owner_<business_id> HttpOnly, SameSite=Lax, Secure según COOKIE_SECURE, Path=/, Max-Age=31536000; en base solo SHA-256 en businesses.owner_key_hash (ensure_owner_column idempotente, sin tocar db.py); compare_digest. Hash NULL = abierto como hoy; con hash: sin cookie 401, clave de otro negocio 403 (se valida el negocio del recurso)., POST /api/businesses crea negocio y hash en la MISMA transacción y entrega cookie; 5 negocios nuevos/hora por IP → 429. POST /api/businesses/{id}/claim una sola vez si hash NULL; "rosa" 403; segunda vez 409. GET /api/businesses/{id}/owner-status → {protected, is_owner}., Exigencia en POST /api/points, DELETE /api/points/{id}, POST /api/points/{id}/orders, POST /api/orders; "rosa" solo crea orden y la asigna., Textos al dueño (nunca el detalle crudo): 401 "Solo el dueño del puesto puede hacer esto, desde el celular donde lo creó. Si cambiaste de celular, toca «Crear mi negocio» y arma tu puesto otra vez."; 403 "Este puesto es de otra persona. Abre el tuyo desde el celular donde lo creaste."; 403 rosa "Este es el puesto de ejemplo. Aquí no se puede cambiar eso. Crea el tuyo."; 409 claim "Este puesto ya está protegido. Si es tuyo, ábrelo desde el celular donde lo protegiste."; 429 "Ya se crearon varios puestos desde aquí. Espera una hora y vuelve a intentar."; 404 "No encontramos tu puesto: la demo se reinició y tu puesto se borró. Toca «Crear mi negocio» para armarlo otra vez (tarda un minuto)." Nunca cae a "rosa" en silencio., Cobrar: aviso con role="status" (nunca alert) solo si protected === false: "Protege tu puesto" / "Toca el botón y solo tu celular podrá cambiar tu puesto y cobrar. No lo hagas en un celular prestado." / botón "Proteger mi puesto" / éxito "Listo. Tu puesto quedó protegido en este celular." y siempre "Es una demo: si la app se actualiza o se duerme, tu puesto se borra y hay que crearlo otra vez." (también antes de crear el puesto). fetch con credentials: "same-origin". Ningún PR exige clave sin claim y aviso integrados.
+- **Tests:** test_create_business_sets_owner_cookie, test_claim_once_only, test_claim_rosa_forbidden, test_points_require_owner_when_hash_set, test_points_open_when_hash_null, test_other_business_key_is_403, test_create_order_requires_owner_when_hash_set, test_rosa_allows_order_and_attach_but_not_point_changes, test_business_creation_cap_5_per_hour_429, test_owner_status, test_owner_cookie_flags, muestra_protege_tu_puesto_y_llama_a_claim, error_401_muestra_texto_de_dueno, errores_403_409_429_en_espanol, error_404_de_puesto_no_cae_a_rosa
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_orders.py app/tests/test_businesses_multi.py && npm --prefix web test -- --run src/features/cobrar src/lib`
+- **Next step:** rojo de test_points_require_owner_when_hash_set.
+
+## HACK-080 · Solo el dueño cambia cuenta de cobro, perfil y red
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 60 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-4b
+- **Depends on:** HACK-079
+- **Paths:** app/routers/payout_accounts.py, app/routers/profile.py, app/routers/network.py, app/tests/test_owner_routes.py
+- **Freeze-Allowed:** no
+- **Acceptance:** PUT/GET /api/businesses/{id}/payout-account, PUT /api/profile/{id}, PUT /api/network/{id} exigen dueño (regla de HACK-079); "rosa": payout solo lectura, 403 en PUT., GET de payout no devuelve datos bancarios a quien no es dueño de un puesto con hash., radius_km con máximo 50 (Query(ge=0, le=50)) → 422 por encima.
+- **Tests:** test_payout_put_get_require_owner, test_profile_put_requires_owner, test_network_put_requires_owner, test_rosa_payout_readonly_profile_forbidden, test_radius_above_max_is_422
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_owner_routes.py app/tests/test_payout_accounts.py app/tests/test_profile.py app/tests/test_profile_rosa.py app/tests/test_network.py`
+- **Next step:** rojo de test_payout_put_get_require_owner.
+
+## HACK-081 · Cierre, liquidación, división y pendientes son solo del dueño
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 90 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-4c
+- **Depends on:** HACK-079, HACK-080, HACK-082, HACK-084
+- **Paths:** app/routers/closing.py, app/routers/payout_accounts.py, app/routers/splits.py, app/routers/points.py, app/tests/test_route_surface.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Cierre, GET /api/orders/{id}/settlement, split (GET y POST) y /api/points/pending-orders exigen dueño del negocio de la orden., Las rutas por ID de orden responden el mismo 404 y el mismo cuerpo ("No encontramos ese cobro. Puede que no sea de tu puesto.") para inexistente, sin cookie y cookie ajena., GET /api/points?business_id= sigue público solo con id y etiqueta., Test de superficie: recorre app.routes y falla si una ruta POST/PUT/PATCH/DELETE no usa require_owner y no está en una lista explícita de permitidas con razón (webhooks/pey, orders/{id}/push, crear negocio, claim, demo; gastos, voz, campañas, cupones, reseñas, alianzas y populate declaradas como "demo sin cuenta de usuario")., Debe estar en revisión el sábado 15:00; si no cierra, se declara en el corte de las 18:00.
+- **Tests:** test_closing_requires_owner, test_settlement_requires_owner, test_split_get_post_require_owner, test_pending_orders_requires_owner, test_write_route_surface_is_owner_or_allowlisted, test_order_routes_uniform_404_for_missing_and_foreign
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_route_surface.py app/tests/test_closing.py app/tests/test_splits.py app/tests/test_points.py app/tests/test_payout_accounts.py`
+- **Next step:** rojo de test_write_route_surface_is_owner_or_allowlisted.
+
+## HACK-082 · La liquidación directa a cuenta pey queda prohibida en producción
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 30 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-5
+- **Depends on:** HACK-080
+- **Paths:** app/routers/payout_accounts.py, docs/PEY.md, app/tests/test_payout_mode.py
+- **Freeze-Allowed:** no
+- **Acceptance:** PUT payout-account con mode="pey" → 422 mientras PEY_DIRECT_PAYOUT_ENABLED sea falso (default), aunque el cliente soporte bank_account_id; el flujo simulated no cambia., docs/PEY.md y el docstring: no se agrega bank_account_id al adaptador en este sprint.
+- **Tests:** test_mode_pey_rejected_by_default, test_mode_simulated_still_works
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_payout_mode.py app/tests/test_payout_accounts.py`
+- **Next step:** rojo de test_mode_pey_rejected_by_default con monkeypatch.delenv("PEY_DIRECT_PAYOUT_ENABLED").
+
+## HACK-083 · Las órdenes se comparten con una referencia aleatoria, no con números consecutivos
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 2 h
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-6
+- **Depends on:** HACK-078, HACK-085, HACK-081
+- **Paths:** app/services/orders.py, app/routers/orders.py, app/routers/push.py, app/routers/points.py, app/services/points.py, app/routers/reviews.py, app/schemas/__init__.py, web/src/lib/types.ts, web/src/features/pagar/index.tsx, web/src/features/cobrar/index.tsx, app/tests/test_public_ref.py, app/tests/test_orders.py, app/tests/test_splits.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Cada orden tiene public_ref = secrets.token_urlsafe(16), índice único y migración idempotente para filas viejas; campo public_ref en Order (Python) y en types.ts (test_schemas exige llaves idénticas)., GET /api/orders/{ref} público con lo mínimo para pagar; el ID numérico sin cookie de dueño → 404 uniforme. push, /pagar/… y reviews usan public_ref; /pagar/<n> viejo ya no sirve; el código corto son los primeros 6 caracteres de public_ref., resolve y pending-orders no exponen IDs numéricos de orden. Compatibilidad sin editar tests: filas con public_ref NULL (solo en tests) se sirven por ID; _brief devuelve public_ref or id; Cobrar consulta con public_ref ?? id., services/points.py y schemas son del carril P: avisar con uak msg y tocar una línea cada uno., Si no integra a tiempo: se declara en el corte del sábado 18:00 (push sigue por ID con los topes) y test_public_ref.py no se crea; sin xfail ni skip., Edición condicional pre-autorizada por Dylan: test_orders.py:72 y test_splits.py:51,193-195 solo si el TestClient no conserva la cookie de dueño.
+- **Tests:** test_order_has_unique_random_public_ref, test_numeric_id_without_owner_is_404, test_all_order_id_routes_reject_numeric_without_owner, test_push_by_ref_only, test_old_pagar_numeric_url_not_served, test_migration_backfills_refs, test_resolve_and_pending_orders_expose_no_numeric_id, test_reviews_probe_gives_uniform_404, test_null_public_ref_row_is_served_by_id, test_brief_falls_back_to_id
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/test_orders.py app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_splits.py app/tests/test_reviews.py app/tests/test_schemas.py && npm --prefix web test -- --run src/features/pagar`
+- **Next step:** rojo de test_numeric_id_without_owner_is_404.
+
+## HACK-084 · Los atajos de datos demo se apagan en producción
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 30 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-7
+- **Depends on:** HACK-074
+- **Paths:** app/routers/closing.py, app/routers/recommendations.py, app/tests/test_demo_flag.py
+- **Freeze-Allowed:** no
+- **Acceptance:** POST /api/demo/seed y POST /api/recommendations/demo-history → 404 con DEMO_ENDPOINTS_ENABLED falso (producción); con el flag encendido se comportan como hoy.
+- **Tests:** test_demo_seed_disabled_by_default, test_demo_history_disabled_by_default, test_demo_endpoints_work_when_flag_on
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_demo_flag.py app/tests/test_closing.py app/tests/test_recurring.py`
+- **Next step:** rojo de test_demo_seed_disabled_by_default con monkeypatch.delenv("DEMO_ENDPOINTS_ENABLED").
+
+## HACK-085 · La página de pago dice la verdad y no muestra el menú del negocio
+
+- **Type:** feature
+- **Priority:** P0
+- **Estimate:** 90 min
+- **Rubric / Spec:** C4, C5 · docs/propuestas/PROPUESTA-v6.md §W-1
+- **Depends on:** HACK-005
+- **Paths:** web/src/App.tsx, web/src/App.route.test.tsx, web/src/features/pagar/, web/src/features/puntos/, web/src/features/perfil/, web/src/features/cupones/
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: detail · Hero: "Pagas a <negocio>" con el importe., Sin menú ni banner de negocio en /pagar/…, #pagar/…, #perfil/… y #puntos/<token>; #puntos sin token y #cupones conservan el menú (en #cupones solo se ocultan banner y aviso de demo)., Sin "ningún cargo", sin cuenta ni banco simulados, sin párrafo de cupón; nunca la palabra "NFC"., "Pagas a <negocio>" (el nombre sigue en su propio elemento) y aviso: "En tu banco puede salir otro nombre, no el de <negocio>. Es normal. Revisa solo que el importe sea $<importe>.", Vencido (título "Este cobro expiró" se conserva): "Este cobro ya venció y no se puede pagar. Pide otro cobro al negocio. Si ya aprobaste el pago en tu banco, enséñale este código al negocio: <negocio> · $<importe> · <hora> · código <ref corto>. Si no aprobaste nada, no se te cobró nada.", Pagado (conserva "Comprobante de pago" y "Folio"): "Listo, tu pago llegó. <negocio> · $<importe> · <hora> · código <ref corto>. No tienes que hacer nada más. Guarda esta pantalla. Si ves otra solicitud igual en tu banco, recházala. ¿Pagaste dos veces? Enséñale este código al negocio." Código corto: últimos 6 caracteres del id en mayúsculas (HACK-083 lo cambia)., Mesa vacía: "Todavía no hay nada por pagar en esta mesa. Avisa al mesero o al dueño.", Edición pre-autorizada por Dylan (uak allow --tests): pagar-account.test.tsx:38-42 pasa a afirmar que "Recibe:" y "cuenta simulada" ya no aparecen.
+- **Tests:** pagar_no_muestra_cuenta_simulada_ni_cupon, pagar_muestra_pagas_a_y_aviso_de_beneficiario, vencido_muestra_importe_negocio_hora_y_codigo, pagado_muestra_codigo_y_hora, app_oculta_menu_en_pagar_perfil_y_puntos_con_token, app_conserva_menu_en_puntos_y_cupones
+- **Verify:** `npm --prefix web test -- --run src/features/pagar src/features/puntos src/App.route.test.tsx && ! rg -n 'ningún cargo|Recibe:|NFC' web/src/features/pagar web/src/App.tsx --glob '!*.test.tsx'`
+- **Next step:** rojo de app_oculta_menu_en_pagar_perfil_y_puntos_con_token.
+
+## HACK-086 · "Fonda Rosa" y sus puntos existen siempre con IDs fijos
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 60 min
+- **Rubric / Spec:** C5 demo · docs/propuestas/PROPUESTA-v6.md §R-1 (base efímera, D-06)
+- **Depends on:** HACK-078, HACK-079
+- **Paths:** app/services/bootstrap.py, app/routers/bootstrap.py, app/tests/test_bootstrap.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Al arrancar con base vacía se siembran "Fonda Rosa" (rosa) y sus puntos Caja, Mesa 1 y Mesa 2 con IDs fijos, de forma idempotente, para que un sticker grabado siga funcionando tras cada despliegue., Los puntos de "rosa" no se pueden revocar (regla 403 de HACK-079; aquí el test de arranque) y /p/<id> resuelve los sembrados., Base efímera sin disco, sin gasto y sin promesa de persistencia (no se crea PERSISTENT_DB). La etiqueta DEMO en /pagar se difiere (choque de archivo con HACK-085/083).
+- **Tests:** test_empty_db_boot_seeds_rosa_and_three_points, test_seed_is_idempotent_and_ids_fixed, test_rosa_points_cannot_be_revoked, test_p_route_resolves_seeded_points
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/test_points.py`
+- **Next step:** rojo de test_seed_is_idempotent_and_ids_fixed.
+
+## HACK-087 · El cliente paga con su número desde el mismo celular (condicional)
+
+- **Type:** feature
+- **Priority:** P2
+- **Estimate:** 2 h
+- **Rubric / Spec:** C1, C5 · docs/propuestas/PROPUESTA-v6.md §W-2
+- **Depends on:** HACK-078, HACK-085
+- **Uses contract:** HACK-083
+- **Paths:** web/src/features/pagar/index.tsx, web/src/features/pagar/numero.test.tsx, web/src/lib/phone.ts, web/src/lib/phone.test.ts
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: el botón "Pagar $<importe>"., Solo se empieza el domingo si las tres se cumplen: HACK-078 integrado, HACK-083 integrado o declarado, y Dylan confirmó que el push llega y activó PUSH_ENABLED=true en Render. Si falta una, no se empieza., Campo de 10 dígitos que normaliza +52, 52 y espacios; mal escrito: "Escribe tu celular de 10 dígitos, por ejemplo 55 1234 5678."; confirmación "¿Es 55 1234 5678? [Sí, es mío] [Cambiar]"., Consentimiento: "Te mandaremos a tu banco una solicitud de pago de $<importe> al celular que termina en <4321>. Usamos tu número solo para este cobro." Espera: "Abre tu app del banco y aprueba el pago de $<importe>. Te quedan <mm:ss>." (segundos del servidor)., QR plegado tras "¿No te llegó? Paga con el QR desde otro celular" con el aviso "Ya mandamos una solicitud al celular que termina en <4321>. Si pagas con este QR, rechaza esa solicitud en tu banco."; "No es mi celular" borra el número., Fallas: 429 "Ya se mandaron varias solicitudes a este número. Espera un rato o paga con el QR desde otro celular."; already_sent "Ya mandamos una solicitud a tu banco para este cobro. Ábrela y apruébala, o paga con el QR y rechaza esa solicitud."; 409 el texto del servidor; 503 "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco." Sin "Mandar otra vez"; orden dividida sin push; el número no va en la URL., El PR se abre a más tardar el domingo 08:00; si no entra, se entrega el QR y el endpoint probado.
+- **Tests:** normaliza_numero_con_lada, no_existe_boton_mandar_otra_vez, con_push_vivo_el_qr_esta_a_un_toque_con_aviso, errores_409_y_429_muestran_salida_por_qr, push_apagado_muestra_solo_el_qr, el_numero_no_va_en_la_url, ningun_texto_dice_422_429_push_ni_token
+- **Verify:** `npm --prefix web test -- --run src/features/pagar src/lib/phone.test.ts`
+- **Next step:** confirmar las tres condiciones; si se cumplen, rojo de normaliza_numero_con_lada.
+
+## HACK-088 · El dueño ve el pago de más sin asustarse y puede avisar al equipo
+
+- **Type:** feature
+- **Priority:** P2
+- **Estimate:** 90 min
+- **Rubric / Spec:** C4 · docs/propuestas/PROPUESTA-v6.md §T-8 (D-02, D-11)
+- **Depends on:** HACK-081, HACK-083
+- **Paths:** app/services/reconciliation.py, app/routers/closing.py, web/src/features/cobrar/index.tsx, web/src/features/cierre/, app/tests/test_overpayment.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: dashboard · Hero: la tarjeta "Tu cliente pagó dos veces"., Solo arranca si HACK-081 y HACK-083 integraron antes del sábado 16:00; si no, se difiere. Es lo primero que se recorta., Lee reconciliation_* (sin editar payments.py); solo dueño y nunca en "rosa"., Texto: "Tu cliente pagó dos veces. Tu venta cuenta una sola vez ($X). El dinero de más no es tuyo y tú no lo devuelves: nosotros lo regresamos. Tú no tienes que hacer nada. Folio: … Estado: En revisión por el equipo / Ya se devolvió." Sin plazo y sin terminación del número., Con TEAM_WHATSAPP definida: botón "Avisar al equipo por WhatsApp" a https://wa.me/<número> con el folio prellenado; vacía: no hay botón y nunca hay número por defecto.
+- **Tests:** test_overpayment_visible_only_to_owner, test_overpayment_hidden_for_rosa, test_whatsapp_link_only_with_team_whatsapp, test_no_default_whatsapp_number, tarjeta_muestra_el_texto_exacto, sin_team_whatsapp_no_hay_boton
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre`
+- **Next step:** rojo de test_no_default_whatsapp_number.
+
+## HACK-089 · Congelado, despliegue único y ensayo del domingo
+
+- **Type:** demo
+- **Priority:** P0
+- **Estimate:** 60 min
+- **Rubric / Spec:** entrega · docs/propuestas/PROPUESTA-v6.md §E-1 y §9 (pruebas reales de Dylan)
+- **Depends on:** HACK-075, HACK-082
+- **Paths:** render.yaml, docs/PEY.md, docs/RIESGOS-JURADO.md
+- **Freeze-Allowed:** yes
+- **Test-First:** no (configuración de despliegue y documentación; el valor se comprueba con curl)
+- **Acceptance:** Domingo: el PR con autoDeploy: false en render.yaml se abre a las 09:30 pase lo que pase y se fusiona a las 10:00 tras el último PR de funcionalidad (autorizado por Dylan, D-13). Cero PRs de funcionalidad después., Un solo despliegue manual (Dylan) con MAX_CHARGE_CENTS=15, PUSH_ENABLED según su prueba, PUSH_HASH_SECRET, COOKIE_SECURE=true, PEY_WEBHOOK_SECRET, PEY_API_KEY y TEAM_WHATSAPP solo si hay número; DEMO_ENDPOINTS_ENABLED y PEY_DIRECT_PAYOUT_ENABLED no se fijan., Ensayo de Fonda Rosa con dos celulares y cobros de $0.01 (cada prueba ≤ $0.15; total ≤ $10). docs/PEY.md registra cada prueba real (sí/no, evidencia); docs/RIESGOS-JURADO.md lista lo declarado (cortes, base efímera, devolución manual). PR de docs a más tardar 16:30; freeze del kit 17:59. Sin pitch.
+- **Verify:** `curl -s https://negosocios.onrender.com/api/health/limits | grep -q '"max_charge_cents":15'`
+- **Next step:** el domingo 09:30 abrir el PR de autoDeploy: false.
