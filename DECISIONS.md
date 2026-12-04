@@ -154,3 +154,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796181261 | deadline freeze/event/1795996740 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
 - 1796402827 | plan | dylan/dylan | tasks added: HACK-074 HACK-075 HACK-076 HACK-077 HACK-078 HACK-079 HACK-080 HACK-081 HACK-082 HACK-083 HACK-084 HACK-085 HACK-086 HACK-087 HACK-088 HACK-089 | Why: backlog without PR (Plan-Channel: claims)
 - 1796402884 | allow | dylan | test change: HACK-078 | Why: HACK-078 fija el concepto del push en 'Negosocios · Pago' (D-10): solo cambia la aserción de concepto en test_push.py:62 de 'Tacos' a 'Negosocios · Pago'
+- 1796402895 | allow | dylan | test change: HACK-085 | Why: HACK-085 quita la cuenta simulada de /pagar (D-07): solo cambia pagar-account.test.tsx:38-42 para afirmar que 'Recibe:' y 'cuenta simulada' ya no aparecen
