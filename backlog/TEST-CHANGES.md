@@ -12,3 +12,4 @@ Append-only. Format: - ID | epoch | human | reason. Why: a test is a spec; chang
 - HACK-078 | 1796402884 | dylan | HACK-078 fija el concepto del push en 'Negosocios · Pago' (D-10): solo cambia la aserción de concepto en test_push.py:62 de 'Tacos' a 'Negosocios · Pago'
 - HACK-085 | 1796402895 | dylan | HACK-085 quita la cuenta simulada de /pagar (D-07): solo cambia pagar-account.test.tsx:38-42 para afirmar que 'Recibe:' y 'cuenta simulada' ya no aparecen
 - HACK-076 | 1796402904 | dylan | HACK-076 (y luego HACK-079) añaden GET al montar Cobrar: solo cambian en cobrar.test.tsx :54, :62-66 y :80-81 la búsqueda de la llamada, de posición a método y URL; ninguna aserción de comportamiento se debilita
+- HACK-083 | 1796402914 | dylan | Condicional: solo si el TestClient no conserva la cookie de dueño, cambian las lecturas por id numérico en test_orders.py:72 y test_splits.py:51,193-195
