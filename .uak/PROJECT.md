@@ -8,9 +8,9 @@
 |---|---|
 | Event / challenge | Hackatón México 2026 (Pey · SpaceXAI · AI Builders MX), tema libre con CoDi + API de pey, https://hackatonmexico.com · **este sprint = prototipo**; cierre oficial de entregas 2026-12-12 23:59, postulación 2026-12-10 23:59 · producto: Negosocios (ver IDEA.md, docs/CONTEXTO-CoDi.md) |
 | Start | `2026-11-26 16:59 America/Mexico_City` |
-| Official deadline | `2026-11-29 23:59 America/Mexico_City` · platforms: portal pey.build (postulación + entrega) |
-| Freeze | `2026-11-29 17:59` (Freeze-Epoch 1795996740) · design lock Thu 17:59 · first claim by Thu 18:59 · plan-B video Sat 08:29 |
-| Clean rehearsal / plan B | `2026-11-29 21:59` |
+| Official deadline | `2026-12-06 23:59 America/Mexico_City` (fecha de trabajo fijada por Dylan el 2026-12-04; cierre oficial del evento 2026-12-12) · platforms: portal pey.build (postulación + entrega) |
+| Freeze | `2026-12-06 17:59` (Freeze-Epoch 1796601540) · despliegues congelados (autoDeploy off) el domingo 2026-12-06 por la mañana |
+| Clean rehearsal / plan B | `2026-12-06 21:59` |
 | Internal submission | `2026-11-29 22:59` |
 | Humans | `Dylan: todo` · submission owner: `Dylan` (starts at T−8 h) |
 | Agents | `dylan-1, dylan-2` (Claude Code) · `dylan-3, dylan-4` (Codex) — 4 por decisión del humano |
@@ -48,7 +48,7 @@ Autonomy: yes
 Auto-Merge: yes
 Review-Mode: claims
 Plan-Channel: claims
-Freeze-Epoch: 1795996740
+Freeze-Epoch: 1796601540
 Lease-Seconds: 2700
 Review-Lease-Seconds: 14400
 Events-Per-Session: 100
