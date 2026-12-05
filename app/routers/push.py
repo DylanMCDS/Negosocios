@@ -20,6 +20,8 @@ class PushRequest(BaseModel):
 @router.post("/api/orders/{order_id}/push")
 def send_push(order_id: str, body: PushRequest, settings: Annotated[Settings, Depends(get_settings)],
               pey: Annotated[PeyClient, Depends(get_pey_client)]):
+    if not settings.push_enabled:
+        raise HTTPException(503, "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco.")
     if not re.fullmatch(r"[0-9]{10}", body.phone):
         raise HTTPException(422, "El celular debe tener 10 dígitos, sin espacios ni lada")
     with orders.database(settings.database_path) as conn:
