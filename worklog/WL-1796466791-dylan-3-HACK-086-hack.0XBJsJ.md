@@ -1,0 +1,12 @@
+# worklog/WL-1796466791-dylan-3-HACK-086-hack.0XBJsJ.md · HACK-086
+
+## Live summary
+- Done: Claim created; implementation pending
+- Decision: Own branch and worktree
+- Why: Parallel work without touching the main checkout
+- Failing: No validation run yet
+- Commands: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/test_points.py`
+- Next: rojo de test_seed_is_idempotent_and_ids_fixed.
+
+## History
+- 1796466791 | CLAIMED | dylan-3 | claim; next: rojo de test_seed_is_idempotent_and_ids_fixed. | Harness: unknown | Model: unknown
