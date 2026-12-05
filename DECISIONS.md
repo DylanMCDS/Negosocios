@@ -200,3 +200,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796487793 | HACK-090 | Mantener alcance frontend; revisión HACK-091 atendida durante la espera. | Why: No hay cambios extra al PR; smoke arranca con cache temporal sin tocar secretos.
 - 1796488061 | HACK-087 | QR folded only when /health/limits says push_enabled===true; unknown keeps QR | Why: fail-closed, existing tests unchanged
 - 1796488156 | deadline decision/HACK-090-1796487194/1796488094 | REVERSIBLE_AND_LOG | Option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.; Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae.; no money, accounts, publishing or scope expansion.
+- 1796488243 | HACK-090 | Pausar únicamente merge hasta resolver requisito critic SHIP; no ampliar scope. | Why: AGENTS §4.6 y product-ui exigen SHIP; critic confirma estado nuevo correcto pero bloquea por UI heredada.
