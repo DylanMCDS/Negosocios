@@ -262,3 +262,17 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** test_push_disabled_by_default_returns_503, test_push_disabled_never_calls_pey, test_push_enabled_flag_restores_current_behavior
 - **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
 - **Next step:** escribir test_push_disabled_by_default_returns_503 (con monkeypatch.delenv("PUSH_ENABLED")) en rojo.
+## HACK-083 · Las órdenes se comparten con una referencia aleatoria, no con números consecutivos
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 2 h
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-6
+- **Depends on:** HACK-078, HACK-085, HACK-081
+- **Paths:** app/services/orders.py, app/routers/orders.py, app/routers/push.py, app/routers/points.py, app/services/points.py, app/routers/reviews.py, app/schemas/__init__.py, web/src/lib/types.ts, web/src/features/pagar/index.tsx, web/src/features/cobrar/index.tsx, app/tests/test_public_ref.py, app/tests/test_orders.py, app/tests/test_splits.py, app/db.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Cada orden tiene public_ref = secrets.token_urlsafe(16), índice único y migración idempotente para filas viejas; campo public_ref en Order (Python) y en types.ts (test_schemas exige llaves idénticas)., GET /api/orders/{ref} público con lo mínimo para pagar; el ID numérico sin cookie de dueño → 404 uniforme. push, /pagar/… y reviews usan public_ref; /pagar/<n> viejo ya no sirve; el código corto son los primeros 6 caracteres de public_ref., resolve y pending-orders no exponen IDs numéricos de orden. Compatibilidad sin editar tests: filas con public_ref NULL (solo en tests) se sirven por ID; _brief devuelve public_ref or id; Cobrar consulta con public_ref ?? id., services/points.py y schemas son del carril P: avisar con uak msg y tocar una línea cada uno., Si no integra a tiempo: se declara en el corte del sábado 18:00 (push sigue por ID con los topes) y test_public_ref.py no se crea; sin xfail ni skip., Edición condicional pre-autorizada por Dylan: test_orders.py:72 y test_splits.py:51,193-195 solo si el TestClient no conserva la cookie de dueño.
+- **Tests:** test_order_has_unique_random_public_ref, test_numeric_id_without_owner_is_404, test_all_order_id_routes_reject_numeric_without_owner, test_push_by_ref_only, test_old_pagar_numeric_url_not_served, test_migration_backfills_refs, test_resolve_and_pending_orders_expose_no_numeric_id, test_reviews_probe_gives_uniform_404, test_null_public_ref_row_is_served_by_id, test_brief_falls_back_to_id
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/test_orders.py app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_splits.py app/tests/test_reviews.py app/tests/test_schemas.py && npm --prefix web test -- --run src/features/pagar`
+- **Next step:** rojo de test_numeric_id_without_owner_is_404.
+
