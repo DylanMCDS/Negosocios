@@ -26,8 +26,8 @@ export default function Overpayment({ businessId }: { businessId: string }) {
       <Button size="sm" variant="secondary" onClick={() => { setResult(null); setRetry((value) => value + 1); }}>Reintentar revisión de pagos</Button>
     </div>}
     {items.map((item) => (
-    <Surface key={item.folio} className="my-4 flex flex-col gap-3">
-      <h2 className="font-display text-[length:var(--text-l)]">Tu cliente pagó dos veces.</h2>
+    <Surface key={item.folio} className="my-4 flex flex-col gap-3 md:min-h-80 md:justify-between md:gap-4">
+      <h2 className="font-display text-[length:var(--text-l)] md:text-[length:var(--text-xl)]">Tu cliente pagó dos veces.</h2>
       <p>Tu venta cuenta una sola vez (${(item.amount_cents / 100).toFixed(2)}). El dinero de más no es tuyo y tú no lo devuelves: nosotros lo regresamos. Tú no tienes que hacer nada.</p>
       <p className="break-all text-ink-2">Folio: {item.folio}</p>
       <p className="text-ink-2">Estado: {item.status}</p>
