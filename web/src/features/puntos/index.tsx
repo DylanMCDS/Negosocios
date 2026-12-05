@@ -3,7 +3,7 @@ import { MapPin, Printer, QrCode, Door, CashRegister, Table, Plant, Bag } from "
 import QRCode from "qrcode";
 import { api, ApiError } from "../../lib/api";
 import { saveCouponToken, useSavedCoupons, discounted, type Coupon } from "../cupones";
-import { resolveActiveBusiness } from "../../lib/business";
+import { ownerErrorText, resolveActiveBusiness } from "../../lib/business";
 import { Button, Chip, DataBadge, PageHeader, PageLayout, SectionHeader, Surface } from "../../lib/ui";
 import "./print.css";
 
@@ -87,17 +87,23 @@ export function PublicPoint({ token }: { token: string }) {
     );
     return () => { alive = false; };
   }, [token, attempt]);
-  if (error) return <><PageHeader title={error} lead="Pide al negocio su enlace o QR actual." />
-    <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>Intentar de nuevo</Button></>;
+  if (error) {
+    const unavailable = error === "Este punto ya no está activo" || error === "No encontramos este punto";
+    return <><PageHeader title={error} lead={unavailable
+      ? "Este QR ya no sirve. Pide al negocio su QR actual. Si ya pagaste, revisa tu app del banco."
+      : "Pide al negocio su enlace o QR actual."} />
+      {!unavailable && <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>Intentar de nuevo</Button>}</>;
+  }
   if (!destination) return <><PageHeader title="Abriendo punto" lead="Estamos buscando el puesto y sus cobros." /><p role="status">Cargando…</p></>;
   const { business, orders, mode } = destination;
   return <>
     <PageHeader title={claim?.kind === "saved" ? `Guardaste un cupón para ${claim.coupon.redeem_at.name}` : mode === "choose" ? "Elige tu cobro" : mode === "profile" ? "Perfil del puesto" :
       mode === "empty" ? "No hay cobros pendientes" : "Revisa tu cobro"}
-      lead={claim?.kind === "saved" ? `Te lo dio ${business.name}. Preséntalo en el negocio aliado.` : "Confirma el receptor y el importe antes de pagar."}
+      lead={claim?.kind === "saved" ? `Te lo dio ${business.name}. Preséntalo en el negocio aliado.` : mode === "profile" ? "Este es el negocio. Aquí no se paga." :
+        mode === "empty" ? "Este negocio aún no te ha mandado un cobro." : "Confirma el receptor y el importe antes de pagar."}
       action={claim?.kind === "saved" ? <a className="inline-flex min-h-14 items-center rounded-full bg-accent px-6 font-display text-white" href="#cupones">Ver mis cupones</a> : undefined} />
     <Surface className="flex flex-col gap-6">
-      <div><p className="text-ink-2">Pagas a</p><h2 className="text-[length:var(--text-l)]">{business.name}</h2></div>
+      <div><p className="text-ink-2">{mode === "profile" ? "Negocio" : "Pagas a"}</p><h2 className="text-[length:var(--text-l)]">{business.name}</h2></div>
       {(business.demo_data || orders.some((order) => order.demo_data)) && <div><DataBadge /></div>}
       {claim?.kind === "refused" && <p role="status"><strong>No guardamos ningún cupón.</strong> {claim.reason}</p>}
       {applied && <div role="status" className="flex flex-col gap-3 rounded-md bg-tint p-4">
@@ -108,7 +114,7 @@ export function PublicPoint({ token }: { token: string }) {
           {c.discount_pct}% de {c.issuer.name}</Button>)}</div>}
       </div>}
       {mode === "profile" && <a className="inline-flex min-h-14 items-center text-accent underline" href={destination.url}>Ver perfil</a>}
-      {mode === "empty" && claim?.kind !== "saved" && <p>Pide al comerciante que cree y asigne tu cobro a este punto.</p>}
+      {mode === "empty" && claim?.kind !== "saved" && <p>Avísale al negocio que ya llegaste: te mostrará un QR para pagar.</p>}
       <ul className="divide-y divide-line">
         {orders.map((order) => <li key={order.id}><a href={order.url}
           className="flex min-h-14 flex-wrap items-center justify-between gap-3 py-4 text-ink underline decoration-line underline-offset-4">
@@ -130,7 +136,7 @@ function ManagePoints() {
   const [target, setTarget] = useState<Target>("current");
   const [orderId, setOrderId] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState("");
   const [notice, setNotice] = useState("");
 
   const loadVersion = useRef(0);
@@ -141,7 +147,7 @@ function ManagePoints() {
       api<PendingOrder[]>(`/points/pending-orders?business_id=${encodeURIComponent(id)}`),
     ]);
     if (version !== loadVersion.current) return;
-    setData(list); setOrders(pending); setFailed(false);
+    setData(list); setOrders(pending); setFailed("");
     setSelectedId((old) => list.points.some((p) => p.id === old) ? old : (list.points.find((p) => p.active) ?? list.points[0])?.id ?? "");
   };
   useEffect(() => {
@@ -149,8 +155,8 @@ function ManagePoints() {
     resolveActiveBusiness().then(async ({ id }) => {
       if (!alive) return;
       setBusinessId(id);
-      try { await load(id); } catch { if (alive) setFailed(true); }
-    }).catch(() => alive && setFailed(true));
+      try { await load(id); } catch (error) { if (alive) setFailed(ownerErrorText(error, id) ?? "No pudimos cargar los puntos."); }
+    }).catch((error) => alive && setFailed(ownerErrorText(error, businessId) ?? "No pudimos cargar los puntos."));
     return () => { alive = false; loadVersion.current++; };
   }, []);
   useEffect(() => {
@@ -174,7 +180,7 @@ function ManagePoints() {
     loadVersion.current++;
     setBusy(true); setNotice("");
     try { await action(); await load(businessId); setNotice(message); }
-    catch { setNotice("No se guardó el cambio. Revisa tu conexión e intenta de nuevo."); }
+    catch (error) { setNotice(ownerErrorText(error, businessId) ?? "No se guardó el cambio. Revisa tu conexión e intenta de nuevo."); }
     finally { setBusy(false); }
   };
   const create = (event: FormEvent) => {
@@ -201,7 +207,7 @@ function ManagePoints() {
     catch { setNotice("Selecciona y copia el enlace."); }
   };
   if (failed) return <><PageHeader title="Puntos" lead="Los enlaces de tu puesto, en QR o NFC." />
-    <Surface><p role="alert">No pudimos cargar los puntos.</p><Button variant="secondary" onClick={() => void load(businessId).catch(() => setFailed(true))}>Reintentar</Button></Surface></>;
+    <Surface><p role="alert">{failed}</p><Button variant="secondary" onClick={() => void load(businessId).catch((error) => setFailed(ownerErrorText(error, businessId) ?? "No pudimos cargar los puntos."))}>Reintentar</Button></Surface></>;
   if (!data) return <><PageHeader title="Puntos" lead="Los enlaces de tu puesto, en QR o NFC." /><p role="status">Cargando tu puesto…</p></>;
   return <>
     <PageHeader title="Puntos" lead="Un enlace para la entrada, cada caja y cada mesa." />
