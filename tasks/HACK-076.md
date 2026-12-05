@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 02e28ebd Merge HACK-084 reviewed by dylan-2 (29 minutes ago) · 0 uncommitted tracked file(s) · at 1796453812
+Progress-Head: 02e28ebd/4294967295
+Progress-Changed: 1796453812
+Away: 1796453812
