@@ -16,7 +16,7 @@ Next: rojo de test_concurrent_pushes_never_exceed_caps (10 hilos, exactamente 1 
 PR: -
 Evidence: -
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 2
+Events: 3
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
