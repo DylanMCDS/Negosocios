@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_push_guard.py app/tests/t
 Lease-Until: 1796455432
 Updated: 1796452732
 Task-Base: 173fbf036310e62b6973c9725fae8b9d8fe61899
-Next: Integrar origin/main HACK-075; smoke; revisión independiente y done
+Next: Apply option: Exclusividad del push por 360 s; IP solo cuenta reservas aceptadas; saneamiento QR se aplica al concepto enviado al proveedor
 PR: -
 Evidence: -
 Thread-Read: 464
