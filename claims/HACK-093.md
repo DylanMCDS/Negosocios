@@ -15,4 +15,4 @@ Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
 Next: rojo de punto_410_no_afirma_cobro_y_sin_reintentar mockeando `/api/points/<id>/resolve` con 410.
 PR: -
 Evidence: -
-Thread-Read: 569
+Thread-Read: 576
