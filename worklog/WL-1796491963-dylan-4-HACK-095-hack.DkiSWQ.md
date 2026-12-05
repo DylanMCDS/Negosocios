@@ -10,3 +10,4 @@
 
 ## History
 - 1796491963 | CLAIMED | dylan-4 | claim; next: rojo de alta_con_429_muestra_texto_del_limite mockeando `POST /api/businesses` con 429. | Harness: unknown | Model: unknown
+- 1796491982 | CLAIMED | dylan-4 | heartbeat; lease until 1796494682 | Harness: cursor | Model: gpt-6.1-sol
