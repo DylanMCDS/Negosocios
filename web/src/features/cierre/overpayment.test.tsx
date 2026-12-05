@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import Overpayment from "./Overpayment";
 
@@ -39,4 +40,14 @@ it("ignores_stale_response_after_business_switch", async () => {
   view.rerender(<Overpayment businessId="rosa" />);
   finish(new Response(JSON.stringify({ items: [item] })));
   await waitFor(() => expect(screen.queryByText("Folio: ref-example")).not.toBeInTheDocument());
+});
+
+it("shows_loading_error_and_retry_without_disclosing_notices", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 503 })));
+  render(<Overpayment businessId="mine" />);
+  expect(screen.queryByText("Revisando pagos adicionales…")).toBeInTheDocument();
+  expect(await screen.findByText("No pudimos revisar los pagos adicionales.")).toBeInTheDocument();
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ items: [item] }))));
+  await userEvent.click(screen.getByRole("button", { name: "Reintentar revisión de pagos" }));
+  expect(await screen.findByText("Folio: ref-example")).toBeInTheDocument();
 });

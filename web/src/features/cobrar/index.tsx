@@ -470,7 +470,7 @@ export default function Cobrar() {
         </section>
       )}
       <p className="mt-3 text-[length:var(--text-s)] text-ink-2">{DEMO_NOTE}</p>
-      <Overpayment businessId={active?.id ?? DEMO_BUSINESS_ID} />
+      {owner?.is_owner && <Overpayment businessId={active?.id ?? DEMO_BUSINESS_ID} />}
       {/* Mobile: amount on top, keypad under it, Cobrar fixed above the bottom nav (bottom-16 = nav height). pb leaves room for both. */}
       <div data-cobrar-page className="grid gap-6 py-6 pb-28 md:gap-8 md:py-8 md:pb-0 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className={showOrder ? "flex min-w-0 flex-col gap-6 lg:contents" : "flex min-w-0 flex-col gap-6"}>

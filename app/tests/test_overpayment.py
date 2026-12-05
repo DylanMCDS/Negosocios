@@ -1,5 +1,7 @@
 from urllib.parse import parse_qs, urlparse
 
+import pytest
+
 from app.db import connect
 from app.services import reconciliation
 from app.services import payments, expenses
@@ -62,6 +64,29 @@ def test_other_reconciliation_is_not_called_duplicate(api):
     client, _, settings = api
     business_id = make(client)
     flagged(settings, business_id, "monto pagado 999 distinto del esperado 1234")
+    assert client.get(f"/api/closing/reconciliation?business_id={business_id}").json() == {"items": []}
+
+
+@pytest.mark.parametrize("reason,expected_count", [
+    ("pago adicional sobre la parte 2 ya pagada", 1),
+    ("pago adicional sobre la parte X ya pagada", 0),
+    ("pago adicional sobre la parte 2 ya pagada extra", 0),
+    ("parte 2: monto pagado 100 distinto del esperado 200", 0),
+])
+def test_split_duplicate_reason_requires_exact_match(api, reason, expected_count):
+    client, _, settings = api
+    business_id = make(client)
+    flagged(settings, business_id, reason)
+    items = client.get(f"/api/closing/reconciliation?business_id={business_id}").json()["items"]
+    assert len(items) == expected_count
+
+
+def test_simulated_duplicate_is_hidden_for_owner(api):
+    client, _, settings = api
+    business_id = make(client)
+    flagged(settings, business_id)
+    with connect(settings.database_path) as conn:
+        conn.execute("UPDATE orders SET demo_data=1 WHERE business_id=?", (business_id,))
     assert client.get(f"/api/closing/reconciliation?business_id={business_id}").json() == {"items": []}
 
 
