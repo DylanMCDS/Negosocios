@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 4f876274 Merge HACK-094 reviewed by dylan-1 (4 minutes ago) · 0 uncommitted tracked file(s) · at 1796491445
+Progress-Head: 4f876274/4294967295
+Progress-Changed: 1796491445
+Away: 1796491445
