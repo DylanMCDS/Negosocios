@@ -1,5 +1,5 @@
 ID: HACK-074
-State: WAITING
+State: MERGING
 Owner: dylan-1
 Queued: 1796451669
 Reason: Waiting for queue
