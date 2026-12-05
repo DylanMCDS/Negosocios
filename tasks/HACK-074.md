@@ -9,18 +9,18 @@ Priority: P0
 Paths: app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
-Lease-Until: 1796465439
-Updated: 1796451039
+Lease-Until: 1796465594
+Updated: 1796451194
 Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/73; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/73
-Evidence: Verify exit 0; quitado data/negosocios.db accidental, solo 4 archivos en Paths · red at fe7be54: E   AssertionError: assert True is False
+Evidence: Verify exit 0, suite completa verde · red at fe7be54: E   AssertionError: assert True is False
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-4 (gpt-6.1-sol) reject
-Events: 5
+Events: 6
 Checkpoints: 0
 Sessions: 2
 Last-Checkpoint: 0
 Progress: 0 commit(s) since the claim · last: fe7be54a setup: fecha de trabajo y freeze al domingo 2026-12-06 (decisión de Dylan) (14 hours ago) · 0 uncommitted tracked file(s) · at 1796450927
 Progress-Head: fe7be54a/4294967295
 Progress-Changed: 1796450927
-Task-Tip: 646c010e55de6b37b2fce54c658de6a45491a416
+Task-Tip: 8ef988caf35e12c517bf2a3a1958f025d98a63c0
