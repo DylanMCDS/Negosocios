@@ -168,3 +168,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796454101 | HACK-078 | Revalidar orden tras segundo lock; extender live_until tras respuesta y fallo ambiguo; reloj después del lock | Why: Regresiones deterministas confirmaron latencia e invalidación entre transacciones
 - 1796462805 | HACK-079 | find_business excluye owner_key_hash (orders.py de HACK-006 ya integrada) | Why: SELECT * filtraba el hash al modelo Business
 - 1796466975 | HACK-086 | Usar points_db e INSERT OR IGNORE en una transacción, sin disco persistente | Why: Reusar esquema de puntos; preservar negocio y puntos existentes
+- 1796467099 | HACK-086 | Pausar solo nombre contradictorio sin editar test existente; mantener PR revisable | Why: Acceptance Fonda Rosa y test_bootstrap.py:39 Tacos de Doña Rosa requieren resolución humana
