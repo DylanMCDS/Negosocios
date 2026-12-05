@@ -2,11 +2,11 @@
 
 ## Live summary
 - Done: PR 82 commit 3118eb29; Verify y smoke --affected exit 0; full app/tests descubre fixture legacy incompatible
-- Decision: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana
-- Why: test_points_custom.py:73 asume que startup no crea points; contradice aceptación HACK-086
+- Decision: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión
+- Why: Dylan autorizó test change y continuar Verify/push/done/review; nombre no altera IDs públicos ni siembra y no se edita test de nombre
 - Failing: sqlite3.OperationalError: table points already exists en test_points_custom.py:73 (94 passed antes); nombre Fonda Rosa versus Tacos de Doña Rosa
 - Commands: uv run pytest -q --tb=short -x app/tests; uak msg human #490 y #496; uak wait HACK-086 --for message
-- Next: Apply option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana
+- Next: Apply option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión
 
 ## History
 - 1796466791 | CLAIMED | dylan-3 | claim; next: rojo de test_seed_is_idempotent_and_ids_fixed. | Harness: unknown | Model: unknown
@@ -20,3 +20,4 @@
 - 1796468077 | CLAIMED | scheduler | deadline decision HACK-086-1796467124; option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana; Why: test_points_custom.py:73 asume que startup no crea points; contradice aceptación HACK-086
 - 1796468489 | CLAIMED | dylan-3 | heartbeat; lease until 1796471189 | Harness: cursor | Model: gpt-6.1-sol
 - 1796468524 | CLAIMED | dylan-3 | pending decision HACK-086-1796468524; option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión; Why: Dylan autorizó test change y continuar Verify/push/done/review; nombre no altera IDs públicos ni siembra y no se edita test de nombre | Harness: cursor | Model: gpt-6.1-sol
+- 1796469822 | CLAIMED | scheduler | deadline decision HACK-086-1796468524; option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión; Why: Dylan autorizó test change y continuar Verify/push/done/review; nombre no altera IDs públicos ni siembra y no se edita test de nombre

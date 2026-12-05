@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/te
 Lease-Until: 1796471189
 Updated: 1796468489
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
-Next: Apply option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana
+Next: Apply option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión
 PR: -
 Evidence: -
 Thread-Read: 500
