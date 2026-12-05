@@ -15,4 +15,4 @@ Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
 Next: rojo de app_oculta_menu_en_pagar_perfil_y_puntos_con_token.
 PR: -
 Evidence: -
-Thread-Read: 0
+Thread-Read: 433
