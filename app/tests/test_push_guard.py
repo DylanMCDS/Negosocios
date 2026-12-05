@@ -305,10 +305,10 @@ def test_proxy_hops_and_missing_header_use_trusted_side(guard):
         headers = [(b"x-forwarded-for", header.encode())] if header else []
         return Request({"type": "http", "headers": headers, "client": ("203.0.113.9", 100)})
 
-    assert push_guard.client_ip(request("fake, 203.0.113.2, 10.0.0.2, 10.0.0.1"), 2) == "203.0.113.2"
+    assert push_guard.client_ip(request("fake, 203.0.113.2, 10.0.0.2, 10.0.0.1"), 2) == "10.0.0.2"
     assert push_guard.client_ip(request(""), 1) == "203.0.113.9"
     assert push_guard.client_ip(request("forged"), 1) == "203.0.113.9"
-    assert push_guard.client_ip(request("forged, 10.0.0.1"), 1) == "203.0.113.9"
+    assert push_guard.client_ip(request("forged, 10.0.0.1"), 1) == "10.0.0.1"
 
 
 def test_delayed_provider_keeps_push_live_for_full_expiration(guard):

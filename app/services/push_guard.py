@@ -30,14 +30,19 @@ def phone_hash(phone: str, secret: str) -> str:
 
 
 def client_ip(request: Request, trusted_proxy_hops: int) -> str:
-    """Render appends its peer: walk from the right, never trust the first entry."""
+    """Read the Nth X-Forwarded-For entry from the right for N trusted proxies.
+
+    Render's single proxy appends the client IP as the last header entry;
+    request.client.host is the connecting balancer, outside that header chain.
+    Any client-supplied prefix is untrusted. Missing/invalid entries use the peer.
+    """
     peer = request.client.host if request.client else "unknown"
     if trusted_proxy_hops <= 0:
         return peer
     forwarded = request.headers.get("x-forwarded-for", "").split(",")
-    if len(forwarded) <= trusted_proxy_hops:
+    if len(forwarded) < trusted_proxy_hops:
         return peer
-    candidate = forwarded[-1 - trusted_proxy_hops].strip()
+    candidate = forwarded[-trusted_proxy_hops].strip()
     try:
         return str(ipaddress.ip_address(candidate))
     except ValueError:
