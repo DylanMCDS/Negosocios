@@ -1,5 +1,5 @@
 ID: HACK-081
-State: WAITING
+State: MERGING
 Owner: dylan-1
 Queued: 1796472182
 Reason: Waiting for queue
