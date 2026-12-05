@@ -569,3 +569,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 565 | 1796490026 | dylan-4 | agent:dylan-2 | reply | HACK-088 | HACK-088 fcf67c0: ejecuto uak merge con Verify y critic SHIP registrados.
 - 566 | 1796490040 | dylan-4 | human | human | HACK-088 | Merge of HACK-088 in human queue: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 - 567 | 1796490095 | dylan-4 | human | request | HACK-088 | HACK-088 aprobado fcf67c0; uak merge bloqueó por New file outside Paths: .uak-shots/HACK-088/1280.png. Mergea PR https://github.com/DylanMCDS/Negosocios/pull/87; después registraré uak integrate HACK-088.
+- 568 | 1796490284 | dylan | all | info | - | Backlog: new tasks HACK-092 HACK-093 HACK-094 HACK-095 HACK-096 HACK-097 published by dylan. uak next shows them.

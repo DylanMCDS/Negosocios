@@ -1026,3 +1026,93 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas
 - **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
+## HACK-092 · Un cobro vencido ya no dice "Esperando tu pago" al cliente
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 45 min
+- **Rubric / Spec:** loop-app CLI-1 · ninguna orden pasa a `expired` en la base (solo `UPDATE ... 'paid'` en app/services/payments.py:106,137); `GET /api/orders/{id}` devuelve el estado guardado (app/routers/orders.py:42-51); /pagar solo mira `status` (web/src/features/pagar/index.tsx:67,116). Tras 600 s el cliente ve un QR vencido y "Esperando tu pago…".
+- **Depends on:** None
+- **Paths:** app/routers/orders.py, app/tests/test_public_expired.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `get_order` recibe un reloj inyectable `now: Annotated[datetime, Depends(get_now)]` (mismo patrón que app/routers/points.py:17-19 y :58-59; definir `get_now` en orders.py, no importar de points)., En la rama PÚBLICA (orders.py:49-51), si `status == "pending"` y `expires_at` no es nulo y `expires_at <= now`, la respuesta lleva `status: "expired"`. En la rama pública solo cambia el valor de `status`; las claves y el resto de los valores quedan idénticos. No se escribe nada en la base., `pending` vigente o con `expires_at` nulo sigue `pending`; `paid` nunca cambia. Comparar fechas igual que `_eligible`/`_time` de app/services/points.py:57-63 (fecha sin zona = UTC), para no mezclar datetimes con y sin zona., La rama del dueño (orders.py:47-48) no cambia., Antes de empujar (AGENTS.md 5.1): `uak msg HACK-087,HACK-088 --kind contract "GET /api/orders público puede devolver status expired cuando pending y vencido · la forma no cambia · en rosa nadie es dueño (owner_auth.py:84-85): Cobrar de rosa verá expired; texto sugerido para 088 en cobrar/index.tsx:383-386,605: 'Ese cobro venció. Crea uno nuevo.'"`. Se empuja aunque 088 no responda, siempre que el aviso esté enviado.
+- **Tests:** test_public_order_pending_past_expiry_reports_expired, test_public_order_pending_at_exact_expiry_reports_expired, test_public_order_pending_before_expiry_stays_pending, test_public_order_pending_without_expires_at_stays_pending, test_public_order_paid_after_expiry_stays_paid, test_owner_view_of_expired_pending_order_unchanged
+- **Verify:** `uv run pytest -q --tb=short -x app/tests --deselect app/tests/test_owner_auth.py::test_rosa_allows_order_and_attach_but_not_point_changes`
+- **Verify note:** suite completa porque el cambio afecta a todo GET público de órdenes; el test deseleccionado lo arregla HACK-096.
+- **Next step:** rojo de test_public_order_pending_past_expiry_reports_expired sobreescribiendo `get_now` con `app.dependency_overrides`.
+- **Corte:** no se corta.
+
+## HACK-093 · La pantalla del sticker dice la verdad (punto muerto, sin cobro y errores del dueño)
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 60 min
+- **Rubric / Spec:** loop-app CLI-2 + ATA-5 + CLI-4 + NEG-1 (Puntos) · todo en `PublicPoint` y en la vista del dueño de web/src/features/puntos/index.tsx: en 404/410 el lead "Pide al negocio su enlace o QR actual." y un "Intentar de nuevo" que nunca funciona (:90-91); en modos profile/empty el lead "Confirma el receptor y el importe antes de pagar." (:97), el rótulo "Pagas a" (:100) y la jerga "Pide al comerciante que cree y asigne tu cobro a este punto." (:111); al guardar, cualquier error dice "Revisa tu conexión" (:177) y al cargar "No pudimos cargar los puntos." (:204), aunque `ownerErrorText` (web/src/lib/business.ts:115-120) ya da el texto correcto.
+- **Depends on:** None
+- **Paths:** web/src/features/puntos/index.tsx, web/src/features/puntos/estados.test.tsx, .uak-shots/HACK-093/
+- **Freeze-Allowed:** no
+- **Acceptance:** 404 o 410: se conserva el título actual ("Este punto ya no está activo" / "No encontramos este punto"; puntos.test.tsx:30 lo busca). Lead literal: "Este QR ya no sirve. Pide al negocio su QR actual. Si ya pagaste, revisa tu app del banco." Sin botón "Intentar de nuevo"., Error genérico ("No pudimos abrir el punto"): se conserva "Intentar de nuevo" y su lead actual., Modo `profile`: lead "Este es el negocio. Aquí no se paga." y rótulo "Negocio" en lugar de "Pagas a"., Modo `empty`: lead "Este negocio aún no te ha mandado un cobro." y texto de ayuda "Avísale al negocio que ya llegaste: te mostrará un QR para pagar." Modos `payment` y `choose` sin cambios., Al crear, asignar o revocar: si `ownerErrorText(error, businessId)` devuelve texto (no nulo) se muestra en vez de "No se guardó el cambio. Revisa tu conexión e intenta de nuevo."; si devuelve null se conserva el texto actual. Igual al cargar la lista (en vez de "No pudimos cargar los puntos.")., NO se toca la línea "Pagarías … en lugar de …" (:105; la fija puntos/coupons.test.tsx:59)., Capturas 390 y 1280 de 410, profile y empty en .uak-shots/HACK-093/ y design-critic SHIP.
+- **Tests:** punto_410_no_afirma_cobro_y_sin_reintentar, punto_404_no_afirma_cobro, punto_error_de_red_conserva_intentar_de_nuevo, punto_modo_profile_no_dice_pagas_a, punto_modo_empty_explica_que_no_hay_cobro, puntos_guardar_con_401_muestra_texto_de_dueno, puntos_guardar_con_404_muestra_texto_de_demo_reiniciada, puntos_cargar_con_403_en_rosa_muestra_texto_de_ejemplo
+- **Verify:** `npm --prefix web test -- --run src/features/puntos`
+- **Next step:** rojo de punto_410_no_afirma_cobro_y_sin_reintentar mockeando `/api/points/<id>/resolve` con 410.
+- **Corte:** a las 07:00 se quitan primero los criterios de errores del dueño, luego los de modos profile/empty; el de 404/410 no se corta.
+
+## HACK-094 · El gasto por voz de la noche entra al Cierre de hoy
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 20 min
+- **Rubric / Spec:** loop-app NEG-3 · web/src/features/voz/index.tsx:32 usa `new Date().toISOString().slice(0, 10)` (fecha UTC); el cierre usa fecha CDMX (app/services/expenses.py:56-57). De 18:00 a 23:59 en CDMX el gasto se guarda con fecha de mañana y no aparece en el Cierre de hoy, aunque la pantalla dice "Ver en Cierre".
+- **Depends on:** None
+- **Paths:** web/src/features/voz/index.tsx, web/src/features/voz/fecha.test.tsx, .uak-shots/HACK-094/
+- **Freeze-Allowed:** no
+- **Acceptance:** Solo cambia `today` (línea 32): copiar la función `businessToday` de web/src/features/cierre/ExpenseForm.tsx:9-10 (Intl.DateTimeFormat "en-CA", timeZone "America/Mexico_City") dentro de voz/index.tsx. No importar de cierre/ (es de HACK-088). Nada más cambia., Con reloj falso en 2026-12-06T02:00:00Z (20:00 del 5 en CDMX) la fecha por defecto es 2026-12-05; con 2026-12-05T18:00:00Z también 2026-12-05., El cuerpo enviado a `/api/expenses` lleva esa fecha., Sin cambio visual, pero el kit pide evidencia de UI: capturas 390 y 1280 de Gastos en .uak-shots/HACK-094/ y design-critic SHIP.
+- **Tests:** fecha_por_defecto_es_cdmx_de_noche, fecha_por_defecto_es_cdmx_de_dia, gasto_se_envia_con_fecha_cdmx
+- **Verify:** `npm --prefix web test -- --run src/features/voz`
+- **Next step:** rojo de fecha_por_defecto_es_cdmx_de_noche con `vi.setSystemTime`.
+- **Corte:** no se corta.
+
+## HACK-095 · El alta explica cuándo ya se crearon muchos puestos desde la misma red
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 20 min
+- **Rubric / Spec:** loop-app NEG-2 · el servidor limita a 5 altas por hora por IP (app/config.py:22) y responde 429, pero el formulario siempre pinta "No pudimos guardar tu puesto. Intenta de nuevo." (web/src/features/negocio/index.tsx:73-74 hace `setError(true)`; texto fijo en :130). En la demo con wifi compartida el jurado puede toparlo y cada reintento cuenta. El texto correcto ya existe en web/src/lib/business.ts:110.
+- **Depends on:** None
+- **Paths:** web/src/features/negocio/index.tsx, web/src/features/negocio/limite.test.tsx, .uak-shots/HACK-095/
+- **Freeze-Allowed:** no
+- **Acceptance:** `error` pasa de boolean a `string | null`. En el `catch`: si el error es `ApiError` (web/src/lib/api.ts:5) con status 429, el texto es el de `ownerErrorText(e, "")` ("Ya se crearon varios puestos desde aquí. Espera una hora y vuelve a intentar."); cualquier otro error conserva "No pudimos guardar tu puesto. Intenta de nuevo.". Se pinta `{error && <p role="alert">{error}</p>}` en :130. No se duplica la frase del 429., Los tests existentes de negocio/ siguen verdes sin editarse., Capturas 390 y 1280 del mensaje 429 en .uak-shots/HACK-095/ y design-critic SHIP.
+- **Tests:** alta_con_429_muestra_texto_del_limite, alta_con_error_generico_conserva_texto_actual
+- **Verify:** `npm --prefix web test -- --run src/features/negocio`
+- **Next step:** rojo de alta_con_429_muestra_texto_del_limite mockeando `POST /api/businesses` con 429.
+- **Corte:** es la primera tarea que se corta si a las 07:00 no está en REVIEW (se declara en el ensayo de HACK-089).
+
+## HACK-096 · El guion del jurado cobra $0.10 y el test viejo de rosa vuelve a verde
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 15 min
+- **Rubric / Spec:** loop-app ATA-1 + C-0 · docs/DEMO.md:7,15 y docs/SUBMISSION.md:34 mandan cobrar $1.00, pero el servidor responde 422 sobre $0.15 (app/routers/orders.py:31-34): el guion falla en el primer paso. app/tests/test_owner_auth.py:178 manda el id interno de la orden; desde HACK-083 `public_order` solo lo acepta con cookie de dueño (app/services/orders.py:66-77) y el test está rojo en main (assert :180). La UI no está rota: la lista de pendientes ya entrega `public_ref` (app/services/points.py:66-68).
+- **Depends on:** None
+- **Paths:** docs/DEMO.md, docs/SUBMISSION.md, app/tests/test_owner_auth.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** docs/DEMO.md:7,15 y docs/SUBMISSION.md:34: el importe de prueba pasa de $1.00 a $0.10 y se menciona que el tope de la demo es $0.15. Se conservan los $1.00 que son evidencia histórica (docs/SUBMISSION.md:13, docs/DEMO.md:28)., test_owner_auth.py:178 pasa a `order_id = order(client, "rosa", "k2").json()["public_ref"]` (pre-autorizado por Dylan con `uak allow HACK-096 --tests`); ninguna otra línea del test cambia.
+- **Tests:** test_rosa_allows_order_and_attach_but_not_point_changes (existente, debe pasar)
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py && ! grep -n 'cobro de \$1.00\|Teclear \$1.00\|por ejemplo \$1.00' docs/DEMO.md docs/SUBMISSION.md`
+- **Next step:** cambiar la línea 178 y los tres textos de docs.
+- **Corte:** si el allow no llega, se entrega solo la parte de docs.
+
+## HACK-097 · Cobrar dice "Ese cobro ya venció" en vez de "No pudimos crear el cobro"
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 20 min
+- **Rubric / Spec:** loop-app (nota a HACK-088) · con HACK-092 el estado público pasa a `expired` a los 10 min. En el demo `rosa` nadie es dueño (app/services/owner_auth.py:84-85), así que Cobrar de rosa lee la rama pública y, en la rama de HACK-088, `expired` lleva a la fase "failed" (cobrar/index.tsx:384-387) que pinta "No pudimos crear el cobro. Tu cliente no ha pagado nada." (:607). Es falso: el cobro sí se creó y venció. El texto correcto ya existe en el mismo archivo (:220 "Ese cobro ya venció. Crea uno nuevo.").
+- **Depends on:** HACK-088
+- **Paths:** web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido.test.tsx, .uak-shots/HACK-097/
+- **Freeze-Allowed:** no
+- **Acceptance:** Si la fase es "failed" y la orden tiene `status === "expired"`, el texto es "Ese cobro ya venció. Crea uno nuevo." Si la creación falló (no hay orden o `failed`), se conserva "No pudimos crear el cobro. Tu cliente no ha pagado nada.", No cambia nada más del archivo (lo que integró HACK-088 queda igual). Los tests existentes de cobrar/ siguen verdes sin editarse., Capturas 390 y 1280 del cobro vencido en .uak-shots/HACK-097/ y design-critic SHIP.
+- **Tests:** cobro_vencido_dice_que_vencio, fallo_al_crear_conserva_texto_actual
+- **Verify:** `npm --prefix web test -- --run src/features/cobrar`
+- **Next step:** esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`.
+- **Corte:** si HACK-088 no integra antes de las 07:00, no se hace y se declara en el ensayo ("un cobro de rosa sin pagar a los 10 min dice 'No pudimos crear el cobro'; crea uno nuevo").
