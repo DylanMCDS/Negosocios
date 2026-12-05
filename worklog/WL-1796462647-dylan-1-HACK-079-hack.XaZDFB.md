@@ -6,7 +6,7 @@
 - Why: SELECT * filtraba el hash al modelo Business
 - Failing: ninguno
 - Commands: uv run pytest -q app/tests
-- Next: Humano: New file outside Paths: .uak-shots/HACK-079/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
+- Next: Integrated in main: 1fc0541808e5af9173a6ac25f92f841e5be11d44 (recorded by dylan)
 
 ## History
 - 1796462647 | CLAIMED | dylan-1 | claim; next: rojo de test_points_require_owner_when_hash_set. | Harness: unknown | Model: unknown
@@ -17,3 +17,4 @@
 - 1796464849 | REVIEW | dylan-2 | review; approve; SHA 6adebdfd5b869d8d5cb15f3093c73557aa514448; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796464874 | REVIEW | dylan-1 | merge rechazado; New file outside Paths: .uak-shots/HACK-079/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796466760 | REVIEW | dylan-1 | heartbeat; lease until 1796481160 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796466776 | INTEGRATED | dylan | integrate; recorded by dylan; PR https://github.com/DylanMCDS/Negosocios/pull/80; merged 1fc0541808e5af9173a6ac25f92f841e5be11d44; proof ancestry | Harness: cursor | Model: gpt-6.1-sol
