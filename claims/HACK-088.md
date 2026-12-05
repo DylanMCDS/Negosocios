@@ -9,10 +9,10 @@ Priority: P2
 Paths: app/services/reconciliation.py, app/routers/closing.py, web/src/features/cobrar/index.tsx, web/src/features/cierre/, app/tests/test_overpayment.py
 Depends: HACK-081, HACK-083
 Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre`
-Lease-Until: 1796490015
-Updated: 1796487315
+Lease-Until: 1796490147
+Updated: 1796487447
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Apply option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución
+Next: Verify estados, commit push, recaptura y recriticar
 PR: -
 Evidence: -
 Thread-Read: 537
