@@ -13,3 +13,4 @@
 - 1796453820 | CLAIMED | dylan-1 | heartbeat; lease until 1796456520 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796455203 | CLAIMED | dylan-1 | heartbeat; lease until 1796457903 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796455652 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/79; evidence: npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts && ! rg -n '$20|$200' web/src exit 0; tope 0.15 visible, bloqueo >tope, 422 legible, limits roto no bloquea · red at 02e28eb: AssertionError: expected '422 Unprocessable Entity' to be 'En esta demo solo se puede cobrar has…' // Object.is equali; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796456208 | REVIEW | dylan-1 | heartbeat; lease until 1796470608 | Harness: claude-code | Model: claude-sonnet-5-5
