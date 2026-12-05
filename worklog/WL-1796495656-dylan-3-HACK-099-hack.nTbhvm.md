@@ -6,7 +6,7 @@
 - Why: Dos proxies rotativos requieren forwarded[-3]; no hace falta editar helper ni autorización adicional
 - Failing: -
 - Commands: Verify exacto exit 0; smoke --affected exit 0; smoke PRODUCT_PASS exit 0; uak done HACK-099 exit 0
-- Next: Wait activo por approve; al aprobar: uak heartbeat HACK-099 y uak merge HACK-099
+- Next: Integrated in main: 068c0425646b53c8e35cb5914b67ac2b08169d65
 
 ## History
 - 1796495656 | CLAIMED | dylan-3 | claim; next: rojo de signup_sixth_from_same_client_behind_rotating_proxy_is_429 con TestClient(client=(ip_distinta, ...)) y X-Forwarded-For fijo. | Harness: unknown | Model: unknown
@@ -20,3 +20,4 @@
 - 1796496919 | REVIEW | scheduler | deadline decision HACK-099-1796495919; option: Mantener el helper existente sin editar hasta autorización explícita de la línea 53; implementación lista y smoke verde; Why: Verify identifica fixture con XFF anterior; autorización actual cubre solo 303-311
 - 1796496932 | REVIEW | dylan-3 | checkpoint; next: Wait activo por approve; al aprobar: uak heartbeat HACK-099 y uak merge HACK-099 | Harness: cursor | Model: gpt-6.1-sol
 - 1796497086 | REVIEW | dylan-1 | review; approve; SHA e7ff412ffa47958c47af37239f3ae0b502480723; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796497497 | INTEGRATED | dylan-3 | merge; smoke and Verify PASS (smoke: full); commit 068c0425646b53c8e35cb5914b67ac2b08169d65; reviewer dylan-1 | Harness: cursor | Model: gpt-6.1-sol
