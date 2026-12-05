@@ -1,6 +1,6 @@
 # HACK-097
 ID: HACK-097
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-097
 Worktree: /home/box/projects/Negosocios-main-wt/hack-097
@@ -9,10 +9,10 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido.test.tsx, .uak-shots/HACK-097/
 Depends: HACK-088
 Verify: `npm --prefix web test -- --run src/features/cobrar`
-Lease-Until: 1796494158
-Updated: 1796491458
+Lease-Until: 1796505976
+Updated: 1796491576
 Task-Base: 4f8762744ed7baf50840aaa8d5204840433e604a
-Next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`.
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/94; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/94
 Evidence: -
 Thread-Read: 0
