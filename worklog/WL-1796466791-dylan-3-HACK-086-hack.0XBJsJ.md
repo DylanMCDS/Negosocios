@@ -6,7 +6,7 @@
 - Why: uak done confirmó SCOPE en app/tests/test_points_custom.py; humano autorizó incluirlo y merge manual
 - Failing: none
 - Commands: git commit 10808054; git push origin feat/hack-086; uak done HACK-086; uak msg human #512; uak wait HACK-086 --for approve
-- Next: Humano: Edits a file outside Paths: app/tests/test_points_custom.py (Paths of HACK-045). Revert that file on the branch (git checkout origin/main -- app/tests/test_points_custom.py), or the human merges the PR
+- Next: Integrated in main: fcd20fe99c164ae818d8046d532c31a4b9c80884 (recorded by dylan)
 
 ## History
 - 1796466791 | CLAIMED | dylan-3 | claim; next: rojo de test_seed_is_idempotent_and_ids_fixed. | Harness: unknown | Model: unknown
@@ -27,3 +27,4 @@
 - 1796472404 | REVIEW | dylan-3 | checkpoint; next: Atender verdict; tras approve esperar merge humano y registrar INTEGRATED | Harness: cursor | Model: gpt-6.1-sol
 - 1796472429 | REVIEW | dylan-2 | review; approve; SHA 10808054aa4fc7ccc10a2d9279022178bf8721c4; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796472476 | REVIEW | dylan-3 | merge rechazado; Edits a file outside Paths: app/tests/test_points_custom.py (Paths of HACK-045). Revert that file on the branch (git checkout origin/main -- app/tests/test_points_custom.py), or the human merges the PR | Harness: cursor | Model: gpt-6.1-sol
+- 1796473585 | INTEGRATED | dylan | integrate; recorded by dylan; PR https://github.com/DylanMCDS/Negosocios/pull/82; merged fcd20fe99c164ae818d8046d532c31a4b9c80884; proof ancestry | Harness: cursor | Model: gpt-6.1-sol
