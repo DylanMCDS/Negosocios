@@ -39,8 +39,13 @@ def create_order(
     return order
 
 
-@router.get("/api/orders/{order_id}", response_model=OrderDetail)
-def get_order(order_id: str, settings: Annotated[Settings, Depends(get_settings)]):
+@router.get("/api/orders/{order_id}")
+def get_order(order_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)]):
     with orders.database(settings.database_path) as conn:
-        order = orders.find_order(conn, order_id)
-        return OrderDetail(order=order, business=orders.find_business(conn, order.business_id))
+        order = orders.public_order(conn, order_id, request)
+        business = orders.find_business(conn, order.business_id)
+        if order.public_ref is None or owner_auth.owner_status(conn, request, order.business_id)["is_owner"]:
+            return OrderDetail(order=order, business=business)
+        public = order.model_dump(include={"public_ref", "business_id", "amount_cents", "concept", "currency",
+                                           "status", "qr_string", "created_at", "expires_at", "paid_at", "demo_data"})
+        return {"order": public | {"id": order.public_ref}, "business": business}

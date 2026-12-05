@@ -8,7 +8,7 @@ import CouponScanner from "./CouponScanner";
 import { readVoiceEnabled, speakReceived, writeVoiceEnabled } from "./voice";
 import { appendKey, formatCents, formatTyping, toCents } from "./amount";
 import { claimBusiness, DEMO_BUSINESS_ID, DEMO_NOTE, getBusinessId, getOwnerStatus, ownerErrorText, resolveActiveBusiness, type OwnerStatus } from "../../lib/business";
-import type { Order } from "../../lib/types";
+import type { Order, PublicOrder } from "../../lib/types";
 
 interface Referral { id: string; giver: string; giver_name: string; status: string; discount_pct: number }
 interface Quote { applied: boolean; total_cents: number; discount_cents: number; reason: string | null }
@@ -18,11 +18,13 @@ const estimateDiscount = (cents: number, pct: number) => Math.floor((cents * Mat
 const POLL_MS = 2000;
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
+type CollectOrder = PublicOrder & Partial<Order>;
+
 type Phase = "idle" | "creating" | "pending" | "paid" | "failed";
 
 const pesos = formatCents;
 
-// Orders waiting for payment survive a change of screen: only their ids are kept, the server holds the rest.
+// Pending requests use public references; only the creator keeps the internal ID needed to split.
 const PENDING_KEY = "negosocios.cobrar.pending";
 const readPending = (): string[] => {
   try {
@@ -33,7 +35,27 @@ const readPending = (): string[] => {
   }
 };
 const writePending = (ids: string[]) => localStorage.setItem(PENDING_KEY, JSON.stringify(ids.slice(-20)));
-const forgetPending = (id: string) => writePending(readPending().filter((x) => x !== id));
+const forgetPending = (ref: string) => writePending(readPending().filter((x) => x !== ref));
+const OWNER_IDS_KEY = `${PENDING_KEY}.owners`;
+const rememberOwnerId = (order: Order) => {
+  if (!order.public_ref) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(OWNER_IDS_KEY) ?? "{}");
+    localStorage.setItem(OWNER_IDS_KEY, JSON.stringify(Object.fromEntries(Object.entries({
+      ...saved, [order.public_ref]: { id: order.id, idempotency_key: order.idempotency_key },
+    }).slice(-20))));
+  } catch { /* storage may be unavailable */ }
+};
+const restoreOwnerId = (order: CollectOrder): CollectOrder => {
+  if (!order.public_ref || order.id !== order.public_ref) return order;
+  try {
+    const saved = JSON.parse(localStorage.getItem(OWNER_IDS_KEY) ?? "{}")[order.public_ref];
+    if (typeof saved?.id === "string" && typeof saved?.idempotency_key === "string") {
+      return { ...order, id: saved.id, idempotency_key: saved.idempotency_key };
+    }
+  } catch { /* a public response still works without creator metadata */ }
+  return order;
+};
 
 // Sound and vibration are best effort: a phone may block either.
 function celebrate() {
@@ -108,13 +130,13 @@ export default function Cobrar() {
   const [digits, setDigits] = useState("");
   const [concept, setConcept] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
-  const [order, setOrder] = useState<Order | null>(null);
+  const [order, setOrder] = useState<CollectOrder | null>(null);
   const idempotencyKey = useRef<string>("");
   const chargeCents = useRef(0);
   const inflight = useRef(false);
   const [voiceOn, setVoiceOn] = useState(readVoiceEnabled);
   const spokenFor = useRef<string | null>(null);
-  const [dup, setDup] = useState<Order | null>(null);
+  const [dup, setDup] = useState<CollectOrder | null>(null);
   const [refCode, setRefCode] = useState("");
   const [referral, setReferral] = useState<Referral | null>(null);
   const [refError, setRefError] = useState<string | null>(null);
@@ -155,7 +177,7 @@ export default function Cobrar() {
     }
   };
   const amountCents = toCents(digits);
-  const [waitingAll, setWaiting] = useState<Order[]>([]);
+  const [waitingAll, setWaiting] = useState<CollectOrder[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   // Demo charge cap, read from the server. null = unknown: the form does not block and the server decides.
   const [maxCents, setMaxCents] = useState<number | null>(null);
@@ -168,12 +190,12 @@ export default function Cobrar() {
     let live = true;
     void Promise.all(
       ids.map((id) =>
-        api<{ order: Order }>(`/orders/${encodeURIComponent(id)}`).then((r) => r.order, () => null),
+        api<{ order: CollectOrder }>(`/orders/${encodeURIComponent(id)}`).then((r) => restoreOwnerId(r.order), () => null),
       ),
     ).then((found) => {
       if (!live) return;
-      const open = found.filter((o): o is Order => o !== null && isLive(o));
-      writePending(open.map((o) => o.id));
+      const open = found.filter((o): o is CollectOrder => o !== null && isLive(o));
+      writePending(open.map((o) => o.public_ref ?? o.id));
       setWaiting(open);
     });
     return () => { live = false; };
@@ -189,13 +211,14 @@ export default function Cobrar() {
       window.history.replaceState(null, "", "#cobrar");
       setNotice(msg);
     };
-    api<{ order: Order }>(`/orders/${m[1]}`).then(
-      ({ order: o }) => {
+    api<{ order: CollectOrder }>(`/orders/${m[1]}`).then(
+      ({ order: received }) => {
+        const o = restoreOwnerId(received);
         if (!live) return;
         if (o.status === "paid") back("Ese cobro ya se pagó.");
         else if (o.status !== "pending" || !isLive(o)) back("Ese cobro ya venció. Crea uno nuevo.");
         else {
-          idempotencyKey.current = o.idempotency_key;
+          idempotencyKey.current = o.idempotency_key ?? "";
           setOrder(o);
           setPhase("pending");
         }
@@ -231,7 +254,9 @@ export default function Cobrar() {
       });
       setOrder(created);
       if (created.status === "pending") {
-        writePending([...readPending().filter((x) => x !== created.id), created.id]);
+        rememberOwnerId(created);
+        const ref = created.public_ref ?? created.id;
+        writePending([...readPending().filter((x) => x !== ref), ref]);
         setWaiting((list) => [...list.filter((x) => x.id !== created.id), created]);
       }
       setPhase(created.status === "paid" ? "paid" : "pending");
@@ -329,14 +354,14 @@ export default function Cobrar() {
     setOrder(null);
     setPhase("idle");
   };
-  const openWaiting = (o: Order) => {
-    idempotencyKey.current = o.idempotency_key;
+  const openWaiting = (o: CollectOrder) => {
+    idempotencyKey.current = o.idempotency_key ?? "";
     setWaiting((list) => list.filter((x) => x.id !== o.id));
     setOrder(o);
     setPhase("pending");
   };
 
-  const orderId = order?.id;
+  const orderId = order ? (order.public_ref ?? order.id) : undefined;
   // Once per order: re-renders and the two ways to reach "paid" (created paid, or polled) share this one place.
   useEffect(() => {
     if (phase !== "paid" || !order || spokenFor.current === order.id) return;
@@ -347,15 +372,16 @@ export default function Cobrar() {
     if (phase !== "pending" || !orderId) return;
     const timer = setInterval(async () => {
       try {
-        const { order: fresh } = await api<{ order: Order }>(`/orders/${orderId}`);
+        const { order: received } = await api<{ order: CollectOrder }>(`/orders/${orderId}`);
+        const fresh = restoreOwnerId(received);
         if (fresh.status === "paid") {
-          forgetPending(fresh.id);
+          forgetPending(fresh.public_ref ?? fresh.id);
           setWaiting((list) => list.filter((x) => x.id !== fresh.id));
           setOrder(fresh);
           setPhase("paid");
           celebrate();
         } else if (fresh.status === "expired" || fresh.status === "failed") {
-          forgetPending(fresh.id);
+          forgetPending(fresh.public_ref ?? fresh.id);
           setOrder(fresh);
           setPhase("failed");
         }
@@ -407,11 +433,11 @@ export default function Cobrar() {
 
   const actions = order && phase === "pending" && (
     <>
-      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.id}`}>
+      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.public_ref ?? order.id}`}>
         Abrir página de pago
       </a>
-      <div className="col-span-2"><PushToPhone orderId={order.id} /></div>
-      {order.amount_cents > 1 && (
+      <div className="col-span-2"><PushToPhone orderId={order.public_ref ?? order.id} /></div>
+      {order.amount_cents > 1 && order.id !== order.public_ref && (
         <Button variant="secondary" size="sm" className="min-h-11" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
           Dividir este cobro
         </Button>

@@ -65,7 +65,7 @@ def _eligible(row, now):
 
 def _brief(row):
     return {key: row[key] for key in ("id", "concept", "amount_cents", "currency", "created_at", "expires_at")} | {
-        "url": f'/pagar/{quote(row["id"], safe="")}', "demo_data": bool(row["demo_data"]),
+        "id": row["public_ref"] or row["id"], "url": f'/pagar/{quote(row["public_ref"] or row["id"], safe="")}', "demo_data": bool(row["demo_data"]),
     }
 
 

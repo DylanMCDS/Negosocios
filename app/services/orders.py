@@ -3,6 +3,7 @@
 The SQLite write lock spans the provider request to serialize idempotent retries.
 A provider timeout is ambiguous: inspect pey before retrying a failed creation.
 """
+import secrets
 import sqlite3
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
@@ -46,6 +47,36 @@ def find_order(conn, order_id: str) -> Order:
     return Order.model_validate(dict(row))
 
 
+def migrate_public_refs(conn):
+    """Atomic one-time backfill; later explicit NULL fixtures remain compatible."""
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
+        if "public_ref" not in columns:
+            conn.execute("ALTER TABLE orders ADD COLUMN public_ref TEXT")
+            for row in conn.execute("SELECT id FROM orders").fetchall():
+                conn.execute("UPDATE orders SET public_ref=? WHERE id=?", (secrets.token_urlsafe(16), row[0]))
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS orders_public_ref ON orders(public_ref)")
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+
+
+def public_order(conn, ref: str, request=None, *, ref_only=False) -> Order:
+    row = conn.execute("SELECT * FROM orders WHERE public_ref=?", (ref,)).fetchone()
+    if row is not None:
+        return Order.model_validate(dict(row))
+    order = find_order(conn, ref)
+    if order.public_ref is None:
+        return order  # Explicit legacy fixtures only; migration backfills old databases.
+    if request is not None and not ref_only:
+        from app.services.owner_auth import owner_status
+        if owner_status(conn, request, order.business_id)["is_owner"]:
+            return order
+    raise HTTPException(404, "Orden no encontrada")
+
+
 def create_order(conn, body: OrderCreate, key: str, pey: PeyClient) -> tuple[Order, bool]:
     conn.execute("BEGIN IMMEDIATE")
     find_business(conn, body.business_id)
@@ -78,7 +109,7 @@ def create_order(conn, body: OrderCreate, key: str, pey: PeyClient) -> tuple[Ord
     except PeyError:
         raise HTTPException(502, "No se pudo crear el cobro; revisa pey antes de reintentar") from None
     order = Order(
-        **body.model_dump(), id=order_id, idempotency_key=key,
+        **body.model_dump(), id=order_id, public_ref=secrets.token_urlsafe(16), idempotency_key=key,
         codi_qr_id=qr.id, qr_string=qr.qr_string, created_at=created_at,
         expires_at=created_at + timedelta(seconds=600),
         demo_data=isinstance(pey, FakePeyClient),
