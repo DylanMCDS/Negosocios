@@ -60,6 +60,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -2091,3 +2092,38 @@
 1796496876	hook-inbox	-	0	-	1270	dylan-1	claude-code
 1796496877	checkpoint	HACK-099	0	-	3085	dylan-3	codex
 1796496883	inbox	-	0	-	4420	dylan-1	claude-code
+1796496892	bb	-	0	-	3132	dylan-3	codex
+1796496894	hook-inbox	-	0	-	1290	dylan-3	cursor
+1796496909	done	HACK-099	0	-	6848	dylan-3	codex
+1796496922	next	-	0	-	3330	dylan-3	codex
+1796496924	hook-inbox	-	0	-	1251	dylan-3	cursor
+1796496935	checkpoint	HACK-099	0	-	3173	dylan-3	codex
+1796497047	board	-	0	-	3694	-	cursor
+1796497059	status	HACK-098	0	-	3348	dylan	cursor
+1796497059	board	-	0	-	1237	-	cursor
+1796497061	digest	-	0	-	1809	dylan	cursor
+1796497062	inbox	-	0	-	1333	dylan	cursor
+1796497066	review	HACK-099	0	-	8428	dylan-1	claude-code
+1796497068	hook-inbox	-	0	-	1299	dylan-1	claude-code
+1796497068	hook-pr-sync	HACK-098	0	-	1928	dylan-1	claude-code
+1796497068	hook-status	-	0	-	253	dylan-1	claude-code
+1796497069	status	HACK-099	0	-	182	dylan-1	claude-code
+1796497078	integrate	HACK-098	0	-	5778	dylan	cursor
+1796497090	review	HACK-099	0	-	4222	dylan-1	claude-code
+1796497094	inbox	-	0	-	4495	dylan-1	claude-code
+1796497096	hook-inbox	-	0	-	1259	dylan-1	claude-code
+1796497096	wait	HACK-099	0	-	180358	dylan-3	codex
+1796497144	board	-	0	-	1349	-	cursor
+1796497160	allow	-	0	-	1054	dylan	cursor
+1796497165	hook-inbox	-	0	-	1029	dylan-2	claude-code
+1796497165	hook-pr-sync	HACK-100	0	-	1603	dylan-2	claude-code
+1796497167	hook-heartbeat	HACK-100	0	-	3314	dylan-2	claude-code
+1796497169	hook-status	-	0	-	4267	dylan-2	claude-code
+1796497173	plan	-	0	-	3461	dylan	cursor
+1796497206	hook-inbox	-	0	-	1222	dylan-2	claude-code
+1796497227	done	HACK-100	2	error	60	dylan-2	claude-code
+1796497244	done	HACK-100	0	-	6771	dylan-2	claude-code
+1796497371	hook-inbox	-	0	-	1288	dylan-3	cursor
+1796497371	hook-pr-sync	HACK-099	0	-	1928	dylan-3	cursor
+1796497374	hook-status	-	0	-	3244	dylan-3	cursor
+1796497502	merge	HACK-099	0	-	26190	dylan-3	codex
