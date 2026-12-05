@@ -13,3 +13,4 @@
 - 1796462661 | CLAIMED | dylan-1 | heartbeat; lease until 1796465361 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796462805 | CLAIMED | dylan-1 | checkpoint; next: frontend: proteger.test.tsx rojo, aviso en cobrar, credentials same-origin, mensajes 401/403/409/429/404 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796463036 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/80; evidence: Verify (pytest 5 archivos + vitest cobrar/lib) exit 0; 11 tests backend y 5 frontend verdes; design-critic SHIP a82dbc7; capturas 1280/390 en .uak-shots/HACK-079 · red at bcb66a9: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796464794 | REVIEW | dylan-1 | heartbeat; lease until 1796479194 | Harness: claude-code | Model: claude-sonnet-5-5

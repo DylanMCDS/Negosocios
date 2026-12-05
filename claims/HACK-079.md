@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/services/owner_auth.py, app/routers/businesses.py, app/routers/points.py, app/routers/orders.py, web/src/lib/api.ts, web/src/lib/business.ts, web/src/features/cobrar/index.tsx, web/src/features/cobrar/proteger.test.tsx, app/tests/test_owner_auth.py
 Depends: HACK-074, HACK-076, HACK-005
 Verify: `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_orders.py app/tests/test_businesses_multi.py && npm --prefix web test -- --run src/features/cobrar src/lib`
-Lease-Until: 1796477436
-Updated: 1796463036
+Lease-Until: 1796479194
+Updated: 1796464794
 Task-Base: 99acac1cafa78bf73905df53a9505ae1ee41c8b5
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/80; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/80
