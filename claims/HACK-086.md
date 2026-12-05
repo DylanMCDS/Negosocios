@@ -15,4 +15,4 @@ Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
 Next: Apply option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana
 PR: -
 Evidence: -
-Thread-Read: 493
+Thread-Read: 500
