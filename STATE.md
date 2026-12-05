@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796488665
+Updated: 1796488671
 AVAILABLE: HACK-089 
 CLAIMED: -
 BLOCKED: -
@@ -11,15 +11,15 @@ CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 HACK-087 | REVIEW | dylan-2 | until 1796502758
-HACK-088 | REVIEW | dylan-4 | until 1796502990
+HACK-088 | REVIEW | dylan-4 | until 1796503071
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796488243 | HACK-090 | Pausar únicamente merge hasta resolver requisito critic SHIP; no ampliar scope. | Why: AGENTS §4.6 y product-ui exigen SHIP; critic confirma estado nuev
 - 1796488349 | deadline decision/HACK-088-1796487396/1796488296 | REVERSIBLE_AND_LOG | Option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegaci�
 - 1796488436 | HACK-088 | Hero del criterio; shell heredado fuera de scope; estados carga/error/retry agregados | Why: Cumplir aceptación sin modificar archivos ajenos
 - 1796488551 | HACK-088 | Corregir único P1 restante aumentando superficie y título en escritorio | Why: Hero alcanza umbral visual sin ampliar alcance
 - 1796488644 | HACK-091 | merged by dylan over the reject of dylan-3 | Why: El reject fue solo por Paths (docs/propuestas fuera de los registrados); el revisor confirmó contenido 
+- 1796488671 | HACK-088 | Auto-Merge por uak después de aprobación cruzada; si scope de shots bloquea, avisar human | Why: Cumplir gates del kit y autorización explícita del hu
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

@@ -205,3 +205,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796488436 | HACK-088 | Hero del criterio; shell heredado fuera de scope; estados carga/error/retry agregados | Why: Cumplir aceptación sin modificar archivos ajenos
 - 1796488551 | HACK-088 | Corregir único P1 restante aumentando superficie y título en escritorio | Why: Hero alcanza umbral visual sin ampliar alcance
 - 1796488644 | HACK-091 | merged by dylan over the reject of dylan-3 | Why: El reject fue solo por Paths (docs/propuestas fuera de los registrados); el revisor confirmó contenido y Verify. Dylan hizo el merge de los documentos aprobados.
+- 1796488671 | HACK-088 | Auto-Merge por uak después de aprobación cruzada; si scope de shots bloquea, avisar human | Why: Cumplir gates del kit y autorización explícita del humano
