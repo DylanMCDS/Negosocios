@@ -604,7 +604,7 @@ export default function Cobrar() {
               {notice && <p role="status" className="rounded-md bg-surface p-3 text-ink">{notice}</p>}
               {phase === "failed" && (
                 <div role="alert" className="flex flex-col gap-3 text-ink">
-                  <p>No pudimos crear el cobro. Tu cliente no ha pagado nada.</p>
+                  <p>{order?.status === "expired" ? "Ese cobro ya venció. Crea uno nuevo." : "No pudimos crear el cobro. Tu cliente no ha pagado nada."}</p>
                   <Button variant="secondary" onClick={retry}>
                     <ArrowClockwise size={24} aria-hidden="true" />
                     Reintentar
