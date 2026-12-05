@@ -32,8 +32,9 @@ def list_points(business_id: Annotated[str, Query(min_length=1)],
 
 
 @router.get("/api/points/pending-orders")
-def pending_orders(business_id: Annotated[str, Query(min_length=1)],
+def pending_orders(business_id: Annotated[str, Query(min_length=1)], request: Request,
                    settings: Annotated[Settings, Depends(get_settings)], now: Annotated[datetime, Depends(get_now)]):
+    owner_auth.guard(settings.database_path, request, business_id, demo_open=True)
     return points.pending_orders(settings.database_path, business_id, now)
 
 

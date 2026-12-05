@@ -132,3 +132,22 @@ def guard_point(path: str, request: Request, point_id: str, *, demo_open: bool =
             row = None
         if row is not None:
             require_owner(conn, request, row[0], demo_open=demo_open)
+
+
+T404_ORDER = "No encontramos ese cobro. Puede que no sea de tu puesto."
+
+
+def guard_order(path: str, request: Request, order_id: str, *, demo_open: bool = True) -> None:
+    """Missing order, no cookie and another owner's cookie all answer the same 404, so ids leak nothing."""
+    from app.services.orders import database
+
+    with database(path) as conn:
+        row = conn.execute("SELECT business_id FROM orders WHERE id = ?", (order_id,)).fetchone()
+        if row is None:
+            raise HTTPException(404, T404_ORDER)
+        try:
+            require_owner(conn, request, row[0], demo_open=demo_open)
+        except HTTPException as error:
+            if error.status_code in (401, 403):
+                raise HTTPException(404, T404_ORDER) from None
+            raise
