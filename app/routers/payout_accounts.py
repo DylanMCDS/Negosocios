@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from app.config import Settings, get_settings
 from app.routers.orders import get_pey_client
-from app.services import payout_accounts as svc
+from app.services import owner_auth, payout_accounts as svc
 from app.services.orders import database, find_business
 from app.services.pey import HttpPeyClient
 
@@ -29,6 +29,7 @@ def put_payout_account(
         raise HTTPException(422, svc.DIRECT_UNAVAILABLE)
     with database(settings.database_path) as conn:
         find_business(conn, business_id)
+        owner_auth.require_owner(conn, request, business_id)  # rosa: read-only (403)
         try:
             return svc.save(conn, business_id, body.clabe, body.mode, body.pey_bank_account_id)
         except ValueError as error:
@@ -36,8 +37,11 @@ def put_payout_account(
 
 
 @router.get("/api/businesses/{business_id}/payout-account")
-def get_payout_account(business_id: str, settings: Annotated[Settings, Depends(get_settings)]) -> dict:
+def get_payout_account(
+    business_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)]
+) -> dict:
     with database(settings.database_path) as conn:
+        owner_auth.require_owner(conn, request, business_id, demo_open=True)  # rosa stays readable
         account = svc.get(conn, business_id)
     if account is None:
         raise HTTPException(404, "El negocio no tiene cuenta receptora registrada")
