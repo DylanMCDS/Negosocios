@@ -15,10 +15,10 @@ Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/96; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/96
 Evidence: Verify (pytest 5 archivos + vitest cobrar) exit 0; owner expired/pending/paid, public sin cambio, test_public_expired:85 invertido (autorizado), frontend cobrar_dueno_muestra_vencido · existing tests changed with a human's approval (dylan) · red at 08b6cb7: E   AssertionError: assert 'pending' == 'expired'
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 5
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-3 (gpt-6.1-sol) approve
+Events: 6
 Checkpoints: 1
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 1796495710
 Progress: 1 commit(s) since the claim · last: 038ce93f fix(orders): el dueño ve 'expired' al vencer la orden (HACK-098) (15 minutes ago) · 1 uncommitted tracked file(s) · at 1796496615
 Progress-Head: 038ce93f/1179871321

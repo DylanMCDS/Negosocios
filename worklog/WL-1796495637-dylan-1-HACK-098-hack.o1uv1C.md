@@ -14,3 +14,4 @@
 - 1796495710 | CLAIMED | dylan-1 | checkpoint; next: esperar respuesta human, luego uak done | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796496615 | CLAIMED | dylan-1 | heartbeat; lease until 1796499315 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796496630 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/96; evidence: Verify (pytest 5 archivos + vitest cobrar) exit 0; owner expired/pending/paid, public sin cambio, test_public_expired:85 invertido (autorizado), frontend cobrar_dueno_muestra_vencido · existing tests changed with a human's approval (dylan) · red at 08b6cb7: E   AssertionError: assert 'pending' == 'expired'; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796496838 | REVIEW | dylan-3 | review; approve; SHA 8c7e1458cee568cb1048b6ed1c30efc25eb4350d; reviewer dylan-3 | Harness: cursor | Model: gpt-6.1-sol
