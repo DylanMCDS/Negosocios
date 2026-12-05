@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py app/tests/t
 Lease-Until: 1796479194
 Updated: 1796464794
 Task-Base: 99acac1cafa78bf73905df53a9505ae1ee41c8b5
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/80; run .uak/bin/smoke
+Next: Humano: New file outside Paths: .uak-shots/HACK-079/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 PR: https://github.com/DylanMCDS/Negosocios/pull/80
 Evidence: -
 Thread-Read: 468

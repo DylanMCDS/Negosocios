@@ -12,11 +12,11 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py app/tests/t
 Lease-Until: 1796479194
 Updated: 1796464794
 Task-Base: 99acac1cafa78bf73905df53a9505ae1ee41c8b5
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/80; run .uak/bin/smoke
+Next: Humano: New file outside Paths: .uak-shots/HACK-079/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 PR: https://github.com/DylanMCDS/Negosocios/pull/80
 Evidence: Verify (pytest 5 archivos + vitest cobrar/lib) exit 0; 11 tests backend y 5 frontend verdes; design-critic SHIP a82dbc7; capturas 1280/390 en .uak-shots/HACK-079 · red at bcb66a9: exit 1 (no assertion line recognized: the reviewer reads the log)
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve
-Events: 6
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-1 (claude-sonnet-5-5)
+Events: 7
 Checkpoints: 1
 Sessions: 2
 Last-Checkpoint: 1796462805
