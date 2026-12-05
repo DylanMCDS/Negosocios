@@ -1,6 +1,6 @@
 # HACK-075
 ID: HACK-075
-State: REVIEW
+State: INTEGRATED
 Owner: dylan-1
 Branch: feat/hack-075
 Worktree: /home/box/projects/Negosocios-main-wt/hack-075
@@ -9,14 +9,14 @@ Priority: P0
 Paths: app/schemas/__init__.py, app/services/pey.py, app/main.py, render.yaml, app/routers/orders.py, app/tests/test_max_charge.py, app/tests/test_health.py
 Depends: HACK-074
 Verify: `uv run pytest -q --tb=short -x app/tests/test_max_charge.py app/tests/test_pey_amounts.py app/tests/test_orders.py app/tests/test_pey.py app/tests/test_health.py`
-Lease-Until: 1796466274
-Updated: 1796451874
+Lease-Until: 0
+Updated: 1796451959
 Task-Base: 173fbf036310e62b6973c9725fae8b9d8fe61899
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/76; run .uak/bin/smoke
+Next: Integrated in main: 6b616e89d030acfba759d31e9007c99162465966
 PR: https://github.com/DylanMCDS/Negosocios/pull/76
 Evidence: uv run pytest Verify (50 passed) + suite completa app/tests verde; 11 tests de test_max_charge.py rojos primero (uak red) y verdes; criterios: 422 sobre tope, PeyError AMOUNT_ABOVE_CAP antes de red, /api/health/limits, render.yaml 15, arranque fail-closed · red at 173fbf0: E   assert 201 == 422
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve
-Events: 4
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-1 (claude-sonnet-5-5)
+Events: 5
 Checkpoints: 0
 Sessions: 2
 Last-Checkpoint: 0
@@ -25,3 +25,7 @@ Progress-Head: 173fbf03/4294967295
 Progress-Changed: 1796451759
 Away: 1796451759
 Task-Tip: 0f737f61892d0fa9e2191c1c2b70c144d3a8f8b6
+Merge-Commit: 6b616e89d030acfba759d31e9007c99162465966
+Reviewer: dylan-2
+Integration-Proof: ancestry
+Smoke: full
