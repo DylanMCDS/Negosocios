@@ -1,12 +1,12 @@
 # worklog/WL-1796495656-dylan-3-HACK-099-hack.nTbhvm.md · HACK-099
 
 ## Live summary
-- Done: Red registrado; índice corregido; regresiones nuevas pasan en Verify
-- Decision: Esperar autorización del helper existente antes de editarlo
-- Why: Solo test_push_guard.py:303-311 autorizado; helper :53 codifica cadena anterior
-- Failing: test_per_ip_cap_30_per_hour :145 assert 429 == 200
-- Commands: uak red HACK-099 -- uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py; Verify completo exit 1
-- Next: Autorización helper :53; Verify y smoke, commit push done
+- Done: Amend implementado; tests existentes iguales a main; Verify y smoke producto verdes; commit e7ff412f subido
+- Decision: Conservar client_ip y default=1; Dockerfile ENV TRUSTED_PROXY_HOPS=2
+- Why: Cadena real cliente, Cloudflare, 10.x requiere forwarded[-3]
+- Failing: -
+- Commands: uak red: dockerfile_sets_two_trusted_hops fallo assertion; Verify exit 0; smoke --affected exit 0; smoke PRODUCT_PASS exit 0; git push origin HEAD
+- Next: uak done HACK-099 con URL PR y esperar revisión; HACK-098 aprobado por revisión cruzada
 
 ## History
 - 1796495656 | CLAIMED | dylan-3 | claim; next: rojo de signup_sixth_from_same_client_behind_rotating_proxy_is_429 con TestClient(client=(ip_distinta, ...)) y X-Forwarded-For fijo. | Harness: unknown | Model: unknown
@@ -15,3 +15,4 @@
 - 1796495919 | CLAIMED | dylan-3 | pending decision HACK-099-1796495919; option: Mantener el helper existente sin editar hasta autorización explícita de la línea 53; implementación lista y smoke verde; Why: Verify identifica fixture con XFF anterior; autorización actual cubre solo 303-311 | Harness: cursor | Model: gpt-6.1-sol
 - 1796496600 | CLAIMED | dylan-3 | heartbeat; lease until 1796499300 | Harness: cursor | Model: gpt-6.1-sol
 - 1796496820 | CLAIMED | dylan-3 | pending decision HACK-099-1796496820; option: Aplicar amend de Dylan: conservar client_ip de main y configurar TRUSTED_PROXY_HOPS=2 en Dockerfile; Why: Cadena real cliente, Cloudflare rotativo, proxy interno rotativo requiere forwarded[-3]; defaults locales y tests existentes intactos | Harness: cursor | Model: gpt-6.1-sol
+- 1796496874 | CLAIMED | dylan-3 | checkpoint; next: uak done HACK-099 con URL PR y esperar revisión; HACK-098 aprobado por revisión cruzada | Harness: cursor | Model: gpt-6.1-sol

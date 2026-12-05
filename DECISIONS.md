@@ -231,3 +231,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796496472 | HACK-100 | POST split de rosa sigue abierto; GET split/settlement 404 | Why: spec HACK-100
 - 1796496574 | plan --amend | dylan/dylan | amended: HACK-099 Paths: app/services/push_guard.py, app/config.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py → app/services/push_guard.py, app/config.py, Dockerfile, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py; | Why: scope or criteria fixed before review
 - 1796496578 | allow | dylan | test change: HACK-098 | Why: Dylan t30u: test_public_expired.py:85-88 (test_owner_view_of_expired_pending_order_unchanged) codifica el bug que HACK-098 arregla; se invierte a expired. Voto 3/3: el cobro CoDi vence también en pey, no hay pago tardío que mostrar en Cobrar
+- 1796496874 | HACK-099 | Conservar client_ip y default=1; Dockerfile ENV TRUSTED_PROXY_HOPS=2 | Why: Cadena real cliente, Cloudflare, 10.x requiere forwarded[-3]
