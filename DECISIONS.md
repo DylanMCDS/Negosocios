@@ -225,3 +225,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796495605 | plan | dylan/dylan | tasks added: HACK-098 HACK-099 HACK-100 | Why: backlog without PR (Plan-Channel: claims)
 - 1796495614 | allow | dylan | test change: HACK-099 | Why: Dylan t30u: las aserciones de client_ip en test_push_guard.py:303-311 codifican el off-by-one que rompe el límite en Render; solo esas líneas
 - 1796495617 | allow | dylan | test change: HACK-100 | Why: Dylan t30u: test_profile_rosa.py:18,47 esperan PUT de rosa 200, que contradice HACK-080; solo esas líneas
+- 1796495710 | HACK-098 | helper _is_stale compartido por dueño y público | Why: misma regla
