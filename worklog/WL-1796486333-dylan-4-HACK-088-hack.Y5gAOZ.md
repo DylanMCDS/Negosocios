@@ -14,3 +14,4 @@
 - 1796486489 | CLAIMED | dylan-4 | pending decision HACK-088-1796486489; option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución; Why: Conservar esquema Closing y totales; reconciliation no almacena devoluciones | Harness: cursor | Model: gpt-6.1-sol
 - 1796486630 | CLAIMED | dylan-4 | checkpoint; next: Repetir Verify, navegador, commit push y review | Harness: cursor | Model: gpt-6.1-sol
 - 1796487198 | CLAIMED | dylan-4 | checkpoint; next: Capturas, critic SHIP, uak done y esperar revisión por claims | Harness: cursor | Model: gpt-6.1-sol
+- 1796487224 | CLAIMED | dylan-4 | heartbeat; lease until 1796489924 | Harness: cursor | Model: gpt-6.1-sol
