@@ -1001,3 +1001,16 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:** Domingo: el PR con autoDeploy: false en render.yaml se abre a las 09:30 pase lo que pase y se fusiona a las 10:00 tras el último PR de funcionalidad (autorizado por Dylan, D-13). Cero PRs de funcionalidad después., Un solo despliegue manual (Dylan) con MAX_CHARGE_CENTS=15, PUSH_ENABLED según su prueba, PUSH_HASH_SECRET, COOKIE_SECURE=true, PEY_WEBHOOK_SECRET, PEY_API_KEY y TEAM_WHATSAPP solo si hay número; DEMO_ENDPOINTS_ENABLED y PEY_DIRECT_PAYOUT_ENABLED no se fijan., Ensayo de Fonda Rosa con dos celulares y cobros de $0.01 (cada prueba ≤ $0.15; total ≤ $10). docs/PEY.md registra cada prueba real (sí/no, evidencia); docs/RIESGOS-JURADO.md lista lo declarado (cortes, base efímera, devolución manual). PR de docs a más tardar 16:30; freeze del kit 17:59. Sin pitch.
 - **Verify:** `curl -s https://negosocios.onrender.com/api/health/limits | grep -q '"max_charge_cents":15'`
 - **Next step:** el domingo 09:30 abrir el PR de autoDeploy: false.
+## HACK-090 · Dividir abre el cobro por referencia pública sin perder el ID interno
+
+- **Type:** bug
+- **Priority:** P1
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · seguimiento de HACK-083 (#534)
+- **Depends on:** HACK-083
+- **Paths:** web/src/features/dividir/index.tsx, web/src/features/dividir/index.test.tsx
+- **Freeze-Allowed:** no
+- **Acceptance:** Tras HACK-083, web/src/features/dividir/index.tsx:84 consulta /orders/{id numérico} y en el negocio demo (rosa) recibe 404 y se queda en "Cargando cobro". Dividir debe consultar la orden por public_ref (GET /api/orders/{ref}) y seguir mandando el ID interno numérico (de los datos locales del creador) a la operación de división. Sin cambios de backend ni en las rutas split/settlement (splits.py, payout_accounts.py). Sin datos locales del creador, Dividir no se ofrece (como ya hace Cobrar).
+- **Tests:** dividir carga una orden por public_ref y divide con el ID interno; sin ID interno muestra estado claro y no se queda cargando
+- **Verify:** `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
+- **Next step:** rojo del test de carga por public_ref en dividir.

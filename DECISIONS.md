@@ -186,3 +186,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796479362 | HACK-083 | No tocar split/settlement; tests comparan 404 por ruta según autorización #524 | Why: Cumplir alcance ampliado solo db.py y contrato de autenticación HACK081
 - 1796479412 | HACK-083 | Review cruzada por rotación claims, sin autoaprobar | Why: Autor nunca revisa lo suyo
 - 1796482819 | HACK-083 | Referencias públicas para recovery; metadata interna solo en navegador creador, limitada20; no Dividir sin ID interno | Why: Proyección pública no debe sustituir ID numérico interno para split
+- 1796486144 | plan | dylan/dylan | tasks added: HACK-090 | Why: backlog without PR (Plan-Channel: claims)
