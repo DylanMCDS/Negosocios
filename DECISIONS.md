@@ -161,3 +161,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796451273 | HACK-077 | Rechazar con 401 sin bloquear arranque; aviso único sin valor | Why: Criterios del claim; lifespan evita duplicar startup
 - 1796451349 | HACK-077 | Validación compartida entre verificación y lifespan; claves sintéticas en pruebas | Why: Cerrar aceptación antes de crear Webhook; un aviso al arrancar
 - 1796451920 | HACK-084 | Reuse existing setting; return 404 before writes | Why: Default false must disable both mutation endpoints
+- 1796452071 | HACK-078 | Reserva durable antes de pey; TTL360; errores de validación no consumen cubos | Why: Evitar pushes repetidos y superar topes bajo concurrencia sin persistir teléfonos
