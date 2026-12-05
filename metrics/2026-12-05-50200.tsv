@@ -28,6 +28,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1057,3 +1058,7 @@
 1796479141	hook-heartbeat	HACK-083	0	-	8679	dylan-3	cursor
 1796479141	hook-status	-	0	-	203	dylan-3	cursor
 1796479156	hook-inbox	-	0	-	1079	dylan-3	cursor
+1796479202	hook-inbox	-	0	-	1056	dylan-3	cursor
+1796479232	next	-	0	-	1322	dylan-3	codex
+1796479235	checkpoint	HACK-083	0	-	2866	dylan-3	codex
+1796479245	hook-inbox	-	0	-	1074	dylan-3	cursor
