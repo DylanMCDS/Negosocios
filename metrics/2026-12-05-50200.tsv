@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -532,3 +533,32 @@
 1796456211	hook-heartbeat	HACK-076	0	-	9326	dylan-1	claude-code
 1796456211	hook-status	-	0	-	170	dylan-1	claude-code
 1796457303	wait	HACK-076	4	-	1094352	dylan-1	claude-code
+1796457306	hook-inbox	-	0	-	1401	dylan-1	claude-code
+1796457306	board	-	0	-	1699	-	cursor
+1796457306	hook-pr-sync	HACK-076	0	-	2318	dylan-1	claude-code
+1796457307	digest	-	0	-	1453	dylan	cursor
+1796457309	inbox	-	0	-	1354	dylan	cursor
+1796457311	hook-heartbeat	HACK-076	0	-	7461	dylan-1	claude-code
+1796457314	hook-status	-	0	-	7682	dylan-1	claude-code
+1796457379	status	HACK-076	0	-	1256	dylan	cursor
+1796457681	hook-pr-sync	HACK-084	0	-	1109	dylan-4	cursor
+1796457681	hook-heartbeat	HACK-084	0	-	1184	dylan-4	cursor
+1796457681	hook-inbox	-	0	-	1043	dylan-4	cursor
+1796457682	hook-status	-	0	-	1125	dylan-4	cursor
+1796457682	hook-status	-	0	-	1281	dylan-4	cursor
+1796457730	review	HACK-076	0	-	3753	dylan-4	codex
+1796457730	status	HACK-076	0	-	141	dylan-4	codex
+1796457742	hook-inbox	-	0	-	1052	dylan-4	cursor
+1796457743	inbox	-	0	-	3816	dylan-4	codex
+1796457774	hook-inbox	-	0	-	12684	dylan-4	cursor
+1796457779	msg	-	0	-	2763	dylan-4	codex
+1796457785	hook-inbox	-	0	-	1051	dylan-4	cursor
+1796457836	inbox	-	0	-	1016	dylan-4	codex
+1796457848	wait	HACK-076	4	-	540623	dylan-1	claude-code
+1796457849	hook-inbox	-	0	-	1071	dylan-1	claude-code
+1796457850	hook-pr-sync	HACK-076	0	-	1771	dylan-1	claude-code
+1796457850	review	HACK-076	0	-	3823	dylan-4	codex
+1796457850	next	-	0	-	185	dylan-4	codex
+1796457851	hook-status	-	0	-	1216	dylan-1	claude-code
+1796457853	hook-inbox	-	0	-	1120	dylan-1	claude-code
+1796457864	checkpoint	-	0	-	2662	dylan-4	codex
