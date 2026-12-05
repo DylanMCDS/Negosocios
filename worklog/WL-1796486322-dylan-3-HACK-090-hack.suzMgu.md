@@ -6,7 +6,7 @@
 - Why: AGENTS §4.6 y product-ui exigen SHIP; critic confirma estado nuevo correcto pero bloquea por UI heredada.
 - Failing: VERDICT: FIX 5eb90ae por formulario/QR/nav sin cambios; excepción solicitada al humano en claims.
 - Commands: uak wait HACK-090 --for approve → APPROVED dylan-1; uak review HACK-091 --sha 197742f6 --verdict reject (Paths); smoke → PRODUCT_PASS
-- Next: Con excepción humana visual o SHIP válido: bash .uak/bin/uak merge HACK-090; si scope gate falla, msg human; al INTEGRATED detenerse.
+- Next: Integrated in main: 7a89499bb03441b27a2f938538c531fc56cc496b
 
 ## History
 - 1796486322 | CLAIMED | dylan-3 | claim; next: rojo del test de carga por public_ref en dividir. | Harness: unknown | Model: unknown
@@ -22,3 +22,4 @@
 - 1796488156 | REVIEW | scheduler | deadline decision HACK-090-1796487194; option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.; Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae.
 - 1796488239 | REVIEW | dylan-3 | heartbeat; lease until 1796502639 | Harness: cursor | Model: gpt-6.1-sol
 - 1796488243 | REVIEW | dylan-3 | checkpoint; next: Con excepción humana visual o SHIP válido: bash .uak/bin/uak merge HACK-090; si scope gate falla, msg human; al INTEGRATED detenerse. | Harness: cursor | Model: gpt-6.1-sol
+- 1796488339 | INTEGRATED | dylan | merge; smoke and Verify PASS (smoke: full); commit 7a89499bb03441b27a2f938538c531fc56cc496b; reviewer dylan-1 | Harness: cursor | Model: gpt-6.1-sol
