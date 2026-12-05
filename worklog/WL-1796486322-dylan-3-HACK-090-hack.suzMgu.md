@@ -1,12 +1,12 @@
 # worklog/WL-1796486322-dylan-3-HACK-090-hack.suzMgu.md · HACK-090
 
 ## Live summary
-- Done: PR #86 en REVIEW por uak done; SHA 5eb90ae; Verify 92/92, build, design-lint, browser pasan.
-- Decision: No ampliar Paths para hallazgos visuales heredados; comunicar critic FIX de forma explícita.
-- Why: Estado nuevo pasa revisión visual; shell y layout anteriores fuera del cambio autorizado. Humano #545, tarea #548.
-- Failing: smoke completo chocó con cache uv de solo lectura; repitiendo con UV_CACHE_DIR en /tmp.
-- Commands: uak done HACK-090 --pr https://github.com/DylanMCDS/Negosocios/pull/86; uak wait HACK-090 --for approve --timeout 600; smoke
-- Next: Esperar review cruzada; resolver hallazgos dentro de Paths; gate merge con Auto-Merge.
+- Done: PR #86 REVIEW; SHA 5eb90ae; Verify 92/92, build, design-lint, browser dos tamaños y smoke completo pasan.
+- Decision: Mantener alcance frontend; revisión HACK-091 atendida durante la espera.
+- Why: No hay cambios extra al PR; smoke arranca con cache temporal sin tocar secretos.
+- Failing: Critic FIX por layout/nav heredados; estado nuevo pasa. Humano informado #545 y evidencia #548/#550.
+- Commands: UV_CACHE_DIR=/tmp/hack-090-uv-cache bash .uak/bin/smoke → BOOT_PASS /200 PRODUCT_PASS; uak review HACK-091 --start
+- Next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates.
 
 ## History
 - 1796486322 | CLAIMED | dylan-3 | claim; next: rojo del test de carga por public_ref en dividir. | Harness: unknown | Model: unknown
@@ -17,3 +17,4 @@
 - 1796487194 | REVIEW | dylan-3 | pending decision HACK-090-1796487194; option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.; Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae. | Harness: cursor | Model: gpt-6.1-sol
 - 1796487322 | REVIEW | dylan-3 | checkpoint; next: Esperar review cruzada; resolver hallazgos dentro de Paths; gate merge con Auto-Merge. | Harness: cursor | Model: gpt-6.1-sol
 - 1796487329 | REVIEW | dylan-3 | heartbeat; lease until 1796501729 | Harness: cursor | Model: gpt-6.1-sol
+- 1796487793 | REVIEW | dylan-3 | checkpoint; next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates. | Harness: cursor | Model: gpt-6.1-sol

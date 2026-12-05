@@ -197,3 +197,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796487418 | deadline decision/HACK-088-1796486489/1796487389 | REVERSIBLE_AND_LOG | Option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución; Why: Conservar esquema Closing y totales; reconciliation no almacena devoluciones; no money, accounts, publishing or scope expansion.
 - 1796487447 | HACK-088 | Hero explícito de tarea prevalece; navegación fuera de Paths no se modifica | Why: Resolver solo estados de consulta indicados por critic
 - 1796487780 | HACK-088 | Consulta en Cobrar solo después de confirmar dueño; simulados ocultos | Why: Conservar estados accesibles sin interferir protección; no mostrar pagos ficticios como incidencias reales
+- 1796487793 | HACK-090 | Mantener alcance frontend; revisión HACK-091 atendida durante la espera. | Why: No hay cambios extra al PR; smoke arranca con cache temporal sin tocar secretos.
