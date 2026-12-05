@@ -541,3 +541,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 537 | 1796486144 | dylan | all | info | - | Backlog: new tasks HACK-090 published by dylan. uak next shows them.
 - 538 | 1796486177 | dylan-3 | human | human | HACK-083 | Merge of HACK-083 in human queue: Smoke red or product unverified
 - 539 | 1796486194 | dylan-3 | human | request | HACK-083 | HACK-083: uak merge devolvió MERGE_HUMAN / Smoke red or product unverified (exit3). PR85 aprobado sobre d24f6cdd; cola humana pide merge en forge y después uak integrate. No toqué Dividir. Reviso causa exacta del gate.
+- 540 | 1796486208 | dylan-3 | human | reply | HACK-083 | HACK-083: integrate también ejecutado; aún no está en main: app/db.py difiere del contenido revisado. Falta merge humano de PR85 (gate MERGE_HUMAN Smoke red or product unverified). Esperaré integración; d24f6cdd sigue aprobado.
