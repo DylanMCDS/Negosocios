@@ -319,3 +319,16 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** render_shape_resolves_client_with_two_hops, render_shape_ignores_left_forged_entries, signup_sixth_from_same_client_behind_render_is_429, signup_other_client_still_allowed, push_ip_limit_counts_render_client, dockerfile_sets_two_trusted_hops
 - **Verify:** `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
 - **Next step:** revertir el cambio de semántica de client_ip y del helper de test_push_guard.py a como están en main; Dockerfile + tests nuevos.
+## HACK-100 · El puesto demo `rosa` es de solo lectura y sus cobros no se filtran por id
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · contradice HACK-080. app/routers/profile.py:25 y app/routers/network.py:47 usan `demo_open=True`: cualquiera edita el perfil y el horario de `rosa` (PUT 200). app/services/owner_auth.py:140 `guard_order(demo_open=True)`: GET /api/orders/<id numérico>/settlement de una orden de `rosa` responde 200 a cualquiera, mientras que GET .../split responde un 404 con texto distinto al de una orden inexistente (se distingue si el id existe).
+- **Depends on:** None
+- **Paths:** app/routers/profile.py, app/routers/network.py, app/services/owner_auth.py, app/routers/splits.py, app/routers/payout_accounts.py, app/tests/test_rosa_readonly.py, app/tests/test_profile_rosa.py, app/tests/test_network.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** PUT /api/profile/rosa y PUT /api/network/rosa → 403 con T403_ROSA y nada cambia; GET públicos de rosa (perfil, red, explorar) siguen 200. GET /api/orders/{id}/settlement y GET /api/orders/{id}/split de una orden de rosa sin prueba de dueño responden exactamente igual (status y cuerpo) que un id inexistente (T404_ORDER). El demo sigue funcionando: crear cobro en rosa, Pagar por public_ref, el sondeo de Cobrar de rosa y el cierre de rosa. Si Dividir de rosa necesita split/settlement, decide con `uak decision` (clase scope) antes de cerrarlo y documenta el corte; no rompas el flujo de pago. test_profile_rosa.py:18 y :47 (PUT de rosa = 200) se cambian para sembrar la edición directo en la base o esperar 403, conservando lo que prueban (la resiembra no pisa ediciones) (autorizado por Dylan con `uak allow HACK-100 --tests`); También test_network.py:118 (PUT a rosa) pasa a rows[1], un demo no-rosa (autorizado por Dylan); ningún otro test existente se edita.
+- **Tests:** rosa_profile_put_forbidden, rosa_network_put_forbidden, rosa_public_profile_still_readable, rosa_settlement_404_same_as_missing, rosa_split_404_same_as_missing, rosa_order_create_and_public_read_still_work
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_rosa_readonly.py app/tests/test_profile_rosa.py app/tests/test_owner_routes.py app/tests/test_owner_auth.py app/tests/test_splits.py app/tests/test_payout_accounts.py app/tests/test_network.py app/tests/test_profile.py`
+- **Next step:** rojo de rosa_profile_put_forbidden y rosa_settlement_404_same_as_missing.

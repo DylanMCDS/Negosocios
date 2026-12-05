@@ -6,7 +6,7 @@ Branch: feat/hack-100
 Worktree: /home/box/projects/Negosocios-main-wt/hack-100
 Worklog: worklog/WL-1796495898-dylan-2-HACK-100-hack.weyZcu.md
 Priority: P0
-Paths: app/routers/profile.py, app/routers/network.py, app/services/owner_auth.py, app/routers/splits.py, app/routers/payout_accounts.py, app/tests/test_rosa_readonly.py, app/tests/test_profile_rosa.py
+Paths: app/routers/profile.py, app/routers/network.py, app/services/owner_auth.py, app/routers/splits.py, app/routers/payout_accounts.py, app/tests/test_rosa_readonly.py, app/tests/test_profile_rosa.py, app/tests/test_network.py
 Depends: None
 Verify: `uv run pytest -q --tb=short app/tests/test_rosa_readonly.py app/tests/test_profile_rosa.py app/tests/test_owner_routes.py app/tests/test_owner_auth.py app/tests/test_splits.py app/tests/test_payout_accounts.py app/tests/test_network.py app/tests/test_profile.py`
 Lease-Until: 1796499863
