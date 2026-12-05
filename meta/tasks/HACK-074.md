@@ -1,5 +1,5 @@
 Task: HACK-074
-Events: 8
+Events: 9
 Checkpoints: 0
 Sessions: 2
 Last-Checkpoint: 0
