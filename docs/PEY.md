@@ -66,3 +66,7 @@ Contrato leído de docs.pey.mx (create-push-notification y webhooks/codi/pn), no
 - **API:** `POST /api/orders/{id}/push {"phone": "5512345678"}` → 200 `{sent, transaction_id, phone_last4}`; 422 teléfono inválido; 404 orden inexistente; 409 si la orden no está pendiente; 502 si pey falla. Se guarda sólo `transaction_id`, `codi_id` y **los últimos 4 dígitos** del teléfono (tabla `push_requests`); el número completo no se persiste ni se devuelve.
 - **Pago:** `payments.process_event` marca `paid` con `codi.pn.payment_received` si el `transactionId` es de un push enviado y el monto coincide; mismas reglas de idempotencia (`webhook-id`) y de monto distinto (marca conciliación, no `paid`). Un push desconocido se registra y se ignora.
 - **Sin verificar en producción:** no se envió ningún push real; falta una prueba manual con un celular y un importe chico.
+
+## Cobro directo a la cuenta del negocio (HACK-082)
+- `PUT /api/businesses/{id}/payout-account` con `mode="pey"` responde 422 mientras `PEY_DIRECT_PAYOUT_ENABLED` sea falso (default), aunque el cliente soporte `bank_account_id`. El modo `simulated` no cambia.
+- No se agrega `bank_account_id` al adaptador `HttpPeyClient` en este sprint; activar la bandera sólo es decisión humana.

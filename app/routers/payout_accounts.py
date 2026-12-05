@@ -22,6 +22,9 @@ class PayoutAccountIn(BaseModel):
 def put_payout_account(
     business_id: str, body: PayoutAccountIn, request: Request, settings: Annotated[Settings, Depends(get_settings)]
 ) -> dict:
+    # Direct payout (mode "pey") is off by default: the adapter does not send bank_account_id this sprint (docs/PEY.md).
+    if body.mode == "pey" and not settings.pey_direct_payout_enabled:
+        raise HTTPException(422, svc.DIRECT_UNAVAILABLE)
     # Only the client's class matters (no API key needed): which pey client would charge this business?
     factory = request.app.dependency_overrides.get(get_pey_client)
     client_type = type(factory()) if factory else HttpPeyClient
