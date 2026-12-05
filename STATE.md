@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796487447
+Updated: 1796487780
 AVAILABLE: HACK-087 HACK-089 
 CLAIMED: HACK-088 
 BLOCKED: -
@@ -10,17 +10,17 @@ INTEGRATED: (86; last 12) ... HACK-075 HACK-076 HACK-077 HACK-078 HACK-079 HACK-
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-HACK-088 | CLAIMED | dylan-4 | until 1796490147
+HACK-088 | CLAIMED | dylan-4 | until 1796490480
 HACK-090 | REVIEW | dylan-3 | until 1796501729
 HACK-091 | REVIEW | dylan | until 1796501734
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796487198 | HACK-088 | Sin cambios en payments ni en assertions existentes | Why: Lectura aislada preserva venta única y confidencialidad
 - 1796487264 | HACK-091 | follow-up of HACK-074 by dylan: Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas | Why: same Paths, no scope change
 - 1796487322 | HACK-090 | No ampliar Paths para hallazgos visuales heredados; comunicar critic FIX de forma explícita. | Why: Estado nuevo pasa revisión visual; shell y layout an
 - 1796487418 | deadline decision/HACK-088-1796486489/1796487389 | REVERSIBLE_AND_LOG | Option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devoluci
 - 1796487447 | HACK-088 | Hero explícito de tarea prevalece; navegación fuera de Paths no se modifica | Why: Resolver solo estados de consulta indicados por critic
+- 1796487780 | HACK-088 | Consulta en Cobrar solo después de confirmar dueño; simulados ocultos | Why: Conservar estados accesibles sin interferir protección; no mostrar pagos f
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

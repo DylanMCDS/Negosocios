@@ -9,17 +9,17 @@ Priority: P2
 Paths: app/services/reconciliation.py, app/routers/closing.py, web/src/features/cobrar/index.tsx, web/src/features/cierre/, app/tests/test_overpayment.py
 Depends: HACK-081, HACK-083
 Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre`
-Lease-Until: 1796490147
-Updated: 1796487447
+Lease-Until: 1796490480
+Updated: 1796487780
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Verify estados, commit push, recaptura y recriticar
+Next: Critic SHA final, commit artefactos, uak done PR87 y esperar review
 PR: -
 Evidence: -
 Participants: author dylan-4 (unknown); author dylan-4 (gpt-6.1-sol)
-Events: 10
-Checkpoints: 3
+Events: 11
+Checkpoints: 4
 Sessions: 1
-Last-Checkpoint: 1796487447
+Last-Checkpoint: 1796487780
 Progress: 1 commit(s) since the claim · last: c9c43b3c feat: show owner-only duplicate payment notices (11 minutes ago) · 0 uncommitted tracked file(s) · at 1796487315
 Progress-Head: c9c43b3c/4294967295
 Progress-Changed: 1796487224
