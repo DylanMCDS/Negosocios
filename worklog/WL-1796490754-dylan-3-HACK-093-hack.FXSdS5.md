@@ -10,3 +10,4 @@
 
 ## History
 - 1796490754 | CLAIMED | dylan-3 | claim; next: rojo de punto_410_no_afirma_cobro_y_sin_reintentar mockeando `/api/points/<id>/resolve` con 410. | Harness: unknown | Model: unknown
+- 1796490795 | CLAIMED | dylan-3 | heartbeat; lease until 1796493495 | Harness: cursor | Model: gpt-6.1-sol

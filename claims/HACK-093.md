@@ -9,8 +9,8 @@ Priority: P0
 Paths: web/src/features/puntos/index.tsx, web/src/features/puntos/estados.test.tsx, .uak-shots/HACK-093/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/puntos`
-Lease-Until: 1796493454
-Updated: 1796490754
+Lease-Until: 1796493495
+Updated: 1796490795
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
 Next: rojo de punto_410_no_afirma_cobro_y_sin_reintentar mockeando `/api/points/<id>/resolve` con 410.
 PR: -
