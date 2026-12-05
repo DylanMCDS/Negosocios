@@ -14,6 +14,22 @@ const MAX_PARTS = 20;
 const shell = "mx-auto flex max-w-xl flex-col gap-8 py-2";
 const field = "h-14 w-full rounded-md border border-line bg-surface px-4 text-[length:var(--text-body)] font-display";
 
+// Cobrar stores the creator's internal ID under the public reference.
+function creatorOrder(idOrRef: string): { ref: string; id: string } | null {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem("negosocios.cobrar.pending.owners") ?? "{}");
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return null;
+    for (const [ref, value] of Object.entries(saved)) {
+      if (!value || typeof value !== "object") continue;
+      const owner = value as { id?: unknown; idempotency_key?: unknown };
+      if (typeof owner.id === "string" && owner.id !== ref && typeof owner.idempotency_key === "string" && (ref === idOrRef || owner.id === idOrRef)) {
+        return { ref, id: owner.id };
+      }
+    }
+  } catch { /* storage may be unavailable */ }
+  return null;
+}
+
 interface Part {
   idx: number;
   amount_cents: number;
@@ -53,10 +69,11 @@ function useHashRoute() {
 }
 
 /** Split of an order, refreshed every few seconds until every part is paid. */
-function useSplit(orderId: string) {
+function useSplit(orderId: string | null) {
   const [split, setSplit] = useState<Split | null>(null);
   const [loaded, setLoaded] = useState(false);
   const load = useCallback(async () => {
+    if (!orderId) return;
     try {
       const d = await api<unknown>(`/orders/${encodeURIComponent(orderId)}/split`);
       if (isSplit(d)) setSplit(d);
@@ -79,17 +96,24 @@ function useSplit(orderId: string) {
 }
 
 function useOrder(orderId: string) {
-  const [data, setData] = useState<{ order: Order; business: Business } | null>(null);
+  const [data, setData] = useState<{ order: Order; business: Business } | null | undefined>(null);
+  const ref = creatorOrder(orderId)?.ref ?? orderId;
   useEffect(() => {
-    api<{ order: Order; business: Business }>(`/orders/${encodeURIComponent(orderId)}`).then(setData, () => undefined);
-  }, [orderId]);
+    let active = true;
+    setData(null);
+    api<{ order: Order; business: Business }>(`/orders/${encodeURIComponent(ref)}`).then(
+      (value) => { if (active) setData(value); },
+      () => { if (active) setData(undefined); },
+    );
+    return () => { active = false; };
+  }, [ref]);
   return data;
 }
 
 function PendingList() {
   const [all, setPending] = useState<Order[] | null>(null);
   useTick();
-  const pending = all?.filter(isLive) ?? null;
+  const pending = all?.filter((order) => isLive(order) && (!order.public_ref || creatorOrder(order.public_ref))) ?? null;
   useEffect(() => {
     api<Closing>(`/closing/today?business_id=${encodeURIComponent(getBusinessId() ?? DEMO_BUSINESS_ID)}`).then(
       (c) => setPending(c.pending),
@@ -107,7 +131,7 @@ function PendingList() {
             <li key={o.id} className="flex min-h-14 items-center gap-4 py-2">
               <p className="flex-1 font-semibold">{o.concept}</p>
               <p className="font-display">{mxn(o.amount_cents)}</p>
-              <Button size="sm" variant={i === 0 ? "primary" : "secondary"} onClick={() => (window.location.hash = `dividir/${o.id}`)}>
+              <Button size="sm" variant={i === 0 ? "primary" : "secondary"} onClick={() => (window.location.hash = `dividir/${creatorOrder(o.public_ref ?? o.id)?.id ?? o.id}`)}>
                 Dividir
               </Button>
             </li>
@@ -454,17 +478,29 @@ function PartPage({ orderId, idx }: { orderId: string; idx: number }) {
 }
 
 function OrderSplit({ orderId }: { orderId: string }) {
-  const { split, setSplit, loaded } = useSplit(orderId);
   const data = useOrder(orderId);
-  if (split) return <PartsView orderId={orderId} split={split} demo={Boolean(data && (data.order.demo_data || data.business.demo_data))} />;
-  if (!loaded || !data) {
+  const internalId = creatorOrder(orderId)?.id ?? (data && !data.order.public_ref ? data.order.id : null);
+  const { split, setSplit, loaded } = useSplit(internalId);
+  if (data === undefined || (data && !internalId)) {
+    return (
+      <div className={shell}>
+        <PageHeader title="Dividir un cobro" />
+        <Surface className="flex flex-col gap-4">
+          <p role="alert" className="text-ink-2">{data === undefined ? "No pudimos cargar el cobro. Revisa tu conexión e intenta de nuevo." : "Para dividir, abre este cobro en el dispositivo donde lo creaste."}</p>
+          <a className="inline-flex min-h-11 items-center underline" href="#cobrar">Ir a Cobrar</a>
+        </Surface>
+      </div>
+    );
+  }
+  if (split && internalId) return <PartsView orderId={internalId} split={split} demo={Boolean(data && (data.order.demo_data || data.business.demo_data))} />;
+  if (!loaded || !data || !internalId) {
     return (
       <div className={shell} aria-busy="true">
         <PageHeader title="Cargando cobro" />
       </div>
     );
   }
-  return <SplitForm orderId={orderId} total={data.order.amount_cents} concept={data.order.concept} onDone={setSplit} />;
+  return <SplitForm orderId={internalId} total={data.order.amount_cents} concept={data.order.concept} onDone={setSplit} />;
 }
 
 export default function Dividir() {
