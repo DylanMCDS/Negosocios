@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796488061
+Updated: 1796488156
 AVAILABLE: HACK-089 
 CLAIMED: HACK-087 HACK-088 
 BLOCKED: -
@@ -17,11 +17,11 @@ HACK-091 | REVIEW | dylan | until 1796501734
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796487418 | deadline decision/HACK-088-1796486489/1796487389 | REVERSIBLE_AND_LOG | Option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devoluci
 - 1796487447 | HACK-088 | Hero explícito de tarea prevalece; navegación fuera de Paths no se modifica | Why: Resolver solo estados de consulta indicados por critic
 - 1796487780 | HACK-088 | Consulta en Cobrar solo después de confirmar dueño; simulados ocultos | Why: Conservar estados accesibles sin interferir protección; no mostrar pagos f
 - 1796487793 | HACK-090 | Mantener alcance frontend; revisión HACK-091 atendida durante la espera. | Why: No hay cambios extra al PR; smoke arranca con cache temporal sin tocar se
 - 1796488061 | HACK-087 | QR folded only when /health/limits says push_enabled===true; unknown keeps QR | Why: fail-closed, existing tests unchanged
+- 1796488156 | deadline decision/HACK-090-1796487194/1796488094 | REVERSIBLE_AND_LOG | Option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Path
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

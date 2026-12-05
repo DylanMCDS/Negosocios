@@ -12,11 +12,11 @@ Verify: `npm --prefix web test -- --run src/features/dividir src/features/cobrar
 Lease-Until: 1796502193
 Updated: 1796487793
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates.
+Next: Apply option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.
 PR: https://github.com/DylanMCDS/Negosocios/pull/86
 Evidence: 5eb90ae; uak red: 3 regresiones fallaron antes; Verify 92/92; build y design-lint pasan; Playwright 1280x720 y 390x844 con movimiento reducido pasa; smoke --affected secret scan pasa, limitación light registrada. · red at 8842c45: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol); reviewer dylan-1 (claude-sonnet-5-5) approve
-Events: 10
+Events: 11
 Checkpoints: 4
 Sessions: 2
 Last-Checkpoint: 1796487793

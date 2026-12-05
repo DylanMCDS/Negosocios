@@ -2,11 +2,11 @@
 
 ## Live summary
 - Done: PR #86 REVIEW; SHA 5eb90ae; Verify 92/92, build, design-lint, browser dos tamaños y smoke completo pasan.
-- Decision: Mantener alcance frontend; revisión HACK-091 atendida durante la espera.
-- Why: No hay cambios extra al PR; smoke arranca con cache temporal sin tocar secretos.
+- Decision: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.
+- Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae.
 - Failing: Critic FIX por layout/nav heredados; estado nuevo pasa. Humano informado #545 y evidencia #548/#550.
 - Commands: UV_CACHE_DIR=/tmp/hack-090-uv-cache bash .uak/bin/smoke → BOOT_PASS /200 PRODUCT_PASS; uak review HACK-091 --start
-- Next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates.
+- Next: Apply option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.
 
 ## History
 - 1796486322 | CLAIMED | dylan-3 | claim; next: rojo del test de carga por public_ref en dividir. | Harness: unknown | Model: unknown
@@ -19,3 +19,4 @@
 - 1796487329 | REVIEW | dylan-3 | heartbeat; lease until 1796501729 | Harness: cursor | Model: gpt-6.1-sol
 - 1796487793 | REVIEW | dylan-3 | checkpoint; next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates. | Harness: cursor | Model: gpt-6.1-sol
 - 1796487974 | REVIEW | dylan-1 | review; approve; SHA 5eb90ae18f92f4de74d0e979b8f2cea7628a2dc9; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796488156 | REVIEW | scheduler | deadline decision HACK-090-1796487194; option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.; Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae.
