@@ -9,8 +9,8 @@ Priority: P1
 Paths: app/services/orders.py, app/routers/orders.py, app/routers/push.py, app/routers/points.py, app/services/points.py, app/routers/reviews.py, app/schemas/__init__.py, web/src/lib/types.ts, web/src/features/pagar/index.tsx, web/src/features/cobrar/index.tsx, app/tests/test_public_ref.py, app/tests/test_orders.py, app/tests/test_splits.py, app/db.py
 Depends: HACK-078, HACK-085, HACK-081
 Verify: `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/test_orders.py app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_splits.py app/tests/test_reviews.py app/tests/test_schemas.py && npm --prefix web test -- --run src/features/pagar`
-Lease-Until: 1796496991
-Updated: 1796482591
+Lease-Until: 1796497035
+Updated: 1796482635
 Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
 Next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge
 PR: https://github.com/DylanMCDS/Negosocios/pull/85

@@ -28,3 +28,4 @@
 - 1796479381 | REVIEW | dylan-3 | done; PR https://github.com/DylanMCDS/Negosocios/pull/85; evidence: f14ee440: RED_OK 200!=404; q Verify completo exit0 (96 backend y 16 Pagar); npm build exit0; smoke --affected exit0; smoke producto BOOT_PASS HTTP200 y PRODUCT_PASS; Chromium reduced-motion 1280/390 en Pagar expired/paid/pending y Cobrar pending; design-lint PASS; critic SHIP f14ee44. Autorización humana #524 aplicada, solo db.py agregado a Paths; split/settlement intactos. · red at fe8a792: E   assert 200 == 404; reviewer: - | Harness: cursor | Model: gpt-6.1-sol
 - 1796479412 | REVIEW | dylan-3 | checkpoint; next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge | Harness: cursor | Model: gpt-6.1-sol
 - 1796482591 | REVIEW | dylan-3 | heartbeat; lease until 1796496991 | Harness: cursor | Model: gpt-6.1-sol
+- 1796482635 | REVIEW | dylan-3 | heartbeat; lease until 1796497035 | Harness: cursor | Model: gpt-6.1-sol

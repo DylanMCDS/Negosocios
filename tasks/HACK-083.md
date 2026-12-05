@@ -9,18 +9,18 @@ Priority: P1
 Paths: app/services/orders.py, app/routers/orders.py, app/routers/push.py, app/routers/points.py, app/services/points.py, app/routers/reviews.py, app/schemas/__init__.py, web/src/lib/types.ts, web/src/features/pagar/index.tsx, web/src/features/cobrar/index.tsx, app/tests/test_public_ref.py, app/tests/test_orders.py, app/tests/test_splits.py, app/db.py
 Depends: HACK-078, HACK-085, HACK-081
 Verify: `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/test_orders.py app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_splits.py app/tests/test_reviews.py app/tests/test_schemas.py && npm --prefix web test -- --run src/features/pagar`
-Lease-Until: 1796496991
-Updated: 1796482591
+Lease-Until: 1796497035
+Updated: 1796482635
 Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
 Next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge
 PR: https://github.com/DylanMCDS/Negosocios/pull/85
 Evidence: f14ee440: RED_OK 200!=404; q Verify completo exit0 (96 backend y 16 Pagar); npm build exit0; smoke --affected exit0; smoke producto BOOT_PASS HTTP200 y PRODUCT_PASS; Chromium reduced-motion 1280/390 en Pagar expired/paid/pending y Cobrar pending; design-lint PASS; critic SHIP f14ee44. Autorización humana #524 aplicada, solo db.py agregado a Paths; split/settlement intactos. · red at fe8a792: E   assert 200 == 404
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 19
+Events: 20
 Checkpoints: 5
 Sessions: 2
 Last-Checkpoint: 1796479412
-Progress: 2 commit(s) since the claim · last: f14ee440 fix: label example data on public payment states (55 minutes ago) · 0 uncommitted tracked file(s) · at 1796482591
+Progress: 2 commit(s) since the claim · last: f14ee440 fix: label example data on public payment states (55 minutes ago) · 0 uncommitted tracked file(s) · at 1796482635
 Progress-Head: f14ee440/4294967295
 Progress-Changed: 1796482591
 Task-Tip: f14ee4406c4f51e71bee362d9e9fcc4148398364
