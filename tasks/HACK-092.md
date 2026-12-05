@@ -1,6 +1,6 @@
 # HACK-092
 ID: HACK-092
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-092
 Worktree: /home/box/projects/Negosocios-main-wt/hack-092
@@ -9,14 +9,14 @@ Priority: P0
 Paths: app/routers/orders.py, app/tests/test_public_expired.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests --deselect app/tests/test_owner_auth.py::test_rosa_allows_order_and_attach_but_not_point_changes`
-Lease-Until: 1796493490
-Updated: 1796490790
+Lease-Until: 1796505261
+Updated: 1796490861
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
-Next: rojo de test_public_order_pending_past_expiry_reports_expired sobreescribiendo `get_now` con `app.dependency_overrides`.
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/91; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/91
+Evidence: uv run pytest -q --tb=short -x app/tests (deselect HACK-096 test) exit 0; 6 tests in test_public_expired.py green; contract msg #574 sent to 087,088 · red at c23a3c9: E   AssertionError: assert 'pending' == 'expired' · red at c23a3c9: E   AssertionError: assert 'pending' == 'expired'
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 2
+Events: 3
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
@@ -24,3 +24,4 @@ Progress: 0 commit(s) since the claim · last: c23a3c97 Merge pull request #87 f
 Progress-Head: c23a3c97/4294967295
 Progress-Changed: 1796490783
 Away: 1796490783
+Task-Tip: d260a58f70185dc520f31d384810cdc2c843970f
