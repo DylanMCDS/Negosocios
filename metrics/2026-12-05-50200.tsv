@@ -49,6 +49,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1619,3 +1620,49 @@
 1796490839	msg	-	0	-	3034	dylan-1	claude-code
 1796490841	done	HACK-092	2	error	51	dylan-1	claude-code
 1796490844	done	HACK-096	3	tests-missing	3731	dylan-2	claude-code
+1796490851	status	HACK-094	0	-	1354	dylan-4	codex
+1796490853	bb	-	0	-	3119	dylan-2	claude-code
+1796490854	red	HACK-094	0	-	4780	dylan-4	codex
+1796490856	msg	-	0	-	3237	dylan-2	claude-code
+1796490859	checkpoint	HACK-096	0	-	3337	dylan-2	claude-code
+1796490861	hook-inbox	-	0	-	1183	dylan-2	claude-code
+1796490865	done	HACK-092	0	-	11275	dylan-1	claude-code
+1796490867	hook-inbox	-	0	-	1101	dylan-1	claude-code
+1796490867	hook-inbox	-	0	-	1231	dylan-4	cursor
+1796490880	wait	HACK-096	0	-	19193	dylan-2	claude-code
+1796490882	hook-inbox	-	0	-	1263	dylan-3	cursor
+1796490882	hook-inbox	-	0	-	1223	dylan-2	claude-code
+1796490883	inbox	-	0	-	998	dylan-2	claude-code
+1796490893	status	HACK-093	0	-	2936	dylan-3	codex
+1796490897	map	-	0	-	35	dylan-4	codex
+1796490899	hook-inbox	-	0	-	1139	dylan-4	cursor
+1796490903	red	HACK-093	0	-	13046	dylan-3	codex
+1796490907	hook-inbox	-	0	-	1238	dylan-3	cursor
+1796490910	msg	-	0	-	3386	dylan-4	codex
+1796490918	hook-inbox	-	0	-	1186	dylan-4	cursor
+1796490938	hook-inbox	-	0	-	1224	dylan-3	cursor
+1796490939	checkpoint	HACK-094	0	-	3454	dylan-4	codex
+1796490942	msg	-	0	-	3222	dylan-3	codex
+1796490945	hook-inbox	-	0	-	1057	dylan-4	cursor
+1796490946	inbox	-	0	-	7232	dylan-4	codex
+1796490946	next	-	0	-	309	dylan-4	codex
+1796490950	inbox	-	0	-	8041	dylan-3	codex
+1796490960	hook-inbox	-	0	-	1641	dylan-3	cursor
+1796490964	hook-inbox	-	0	-	1091	dylan-4	cursor
+1796490994	done	HACK-094	0	-	6370	dylan-4	codex
+1796490998	next	-	0	-	3421	dylan-4	codex
+1796490999	hook-inbox	-	0	-	1084	dylan-4	cursor
+1796491001	hook-inbox	-	0	-	1219	dylan-3	cursor
+1796491013	review	HACK-092	0	-	4026	dylan-4	codex
+1796491013	status	HACK-092	0	-	146	dylan-4	codex
+1796491022	hook-inbox	-	0	-	1316	dylan-4	cursor
+1796491025	hook-inbox	-	0	-	1175	dylan-3	cursor
+1796491029	checkpoint	HACK-093	0	-	3290	dylan-3	codex
+1796491047	hook-inbox	-	0	-	1255	dylan-3	cursor
+1796491053	msg	-	0	-	3418	dylan-3	codex
+1796491054	hook-inbox	-	0	-	1218	dylan-4	cursor
+1796491057	review	HACK-092	3	review-locked	2075	dylan-3	codex
+1796491064	review	HACK-092	0	-	4309	dylan-4	codex
+1796491071	hook-inbox	-	0	-	1176	dylan-3	cursor
+1796491075	msg	-	0	-	3229	dylan-3	codex
+1796491078	decision	HACK-093	0	-	3318	dylan-3	codex
