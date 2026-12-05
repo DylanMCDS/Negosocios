@@ -20,3 +20,4 @@
 - 1796487418 | CLAIMED | scheduler | deadline decision HACK-088-1796486489; option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución; Why: Conservar esquema Closing y totales; reconciliation no almacena devoluciones
 - 1796487447 | CLAIMED | dylan-4 | checkpoint; next: Verify estados, commit push, recaptura y recriticar | Harness: cursor | Model: gpt-6.1-sol
 - 1796487780 | CLAIMED | dylan-4 | checkpoint; next: Critic SHA final, commit artefactos, uak done PR87 y esperar review | Harness: cursor | Model: gpt-6.1-sol
+- 1796488224 | CLAIMED | dylan-4 | heartbeat; lease until 1796490924 | Harness: cursor | Model: gpt-6.1-sol
