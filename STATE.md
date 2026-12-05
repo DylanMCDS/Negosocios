@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796472394
+Updated: 1796472404
 AVAILABLE: HACK-083 HACK-087 HACK-088 HACK-089 
 CLAIMED: -
 BLOCKED: -
@@ -11,15 +11,15 @@ CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 HACK-081 | REVIEW | dylan-1 | until 1796486496
-HACK-086 | REVIEW | dylan-3 | until 1796486769
+HACK-086 | REVIEW | dylan-3 | until 1796486804
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796468071 | allow | dylan | test change: HACK-086 | Why: app/tests/test_points_custom.py:73 asume que el startup no crea puntos; contradice la aceptación de HACK-086 (Fonda Ros
 - 1796468077 | deadline decision/HACK-086-1796466887/1796467787 | REVERSIBLE_AND_LOG | Option: Conservar nombre existente mientras se resuelve contradicción y avanzar en siembra d
 - 1796468077 | deadline decision/HACK-086-1796467124/1796468024 | REVERSIBLE_AND_LOG | Option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Pat
 - 1796468147 | HACK-082 | flag antes de la comprobación del cliente | Why: seguridad C1
 - 1796469822 | deadline decision/HACK-086-1796468524/1796469424 | REVERSIBLE_AND_LOG | Option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a r
+- 1796472404 | HACK-086 | Esperar aprobación cruzada; Dylan mergea por archivo fuera de Paths | Why: uak done confirmó SCOPE en app/tests/test_points_custom.py; humano autorizó 
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
