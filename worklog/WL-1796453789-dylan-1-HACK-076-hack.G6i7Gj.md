@@ -18,3 +18,4 @@
 - 1796457846 | REVIEW | dylan-4 | review; reject; SHA 337b56f4477b1d9f03d725e0bc65533c79660f6b; reviewer dylan-4 | Harness: cursor | Model: gpt-6.1-sol
 - 1796459580 | REVIEW | dylan-1 | heartbeat; lease until 1796473980 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796459671 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/79; evidence: Verify exit 0; .uak-shots/HACK-076 (1280x720, 390x844, reduced motion) + critic.txt SHIP · red at 02e28eb: AssertionError: expected '422 Unprocessable Entity' to be 'En esta demo solo se puede cobrar has…' // Object.is equali; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796460929 | REVIEW | dylan-1 | heartbeat; lease until 1796475329 | Harness: claude-code | Model: claude-sonnet-5-5
