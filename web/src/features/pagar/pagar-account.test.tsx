@@ -37,7 +37,9 @@ describe("Pagar: cuenta receptora", () => {
   it("pagar_shows_simulated_receiver_account", async () => {
     serve({}, account);
     render(<Pagar />);
-    expect(await screen.findByText(/Recibe: Tacos de Doña Rosa · Banamex · \*\*\*\*7771 \(cuenta simulada\)/)).toBeTruthy();
+    expect(await screen.findByText("Tacos de Doña Rosa")).toBeTruthy();
+    expect(screen.queryByText(/Recibe:/)).toBeNull();
+    expect(screen.queryByText(/cuenta simulada/)).toBeNull();
     expect(screen.getByText("$100.00")).toBeTruthy();
   });
 

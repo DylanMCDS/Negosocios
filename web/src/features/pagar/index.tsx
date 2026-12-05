@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
-import { ArrowLeft, CheckCircle, Clock, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowLeft, CheckCircle, Clock, QrCode, ShieldCheck } from "@phosphor-icons/react";
 import { Button, Chip, PageHeader, Stat, Surface, SkeletonList } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
 import { api } from "../../lib/api";
-import { useSavedCoupons, discounted } from "../cupones";
 import type { Business, Order, Payment } from "../../lib/types";
 
 const POLL_MS = 2000;
 
-// The QR and the NFC sticker open /pagar/<orderId>; "#pagar/<orderId>" works inside the app shell.
+// The QR opens /pagar/<orderId>; "#pagar/<orderId>" works inside the app shell.
 function readOrderId(): string | null {
   const fromPath = window.location.pathname.match(/\/pagar\/([^/?#]+)/);
   if (fromPath) return decodeURIComponent(fromPath[1]);
@@ -40,21 +39,12 @@ function QrCubes({ value }: { value: string }) {
   );
 }
 
-interface Account {
-  bank: string;
-  last4: string;
-  label: string;
-}
-const isAccount = (d: unknown): d is Account =>
-  typeof d === "object" && d !== null && typeof (d as Account).bank === "string" && typeof (d as Account).last4 === "string";
-
 function PagarScreen() {
   const orderId = readOrderId();
   const [order, setOrder] = useState<Order | null>(null);
   const [business, setBusiness] = useState<Business | null>(null);
   const [payment, setPayment] = useState<Payment | null>(null);
   const [missing, setMissing] = useState(false);
-  const [account, setAccount] = useState<Account | null>(null);
 
   const status = order?.status;
   const [checking, setChecking] = useState(false);
@@ -82,21 +72,6 @@ function PagarScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId, status]);
 
-  // Receiving account (simulated in this demo): only bank and last 4 are ever exposed.
-  const businessId = business?.id;
-  const { applied: coupon } = useSavedCoupons(businessId);
-  useEffect(() => {
-    if (!businessId) return;
-    let alive = true;
-    api<unknown>(`/businesses/${encodeURIComponent(businessId)}/payout-account`).then(
-      (d) => alive && setAccount(isAccount(d) ? d : null),
-      () => undefined,
-    );
-    return () => {
-      alive = false;
-    };
-  }, [businessId]);
-
   // Receipt: the transaction id comes from the stored confirmation, never from the client.
   useEffect(() => {
     if (status !== "paid" || !orderId) return;
@@ -112,7 +87,11 @@ function PagarScreen() {
   if (!orderId) {
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-8 py-2">
-        <PageHeader title="Escanea el QR del puesto para pagar" lead="Abre la cámara de tu celular y apunta al QR del comerciante." />
+        <PageHeader title="Escanea el QR del puesto para pagar" lead="Todavía no hay nada por pagar en esta mesa. Avisa al mesero o al dueño." />
+        <Surface className="flex items-center gap-4">
+          <QrCode size={32} aria-hidden="true" />
+          <p className="text-ink-2">Cuando el negocio te muestre su QR, escanéalo con la cámara de tu celular.</p>
+        </Surface>
       </div>
     );
   }
@@ -132,12 +111,14 @@ function PagarScreen() {
     );
   }
 
+  const shortRef = order.id.slice(-6).toUpperCase();
+  const proof = `${business.name} · ${pesos(order.amount_cents)} · ${when(order.status === "paid" && order.paid_at ? order.paid_at : order.created_at)} · código ${shortRef}`;
   if (order.status === "expired" || order.status === "failed") {
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-8 py-2">
         <PageHeader
           title={order.status === "expired" ? "Este cobro expiró" : "Este cobro no se pudo completar"}
-          lead="No se hizo ningún cargo. Pide otro cobro al comerciante."
+          lead={`Este cobro ya venció y no se puede pagar. Pide otro cobro al negocio. Si ya aprobaste el pago en tu banco, enséñale este código al negocio: ${proof}. Si no aprobaste nada, no se te cobró nada.`}
         />
         <Surface className="flex flex-col gap-6">
           <Chip tone="warn">
@@ -150,6 +131,7 @@ function PagarScreen() {
           </div>
           <Stat label="Importe" value={pesos(order.amount_cents)} unit="MXN" hero />
           <p className="text-ink-2">{order.concept}</p>
+          <p className="font-display text-[length:var(--text-l,1.25rem)]">Código <span className="tracking-wider">{shortRef}</span></p>
         </Surface>
       </div>
     );
@@ -158,7 +140,10 @@ function PagarScreen() {
   if (order.status === "paid") {
     return (
       <FadeIn className="mx-auto flex max-w-xl flex-col gap-8 py-2">
-        <PageHeader title="Comprobante de pago" lead="CoDi confirmó tu pago." />
+        <PageHeader
+          title="Comprobante de pago"
+          lead={`Listo, tu pago llegó. ${proof}. No tienes que hacer nada más. Guarda esta pantalla. Si ves otra solicitud igual en tu banco, recházala. ¿Pagaste dos veces? Enséñale este código al negocio.`}
+        />
         <Surface className="flex flex-col gap-6">
           <div>
             <p className="text-[length:var(--text-s)] text-ink-2">Pagaste a</p>
@@ -166,6 +151,7 @@ function PagarScreen() {
           </div>
           <Stat label="Importe" value={pesos(order.amount_cents)} unit="MXN" hero />
           <p>{order.concept}</p>
+          <p className="font-display text-[length:var(--text-l,1.25rem)]">Código <span className="tracking-wider">{shortRef}</span></p>
           {order.paid_at && <p className="text-ink-2">{when(order.paid_at)}</p>}
           {payment && (
             <p className="text-[length:var(--text-s)] text-ink-2">
@@ -190,16 +176,12 @@ function PagarScreen() {
             <p className="text-[length:var(--text-s)] text-ink-2">Pagas a</p>
             <p className="font-display text-[length:var(--text-xl)] leading-tight">{business.name}</p>
             <p className="text-ink-2">{business.zone}</p>
-            {account && (
-              <p className="text-[length:var(--text-s)] text-ink-2">
-                {`Recibe: ${business.name} · ${account.bank} · ****${account.last4} (${account.label})`}
-              </p>
-            )}
           </div>
           <Stat label="Importe" value={pesos(order.amount_cents)} unit="MXN" hero />
           <p>{order.concept}</p>
-          {coupon && <p role="status" className="rounded-md bg-tint p-4">
-            Cupón aplicado: {coupon.discount_pct}% de {coupon.issuer.name}. Pagarías {pesos(discounted(order.amount_cents, coupon.discount_pct))} en lugar de {pesos(order.amount_cents)}.</p>}
+          <p className="text-[length:var(--text-s)] text-ink-2">
+            En tu banco puede salir otro nombre, no el de {business.name}. Es normal. Revisa solo que el importe sea {pesos(order.amount_cents)}.
+          </p>
           <Chip tone="ok">
             <ShieldCheck size={20} className="mr-2" aria-hidden="true" />
             Sin comisión con CoDi
