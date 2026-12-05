@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 053a6d1d Merge HACK-080 reviewed by dylan-3 (16 minutes ago) · 0 uncommitted tracked file(s) · at 1796468095
+Progress-Head: 053a6d1d/4294967295
+Progress-Changed: 1796468095
+Away: 1796468095
