@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796487396
+Updated: 1796487418
 AVAILABLE: HACK-087 HACK-089 
 CLAIMED: HACK-088 
 BLOCKED: -
@@ -16,11 +16,11 @@ HACK-091 | REVIEW | dylan | until 1796501734
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796486630 | HACK-088 | Lectura separada y dueño estricto; sin estado de devolución inventado | Why: No alterar pagos ni totales ni esquema Closing
 - 1796486721 | HACK-090 | Capturas locales ignoradas; no agregar archivos fuera de Paths. | Why: Gate UI consume .uak-shots sin incluirlas en el diff del PR.
 - 1796487198 | HACK-088 | Sin cambios en payments ni en assertions existentes | Why: Lectura aislada preserva venta única y confidencialidad
 - 1796487264 | HACK-091 | follow-up of HACK-074 by dylan: Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas | Why: same Paths, no scope change
 - 1796487322 | HACK-090 | No ampliar Paths para hallazgos visuales heredados; comunicar critic FIX de forma explícita. | Why: Estado nuevo pasa revisión visual; shell y layout an
+- 1796487418 | deadline decision/HACK-088-1796486489/1796487389 | REVERSIBLE_AND_LOG | Option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devoluci
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

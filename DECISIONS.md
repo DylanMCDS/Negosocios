@@ -194,3 +194,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796487198 | HACK-088 | Sin cambios en payments ni en assertions existentes | Why: Lectura aislada preserva venta única y confidencialidad
 - 1796487264 | HACK-091 | follow-up of HACK-074 by dylan: Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas | Why: same Paths, no scope change
 - 1796487322 | HACK-090 | No ampliar Paths para hallazgos visuales heredados; comunicar critic FIX de forma explícita. | Why: Estado nuevo pasa revisión visual; shell y layout anteriores fuera del cambio autorizado. Humano #545, tarea #548.
+- 1796487418 | deadline decision/HACK-088-1796486489/1796487389 | REVERSIBLE_AND_LOG | Option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución; Why: Conservar esquema Closing y totales; reconciliation no almacena devoluciones; no money, accounts, publishing or scope expansion.

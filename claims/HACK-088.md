@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/
 Lease-Until: 1796490015
 Updated: 1796487315
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Capturas, critic SHIP, uak done y esperar revisión por claims
+Next: Apply option: Endpoint separado de lectura; estado En revisión por el equipo sin inventar devolución
 PR: -
 Evidence: -
 Thread-Read: 537
