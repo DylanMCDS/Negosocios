@@ -13,3 +13,4 @@
 - 1796495672 | CLAIMED | dylan-3 | heartbeat; lease until 1796498372 | Harness: cursor | Model: gpt-6.1-sol
 - 1796495814 | CLAIMED | dylan-3 | checkpoint; next: Autorización helper :53; Verify y smoke, commit push done | Harness: cursor | Model: gpt-6.1-sol
 - 1796495919 | CLAIMED | dylan-3 | pending decision HACK-099-1796495919; option: Mantener el helper existente sin editar hasta autorización explícita de la línea 53; implementación lista y smoke verde; Why: Verify identifica fixture con XFF anterior; autorización actual cubre solo 303-311 | Harness: cursor | Model: gpt-6.1-sol
+- 1796496600 | CLAIMED | dylan-3 | heartbeat; lease until 1796499300 | Harness: cursor | Model: gpt-6.1-sol
