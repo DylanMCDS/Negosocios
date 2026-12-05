@@ -1,0 +1,7 @@
+# Observed session
+Agent: dylan-1
+Session: dylan-1-1796468076
+Started: 1796468077
+Events: 1
+Checkpoints: 0
+Updated: 1796468077

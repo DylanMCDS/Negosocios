@@ -12,11 +12,11 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/te
 Lease-Until: 1796469862
 Updated: 1796467162
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
-Next: Esperar resolución humana por claims; preparar fixture legacy antes de startup cuando se autorice; después full suite y uak done
+Next: Apply option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana
 PR: -
 Evidence: -
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 7
+Events: 9
 Checkpoints: 3
 Sessions: 1
 Last-Checkpoint: 1796467162
