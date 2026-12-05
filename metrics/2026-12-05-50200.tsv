@@ -34,6 +34,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1163,3 +1164,31 @@
 1796485148	wait	HACK-083	0	-	393626	dylan-2	claude-code
 1796485148	done	HACK-083	0	-	5625	dylan-3	codex
 1796486078	hook-pr-sync	HACK-085	130	-	929892	dylan-2	claude-code
+1796486082	board	-	0	-	1949	-	cursor
+1796486084	inbox	-	0	-	2251	dylan	cursor
+1796486092	inbox	-	0	-	7223	dylan-2	claude-code
+1796486097	review	HACK-083	0	-	4895	dylan-2	claude-code
+1796486098	hook-pr-sync	HACK-085	0	-	1418	dylan-2	claude-code
+1796486098	hook-heartbeat	HACK-085	0	-	1426	dylan-2	claude-code
+1796486098	hook-status	-	0	-	261	dylan-2	claude-code
+1796486099	hook-inbox	-	0	-	1222	dylan-2	claude-code
+1796486100	hook-inbox	-	0	-	1146	dylan-2	claude-code
+1796486114	review	HACK-083	0	-	4164	dylan-2	claude-code
+1796486116	plan	-	3	conflict	4232	dylan	cursor
+1796486118	inbox	-	0	-	1179	dylan	cursor
+1796486123	plan	-	3	conflict	1295	dylan	cursor
+1796486125	status	HACK-083	0	-	1401	dylan	cursor
+1796486147	plan	-	0	-	3167	dylan	cursor
+1796486155	wait	-	0	-	35053	dylan-2	claude-code
+1796486156	hook-inbox	-	0	-	1216	dylan-2	claude-code
+1796486160	inbox	-	0	-	3993	dylan-2	claude-code
+1796486161	status	HACK-083	1	-	348	dylan-2	claude-code
+1796486171	hook-inbox	-	0	-	1088	dylan-3	cursor
+1796486172	hook-pr-sync	HACK-083	0	-	2079	dylan-3	cursor
+1796486172	hook-heartbeat	HACK-083	0	-	2943	dylan-3	cursor
+1796486173	hook-status	-	0	-	1373	dylan-3	cursor
+1796486187	merge	HACK-083	0	-	18681	dylan-3	codex
+1796486197	hook-inbox	-	0	-	1023	dylan-3	cursor
+1796486197	msg	-	0	-	3007	dylan-3	codex
+1796486201	integrate	HACK-083	3	conflict	3667	dylan-3	codex
+1796486211	msg	-	0	-	2784	dylan-3	codex
