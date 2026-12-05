@@ -6,7 +6,7 @@
 - Why: reject dylan-3: aviso fuera de viewport; dylan-4: critic desactualizado
 - Failing: reject x2 resueltos salvo critic re-run
 - Commands: npm --prefix web test -- --run src/features/cobrar
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/94; run .uak/bin/smoke
+- Next: Integrated in main: 08b6cb7be1434e8e782b644ea8876486378e2b3e
 
 ## History
 - 1796491433 | CLAIMED | dylan-1 | claim; next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`. | Harness: unknown | Model: unknown
@@ -19,3 +19,4 @@
 - 1796492309 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); capturas 390/1280 con aviso visible; design-critic SHIP efdee0e · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796493014 | REVIEW | dylan-1 | heartbeat; lease until 1796507414 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796493068 | REVIEW | dylan-2 | review; approve; SHA 2afd67fb11577492464c58a14f0a8120020cd2e8; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796493118 | INTEGRATED | dylan-1 | merge; smoke and Verify PASS (smoke: full); commit 08b6cb7be1434e8e782b644ea8876486378e2b3e; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
