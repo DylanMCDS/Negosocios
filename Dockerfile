@@ -15,5 +15,6 @@ COPY . .
 RUN uv sync --frozen --no-dev
 COPY --from=web /src/web/dist web/dist
 ENV PORT=8000
+ENV TRUSTED_PROXY_HOPS=2
 EXPOSE 8000
 CMD ["sh", "-c", ".venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT}"]

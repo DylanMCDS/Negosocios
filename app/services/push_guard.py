@@ -30,19 +30,20 @@ def phone_hash(phone: str, secret: str) -> str:
 
 
 def client_ip(request: Request, trusted_proxy_hops: int) -> str:
-    """Read the Nth X-Forwarded-For entry from the right for N trusted proxies.
+    """Walk from the right past trusted proxies, ignoring client-supplied prefixes.
 
-    Render's single proxy appends the client IP as the last header entry;
-    request.client.host is the connecting balancer, outside that header chain.
-    Any client-supplied prefix is untrusted. Missing/invalid entries use the peer.
+    Render sends X-Forwarded-For: <client>, <Cloudflare edge>, <internal 10.x>;
+    request.client.host is another internal peer. Both proxy entries can rotate,
+    so production uses two trusted hops to select the client at forwarded[-3].
+    Missing or invalid client entries fall back to the connecting peer.
     """
     peer = request.client.host if request.client else "unknown"
     if trusted_proxy_hops <= 0:
         return peer
     forwarded = request.headers.get("x-forwarded-for", "").split(",")
-    if len(forwarded) < trusted_proxy_hops:
+    if len(forwarded) <= trusted_proxy_hops:
         return peer
-    candidate = forwarded[-trusted_proxy_hops].strip()
+    candidate = forwarded[-1 - trusted_proxy_hops].strip()
     try:
         return str(ipaddress.ip_address(candidate))
     except ValueError:

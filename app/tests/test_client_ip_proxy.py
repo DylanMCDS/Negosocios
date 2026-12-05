@@ -1,4 +1,7 @@
 """Proxy IP admission regressions using real requests, SQLite and the offline Fake."""
+from pathlib import Path
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 from starlette.requests import Request
@@ -22,27 +25,40 @@ def request(header=None, **extra):
                     "client": ("10.0.0.9", 1234)})
 
 
-def test_client_ip_uses_rightmost_entry_with_one_hop():
-    assert push_guard.client_ip(request(CLIENT_IP), 1) == CLIENT_IP
-    assert push_guard.client_ip(request("2001:db8::1"), 1) == "2001:db8::1"
+def render_header(index, ip=CLIENT_IP, prefix=None):
+    chain = f"{ip}, 172.70.0.{index}, 10.0.0.{index}"
+    return f"{prefix}, {chain}" if prefix else chain
 
 
-def test_client_ip_ignores_left_forged_entries():
-    assert push_guard.client_ip(request(f"forged, 192.0.2.1, {CLIENT_IP}"), 1) == CLIENT_IP
-    assert push_guard.client_ip(request(f"forged, {CLIENT_IP}, 10.0.0.1"), 2) == CLIENT_IP
+def test_render_shape_resolves_client_with_two_hops():
+    for index in range(1, 7):
+        assert push_guard.client_ip(request(render_header(index)), 2) == CLIENT_IP
+    assert push_guard.client_ip(request(render_header(1, "2001:db8::1")), 2) == "2001:db8::1"
 
 
-@pytest.mark.parametrize("header,hops", [(None, 1), (CLIENT_IP, 2), ("", 1),
-    ("192.0.2.1, invalid", 1), ("invalid, 10.0.0.1", 2), (CLIENT_IP, 0), (CLIENT_IP, -1)])
+def test_render_shape_ignores_left_forged_entries():
+    for prefix in ("192.0.2.1", "invalid", "192.0.2.1, 192.0.2.2"):
+        assert push_guard.client_ip(request(render_header(1, prefix=prefix)), 2) == CLIENT_IP
+
+
+@pytest.mark.parametrize("header,hops", [(None, 2), (CLIENT_IP, 2), ("", 2),
+    ("invalid, 172.70.0.1, 10.0.0.1", 2), (CLIENT_IP, 0), (CLIENT_IP, -1)])
 def test_client_ip_falls_back_to_peer_without_header(header, hops):
     assert push_guard.client_ip(request(header, **{"cf-connecting-ip": CLIENT_IP,
         "true-client-ip": CLIENT_IP, "x-real-ip": CLIENT_IP}), hops) == "10.0.0.9"
 
 
+def test_dockerfile_sets_two_trusted_hops():
+    dockerfile = Path(__file__).resolve().parents[2] / "Dockerfile"
+    runtime = dockerfile.read_text().rsplit("FROM ", 1)[1]
+    assert re.search(r"^ENV TRUSTED_PROXY_HOPS=2$", runtime, re.MULTILINE)
+    assert runtime.index("ENV TRUSTED_PROXY_HOPS=2") < runtime.index("CMD ")
+
+
 @pytest.fixture
 def application(tmp_path):
     settings = Settings(database_path=str(tmp_path / "proxy.db"), push_hash_secret="offline-proxy-test",
-                        cookie_secure=False, trusted_proxy_hops=1, push_enabled=True, push_per_ip_hour=1)
+                        cookie_secure=False, trusted_proxy_hops=2, push_enabled=True, push_per_ip_hour=1)
     app = create_app(web_dist=None)
     app.dependency_overrides[get_settings] = lambda: settings
     fake = FakePeyClient()
@@ -53,16 +69,16 @@ def application(tmp_path):
     return app, settings, fake
 
 
-def signup(app, index, ip=CLIENT_IP):
+def signup(app, index, ip=CLIENT_IP, prefix=None):
     with TestClient(app, client=(f"10.0.0.{index}", 1234)) as client:
-        return client.post("/api/businesses", json=BODY, headers={"x-forwarded-for": ip})
+        return client.post("/api/businesses", json=BODY, headers={"x-forwarded-for": render_header(index, ip, prefix)})
 
 
-def test_signup_sixth_from_same_client_behind_rotating_proxy_is_429(application):
+def test_signup_sixth_from_same_client_behind_render_is_429(application):
     app, _, _ = application
     for index in range(1, 6):
         assert signup(app, index).status_code == 201
-    sixth = signup(app, 6)
+    sixth = signup(app, 6, prefix="192.0.2.99")
     assert sixth.status_code == 429
     assert sixth.json()["detail"] == T429
 
@@ -74,7 +90,7 @@ def test_signup_other_client_still_allowed(application):
     assert signup(app, 1, "203.0.113.21").status_code == 201
 
 
-def test_push_ip_limit_uses_forwarded_client(application):
+def test_push_ip_limit_counts_render_client(application):
     app, settings, fake = application
     with TestClient(app, client=("10.0.0.1", 1234)) as client:
         business = client.post("/api/businesses", json=BODY).json()["id"]
@@ -83,11 +99,11 @@ def test_push_ip_limit_uses_forwarded_client(application):
         assert order.status_code == 201
         ref = order.json()["public_ref"]
         first = client.post(f"/api/orders/{ref}/push", json={"phone": "5512345678"},
-                            headers={"x-forwarded-for": CLIENT_IP})
+                            headers={"x-forwarded-for": render_header(1)})
         assert first.status_code == 200
     with TestClient(app, client=("10.0.0.2", 1234)) as client:
         limited = client.post(f"/api/orders/{ref}/push", json={"phone": "5512345678"},
-                              headers={"x-forwarded-for": CLIENT_IP})
+                              headers={"x-forwarded-for": render_header(2, prefix="192.0.2.99")})
         assert limited.status_code == 429
         assert limited.json()["detail"] == push_guard.LIMIT
     conn = connect(settings.database_path)
