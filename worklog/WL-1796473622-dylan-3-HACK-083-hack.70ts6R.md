@@ -1,12 +1,12 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: PR85 REVIEW f14ee440 con SHIP; Verify completo y smoke producto verdes; wait approve activo
-- Decision: Review cruzada por rotación claims, sin autoaprobar
-- Why: Autor nunca revisa lo suyo
-- Failing: Ninguno; review pendiente
-- Commands: uak done HACK-083 exit0; uak wait HACK-083 --for approve
-- Next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge
+- Done: d24f6cdd commit #527; browser RED antes y PASS después; 96 backend+16 Pagar Verify verdes, 77 tests Cobrar/Pagar verdes, build+smoke producto+affected+lint verdes
+- Decision: Referencias públicas para recovery; metadata interna solo en navegador creador, limitada20; no Dividir sin ID interno
+- Why: Proyección pública no debe sustituir ID numérico interno para split
+- Failing: Ninguno de tests; critic actualizado pendiente
+- Commands: python3 /tmp/hack083-recovery.py; Verify completo UV_CACHE_DIR temporal; npm tests cobrar/pagar; npm build; smoke producto; smoke affected; design-lint
+- Next: SHIP para d24f6cdd, done --to dylan-2 y review cruzada
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -29,3 +29,4 @@
 - 1796479412 | REVIEW | dylan-3 | checkpoint; next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge | Harness: cursor | Model: gpt-6.1-sol
 - 1796482591 | REVIEW | dylan-3 | heartbeat; lease until 1796496991 | Harness: cursor | Model: gpt-6.1-sol
 - 1796482635 | REVIEW | dylan-3 | heartbeat; lease until 1796497035 | Harness: cursor | Model: gpt-6.1-sol
+- 1796482819 | REVIEW | dylan-3 | checkpoint; next: SHIP para d24f6cdd, done --to dylan-2 y review cruzada | Harness: cursor | Model: gpt-6.1-sol
