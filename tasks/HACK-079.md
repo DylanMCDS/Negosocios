@@ -9,18 +9,18 @@ Priority: P0
 Paths: app/services/owner_auth.py, app/routers/businesses.py, app/routers/points.py, app/routers/orders.py, web/src/lib/api.ts, web/src/lib/business.ts, web/src/features/cobrar/index.tsx, web/src/features/cobrar/proteger.test.tsx, app/tests/test_owner_auth.py
 Depends: HACK-074, HACK-076, HACK-005
 Verify: `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_orders.py app/tests/test_businesses_multi.py && npm --prefix web test -- --run src/features/cobrar src/lib`
-Lease-Until: 1796465347
-Updated: 1796462647
+Lease-Until: 1796465361
+Updated: 1796462661
 Task-Base: 99acac1cafa78bf73905df53a9505ae1ee41c8b5
 Next: rojo de test_points_require_owner_when_hash_set.
 PR: -
 Evidence: -
-Participants: author dylan-1 (unknown)
-Events: 1
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
+Events: 2
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
-Progress: 0 commit(s) since the claim · last: 99acac1c Merge pull request #79 from DylanMCDS/feat/hack-076 (29 seconds ago) · 0 uncommitted tracked file(s) · at 1796462657
+Progress: 0 commit(s) since the claim · last: 99acac1c Merge pull request #79 from DylanMCDS/feat/hack-076 (33 seconds ago) · 0 uncommitted tracked file(s) · at 1796462661
 Progress-Head: 99acac1c/4294967295
 Progress-Changed: 1796462657
 Away: 1796462657
