@@ -1,6 +1,6 @@
 # HACK-077
 ID: HACK-077
-State: CLAIMED
+State: REVIEW
 Owner: dylan-3
 Branch: feat/hack-077
 Worktree: /home/box/projects/Negosocios-main-wt/hack-077
@@ -9,17 +9,18 @@ Priority: P0
 Paths: app/routers/webhooks.py, app/services/pey_webhook.py, app/tests/test_webhook_secret.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests/test_webhook_secret.py app/tests/test_webhooks.py app/tests/test_pey.py app/tests/test_payments_real_payload.py`
-Lease-Until: 1796453973
-Updated: 1796451273
+Lease-Until: 1796465733
+Updated: 1796451333
 Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
-Next: Verify y lint nuevos, smoke, commit push PR y done
-PR: -
-Evidence: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/75; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/75
+Evidence: Verify exit 0; new test ruff exit 0; smoke --affected exit 0; product smoke PRODUCT_PASS; red short_signing_key AssertionError 200 == 401. Strict base64 and >=16 bytes, startup sanitized single warning, 401 preserves orders. · red at fe7be54: E   AssertionError: assert 200 == 401
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 4
+Events: 5
 Checkpoints: 1
 Sessions: 1
 Last-Checkpoint: 1796451273
 Progress: 0 commit(s) since the claim · last: fe7be54a setup: fecha de trabajo y freeze al domingo 2026-12-06 (decisión de Dylan) (14 hours ago) · 0 uncommitted tracked file(s) · at 1796450996
 Progress-Head: fe7be54a/4294967295
 Progress-Changed: 1796450996
+Task-Tip: 5f1dd194b8e767140428a3e70d8bb7e0e3f57da5
