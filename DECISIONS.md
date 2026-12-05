@@ -162,3 +162,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796451349 | HACK-077 | Validación compartida entre verificación y lifespan; claves sintéticas en pruebas | Why: Cerrar aceptación antes de crear Webhook; un aviso al arrancar
 - 1796451920 | HACK-084 | Reuse existing setting; return 404 before writes | Why: Default false must disable both mutation endpoints
 - 1796452071 | HACK-078 | Reserva durable antes de pey; TTL360; errores de validación no consumen cubos | Why: Evitar pushes repetidos y superar topes bajo concurrencia sin persistir teléfonos
+- 1796452080 | deadline decision/HACK-077-1796451165/1796452065 | REVERSIBLE_AND_LOG | Option: Añadir stub con apply_patch y registrar rojo unitario; Why: Dos ejecuciones RED_WRONG por import faltante; python no disponible. No cambia alcance ni pruebas existentes.; no money, accounts, publishing or scope expansion.
