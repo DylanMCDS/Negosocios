@@ -1,5 +1,5 @@
 // The active business ("puesto activo"): the one saved by the sign-up in this browser, else the demo business.
-import { api } from "./api";
+import { api, ApiError } from "./api";
 import type { Business } from "./types";
 
 export const BUSINESS_KEY = "negosocios.business_id";
@@ -82,15 +82,38 @@ export async function validateSavedBusiness(): Promise<void> {
 }
 
 // Saved business if it still exists on the server (a restarted database loses it), else the demo one.
-export async function resolveActiveBusiness(): Promise<{ id: string; name: string | null }> {
+// `gone` = the server said 404: the fallback to the demo is never silent, the screen explains it.
+export async function resolveActiveBusiness(): Promise<{ id: string; name: string | null; gone?: boolean }> {
   const saved = getBusinessId();
   if (saved) {
     try {
       const business = await api<Business>(`/businesses/${encodeURIComponent(saved)}`);
       return { id: business.id, name: business.name };
-    } catch {
-      /* fall through to the demo business */
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return { id: DEMO_BUSINESS_ID, name: null, gone: true };
     }
   }
   return { id: DEMO_BUSINESS_ID, name: null };
+}
+
+export interface OwnerStatus { protected: boolean; is_owner: boolean }
+
+export const getOwnerStatus = (id: string) => api<OwnerStatus>(`/businesses/${encodeURIComponent(id)}/owner-status`);
+export const claimBusiness = (id: string) => api<OwnerStatus>(`/businesses/${encodeURIComponent(id)}/claim`, { method: "POST" });
+
+export const DEMO_NOTE = "Es una demo: si la app se actualiza o se duerme, tu puesto se borra y hay que crearlo otra vez.";
+const OWNER_TEXTS: Record<number, string> = {
+  401: "Solo el dueño del puesto puede hacer esto, desde el celular donde lo creó. Si cambiaste de celular, toca «Crear mi negocio» y arma tu puesto otra vez.",
+  403: "Este puesto es de otra persona. Abre el tuyo desde el celular donde lo creaste.",
+  404: "No encontramos tu puesto: la demo se reinició y tu puesto se borró. Toca «Crear mi negocio» para armarlo otra vez (tarda un minuto).",
+  409: "Este puesto ya está protegido. Si es tuyo, ábrelo desde el celular donde lo protegiste.",
+  429: "Ya se crearon varios puestos desde aquí. Espera una hora y vuelve a intentar.",
+};
+const DEMO_FORBIDDEN = "Este es el puesto de ejemplo. Aquí no se puede cambiar eso. Crea el tuyo.";
+
+/** The sentence the owner reads for a 401/403/404/409/429 (never the server's raw detail); null for other errors. */
+export function ownerErrorText(error: unknown, businessId: string): string | null {
+  if (!(error instanceof ApiError)) return null;
+  if (error.status === 403 && businessId === DEMO_BUSINESS_ID) return DEMO_FORBIDDEN;
+  return OWNER_TEXTS[error.status] ?? null;
 }
