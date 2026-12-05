@@ -15,10 +15,10 @@ Task-Base: 716d75316f012ec6b8b631f2fc4438f83c367722
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/84; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/84
 Evidence: Verify (pytest route_surface/closing/splits/points/payout_accounts) exit 0; suite completa app/tests exit 0; 6 tests de criterios verdes · red at 716d753: E   AssertionError: entradas de la lista sin ruta: ['POST /api/alliances', 'POST /api/alliances/{alliance_id}/accept', '
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 3
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve
+Events: 4
 Checkpoints: 0
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 0
 Progress: 0 commit(s) since the claim · last: 716d7531 Merge HACK-082 reviewed by dylan-2 (35 minutes ago) · 0 uncommitted tracked file(s) · at 1796471993
 Progress-Head: 716d7531/4294967295

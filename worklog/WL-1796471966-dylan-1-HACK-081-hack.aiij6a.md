@@ -12,3 +12,4 @@
 - 1796471966 | CLAIMED | dylan-1 | claim; next: rojo de test_write_route_surface_is_owner_or_allowlisted. | Harness: unknown | Model: unknown
 - 1796471993 | CLAIMED | dylan-1 | heartbeat; lease until 1796474693 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796472096 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/84; evidence: Verify (pytest route_surface/closing/splits/points/payout_accounts) exit 0; suite completa app/tests exit 0; 6 tests de criterios verdes · red at 716d753: E   AssertionError: entradas de la lista sin ruta: ['POST /api/alliances', 'POST /api/alliances/{alliance_id}/accept', '; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796472166 | REVIEW | dylan-2 | review; approve; SHA 4199f6cc60f31112334a6d5330a02e9af4edf8b2; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
