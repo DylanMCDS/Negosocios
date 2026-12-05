@@ -9,17 +9,17 @@ Priority: P2
 Paths: web/src/features/pagar/index.tsx, web/src/features/pagar/numero.test.tsx, web/src/lib/phone.ts, web/src/lib/phone.test.ts
 Depends: HACK-078, HACK-085
 Verify: `npm --prefix web test -- --run src/features/pagar src/lib/phone.test.ts`
-Lease-Until: 1796490626
-Updated: 1796487926
+Lease-Until: 1796490761
+Updated: 1796488061
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: confirmar las tres condiciones; si se cumplen, rojo de normaliza_numero_con_lada.
+Next: screenshots, design-critic, uak done
 PR: -
 Evidence: -
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 2
-Checkpoints: 0
+Events: 3
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1796488061
 Progress: 0 commit(s) since the claim · last: 8842c45a Merge pull request #85 from DylanMCDS/feat/hack-083 (27 minutes ago) · 0 uncommitted tracked file(s) · at 1796487926
 Progress-Head: 8842c45a/4294967295
 Progress-Changed: 1796487916

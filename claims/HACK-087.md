@@ -9,10 +9,10 @@ Priority: P2
 Paths: web/src/features/pagar/index.tsx, web/src/features/pagar/numero.test.tsx, web/src/lib/phone.ts, web/src/lib/phone.test.ts
 Depends: HACK-078, HACK-085
 Verify: `npm --prefix web test -- --run src/features/pagar src/lib/phone.test.ts`
-Lease-Until: 1796490626
-Updated: 1796487926
+Lease-Until: 1796490761
+Updated: 1796488061
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: confirmar las tres condiciones; si se cumplen, rojo de normaliza_numero_con_lada.
+Next: screenshots, design-critic, uak done
 PR: -
 Evidence: -
 Thread-Read: 0
