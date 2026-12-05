@@ -193,3 +193,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796486721 | HACK-090 | Capturas locales ignoradas; no agregar archivos fuera de Paths. | Why: Gate UI consume .uak-shots sin incluirlas en el diff del PR.
 - 1796487198 | HACK-088 | Sin cambios en payments ni en assertions existentes | Why: Lectura aislada preserva venta única y confidencialidad
 - 1796487264 | HACK-091 | follow-up of HACK-074 by dylan: Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas | Why: same Paths, no scope change
+- 1796487322 | HACK-090 | No ampliar Paths para hallazgos visuales heredados; comunicar critic FIX de forma explícita. | Why: Estado nuevo pasa revisión visual; shell y layout anteriores fuera del cambio autorizado. Humano #545, tarea #548.
