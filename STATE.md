@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796451214
+Updated: 1796451273
 AVAILABLE: HACK-075 HACK-076 HACK-078 HACK-079 HACK-080 HACK-081 HACK-082 HACK-083 HACK-084 HACK-086 HACK-087 HACK-088 HACK-089 
 CLAIMED: HACK-077 
 BLOCKED: -
@@ -11,16 +11,16 @@ CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 HACK-074 | REVIEW | dylan-1 | until 1796465614
-HACK-077 | CLAIMED | dylan-3 | until 1796453696
+HACK-077 | CLAIMED | dylan-3 | until 1796453973
 HACK-085 | REVIEW | dylan-2 | until 1796465574
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796402884 | allow | dylan | test change: HACK-078 | Why: HACK-078 fija el concepto del push en 'Negosocios · Pago' (D-10): solo cambia la aserción de concepto en test_push.py:
 - 1796402895 | allow | dylan | test change: HACK-085 | Why: HACK-085 quita la cuenta simulada de /pagar (D-07): solo cambia pagar-account.test.tsx:38-42 para afirmar que 'Recibe:' 
 - 1796402904 | allow | dylan | test change: HACK-076 | Why: HACK-076 (y luego HACK-079) añaden GET al montar Cobrar: solo cambian en cobrar.test.tsx :54, :62-66 y :80-81 la búsqu
 - 1796402914 | allow | dylan | test change: HACK-083 | Why: Condicional: solo si el TestClient no conserva la cookie de dueño, cambian las lecturas por id numérico en test_orders
 - 1796450877 | plan --amend | dylan/dylan | amended: HACK-074 Paths: app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py, docs/propuestas/ → 
+- 1796451273 | HACK-077 | Rechazar con 401 sin bloquear arranque; aviso único sin valor | Why: Criterios del claim; lifespan evita duplicar startup
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
