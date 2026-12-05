@@ -28,6 +28,10 @@ def create_order(
     settings: Annotated[Settings, Depends(get_settings)],
     pey: Annotated[PeyClient, Depends(get_pey_client)],
 ):
+    if body.amount_cents > settings.max_charge_cents:
+        dollars = f"${settings.max_charge_cents / 100:.2f}"
+        raise HTTPException(422, f"En esta demo solo se puede cobrar hasta {dollars}. "
+                                 f"Pon un monto de {dollars} o menos.")
     with orders.database(settings.database_path) as conn:
         order, created = orders.create_order(conn, body, idempotency_key, pey)
     response.status_code = 201 if created else 200
