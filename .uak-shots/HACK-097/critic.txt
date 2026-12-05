@@ -1,0 +1,7 @@
+VERDICT: SHIP dd8101c
+Scores (0-2): recipe 1 (captured scroll state of keypad phase, hero not QR; unchanged); same product 2; hierarchy 1; surfaces 2; shell 1 (nav differs from lock, historical); content 2; states 2; craft 2; landing n/a; signature 1 (unchanged); numbers 2 ($50.00 matches input); references 1.
+P1: none in scope. Task is a one-line text change; "Ese cobro ya venció. Crea uno nuevo." renders in the role=alert with same type/color as before; design-lint --changed PASS; fits at 390 and 1280.
+Note (non-blocking): button still reads "Reintentar" under an expired message; "Crear uno nuevo" would be clearer. Alert is plain text below the form at 1280, near the fold.
+References: locked cobrar has page title and QR hero, failure state is denser and QR-less (acceptable); alert text is body size without icon (mild); desktop nav has different entries than the lock (historical).
+Images read: .uak-shots/HACK-097/{vencido-1280,vencido-390}.png; web/public/design-lock/screens/cobrar-1280.png; refs absent.
+Sources read: git diff HEAD~1 of web/src/features/cobrar/index.tsx; HACK-088 critic.txt.
