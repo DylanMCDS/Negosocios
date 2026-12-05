@@ -56,6 +56,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1927,3 +1928,33 @@
 1796493437	board	-	0	-	1982	-	cursor
 1796493439	digest	-	0	-	1984	dylan	cursor
 1796493440	inbox	-	0	-	1362	dylan	cursor
+1796495071	board	-	0	-	1757	-	cursor
+1796495073	digest	-	0	-	1644	dylan	cursor
+1796495074	inbox	-	0	-	1198	dylan	cursor
+1796495498	board	-	0	-	1519	-	cursor
+1796495507	status	HACK-097	0	-	1564	dylan	cursor
+1796495609	plan	-	0	-	3626	dylan	cursor
+1796495617	allow	-	0	-	3175	dylan	cursor
+1796495621	allow	-	0	-	3325	dylan	cursor
+1796495622	board	-	0	-	1362	-	cursor
+1796495641	claim	HACK-098	0	-	3763	dylan-1	cursor
+1796495643	inbox	-	0	-	1387	dylan-1	cursor
+1796495650	hook-next	-	0	-	2419	dylan-1	claude-code
+1796495650	hook-away	-	0	-	3371	dylan-1	claude-code
+1796495652	hook-inbox	-	0	-	1302	dylan-1	claude-code
+1796495652	next	-	0	-	420	dylan-1	claude-code
+1796495654	hook-pr-sync	HACK-098	0	-	1888	dylan-1	claude-code
+1796495654	hook-status	-	0	-	233	dylan-1	claude-code
+1796495657	status	HACK-098	0	-	162	dylan-1	claude-code
+1796495660	claim	HACK-099	0	-	11163	dylan-3	cursor
+1796495661	inbox	-	0	-	1199	dylan-3	cursor
+1796495664	hook-heartbeat	HACK-098	0	-	11772	dylan-1	claude-code
+1796495664	hook-status	-	0	-	216	dylan-1	claude-code
+1796495665	status	HACK-098	0	-	165	dylan-1	claude-code
+1796495665	red	HACK-098	2	-	208	dylan-1	claude-code
+1796495668	claim	HACK-100	3	overlap	1476	dylan-2	cursor
+1796495669	red	HACK-098	0	-	1801	dylan-1	claude-code
+1796495670	hook-next	-	0	-	2026	dylan-3	cursor
+1796495671	hook-inbox	-	0	-	1380	dylan-3	cursor
+1796495672	next	-	0	-	358	dylan-3	codex
+1796495674	hook-pr-sync	HACK-099	0	-	1703	dylan-3	cursor
