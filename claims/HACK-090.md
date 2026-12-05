@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/dividir/index.tsx, web/src/features/dividir/index.test.tsx
 Depends: HACK-083
 Verify: `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
-Lease-Until: 1796489287
-Updated: 1796486587
+Lease-Until: 1796489421
+Updated: 1796486721
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Verify ampliado, smoke afectado y capturas con critic antes de PR.
+Next: Esperar critic SHIP, uak done y review cruzada; merge autorizado por Auto-Merge.
 PR: -
 Evidence: -
 Thread-Read: 541
