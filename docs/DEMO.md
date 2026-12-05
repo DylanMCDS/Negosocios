@@ -4,7 +4,7 @@ Objetivo: mostrar **un cobro CoDi real completo hasta la reacción de la pantall
 
 ## Antes de grabar
 - Abrir https://negosocios.onrender.com 2 minutos antes (el plan gratuito se duerme).
-- Tener la app del banco lista con CoDi y saldo para un cobro de $1.00.
+- Tener la app del banco lista con CoDi y saldo para un cobro de $0.10 (el tope de la demo es $0.15).
 - Cargar los datos de ejemplo del día (ventas y gastos de "Doña Rosa") para que Cierre no salga vacío.
 - Modo no molestar, brillo alto, sonido del celular encendido (se oye el "Pagado").
 
@@ -12,7 +12,7 @@ Objetivo: mostrar **un cobro CoDi real completo hasta la reacción de la pantall
 | Tiempo | Pantalla | Qué se hace | Qué se dice |
 |---|---|---|---|
 | 0:00–0:15 | Inicio | Mostrar la portada | "Doña Rosa vende tacos en un tianguis y cobra en efectivo. No sabe cuánto gana." |
-| 0:15–1:15 | **Cobrar → QR → Pagado** | Teclear $1.00, tocar Cobrar, mostrar el QR, pagar desde la app del banco con CoDi | "Genera un QR CoDi con el API de pey. El cliente paga con su banco." Al llegar el webhook: la pantalla completa **"Pagado"**, con sonido. "Nadie tocó nada: pey avisó a nuestro servidor." |
+| 0:15–1:15 | **Cobrar → QR → Pagado** | Teclear $0.10 (tope de la demo: $0.15), tocar Cobrar, mostrar el QR, pagar desde la app del banco con CoDi | "Genera un QR CoDi con el API de pey. El cliente paga con su banco." Al llegar el webhook: la pantalla completa **"Pagado"**, con sonido. "Nadie tocó nada: pey avisó a nuestro servidor." |
 | 1:15–1:35 | Pagar `/pagar/<id>` | Mostrar la página de pago de esa orden | "El cliente ve a quién paga y su comprobante." |
 | 1:35–2:00 | Cobrar con aliado | Cobrar $100 con un código de aliado | "Un negocio vecino le manda clientes y se aplica el descuento al cobrar, sin perder dinero." |
 | 2:00–2:20 | Explorar | Abrir el mapa, filtrar "Abierto ahora" | "El cliente encuentra dónde pagar con el celular." |

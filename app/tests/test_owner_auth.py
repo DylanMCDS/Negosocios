@@ -175,7 +175,7 @@ def test_rosa_allows_order_and_attach_but_not_point_changes(api):
     conn.execute("INSERT INTO points(id,business_id,kind,label,target) VALUES ('rp','rosa','cashier','Caja','assigned')")
     conn.commit()
     conn.close()
-    order_id = order(client, "rosa", "k2").json()["id"]
+    order_id = order(client, "rosa", "k2").json()["public_ref"]
     attach = client.post("/api/points/rp/orders", json={"order_id": order_id})
     assert attach.status_code == 200, attach.text
     revoke = client.delete("/api/points/rp")

@@ -31,7 +31,7 @@ Evidencia del primer cobro real (26 nov 2026): $1.00 MXN pagado desde una app ba
 **Probar el cobro (lo principal)**
 1. Entra a **Cobrar** (el botón central de la barra inferior en celular; la barra superior en escritorio). Se usa el puesto de ejemplo "Tacos de Doña Rosa (demo)".
 2. Teclea un importe y toca **Cobrar**. Aparece el QR CoDi de la orden con estado "Pendiente".
-3. Escanea el QR con la app de tu banco (CoDi) y autoriza. El importe es real: usa montos pequeños, por ejemplo $1.00.
+3. Escanea el QR con la app de tu banco (CoDi) y autoriza. El importe es real: usa montos pequeños, por ejemplo $0.10 (el tope de la demo es $0.15).
 4. La pantalla cambia a **Pagado** por sí sola cuando llega el webhook de pey.
 5. El cliente también puede abrir la página de pago de la orden (`/pagar/<id>`) para ver a quién paga y su comprobante.
 
