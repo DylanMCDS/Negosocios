@@ -7,7 +7,7 @@ import { api, ApiError, isLive, useTick } from "../../lib/api";
 import CouponScanner from "./CouponScanner";
 import { readVoiceEnabled, speakReceived, writeVoiceEnabled } from "./voice";
 import { appendKey, formatCents, formatTyping, toCents } from "./amount";
-import { DEMO_BUSINESS_ID, getBusinessId, resolveActiveBusiness } from "../../lib/business";
+import { claimBusiness, DEMO_BUSINESS_ID, DEMO_NOTE, getBusinessId, getOwnerStatus, ownerErrorText, resolveActiveBusiness, type OwnerStatus } from "../../lib/business";
 import type { Order } from "../../lib/types";
 
 interface Referral { id: string; giver: string; giver_name: string; status: string; discount_pct: number }
@@ -126,8 +126,34 @@ export default function Cobrar() {
     getBusinessId() ? null : { id: DEMO_BUSINESS_ID, name: null },
   );
   useEffect(() => {
-    if (getBusinessId()) void resolveActiveBusiness().then(setActive);
+    if (getBusinessId()) {
+      void resolveActiveBusiness().then((found) => {
+        setActive({ id: found.id, name: found.name });
+        if (found.gone) setNotice(ownerErrorText(new ApiError(404, null), found.id));
+      });
+    }
   }, []);
+  // Who holds the key of this puesto. Unknown (null) shows nothing: only an explicit `protected: false` offers the shield.
+  const [owner, setOwner] = useState<OwnerStatus | null>(null);
+  const [claimed, setClaimed] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
+  const activeId = active?.id;
+  useEffect(() => {
+    if (!activeId || activeId === DEMO_BUSINESS_ID) return;
+    let live = true;
+    getOwnerStatus(activeId).then((s) => live && setOwner(s), () => undefined);
+    return () => { live = false; };
+  }, [activeId]);
+  const protect = async () => {
+    if (!activeId) return;
+    setClaimError(null);
+    try {
+      setOwner(await claimBusiness(activeId));
+      setClaimed(true);
+    } catch (e) {
+      setClaimError(ownerErrorText(e, activeId) ?? "No pudimos proteger tu puesto. Intenta de nuevo.");
+    }
+  };
   const amountCents = toCents(digits);
   const [waitingAll, setWaiting] = useState<Order[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
@@ -210,8 +236,12 @@ export default function Cobrar() {
       }
       setPhase(created.status === "paid" ? "paid" : "pending");
     } catch (e) {
+      const ownerText = ownerErrorText(e, active?.id ?? DEMO_BUSINESS_ID);
       if (e instanceof ApiError && e.status === 422 && e.detail) {
         setCapError(e.detail);
+        setPhase("idle");
+      } else if (ownerText) {
+        setCapError(ownerText);
         setPhase("idle");
       } else setPhase("failed");
     } finally {
@@ -398,6 +428,21 @@ export default function Cobrar() {
         title="Cobrar"
         action={active && <Chip>{active.name ?? "Puesto de ejemplo"}</Chip>}
         lead={showOrder ? "Muestra el QR. Tu cliente paga con su celular." : "Escribe el importe y cobra."} />
+      {(owner?.protected === false || claimed) && (
+        <section role="status" className="mt-4 flex flex-col gap-2 rounded-lg border border-line bg-surface p-4">
+          {claimed ? (
+            <p className="font-semibold">Listo. Tu puesto quedó protegido en este celular.</p>
+          ) : (
+            <>
+              <p className="font-display text-[length:var(--text-m)]">Protege tu puesto</p>
+              <p>Toca el botón y solo tu celular podrá cambiar tu puesto y cobrar. No lo hagas en un celular prestado.</p>
+              <Button className="self-start" onClick={() => void protect()}>Proteger mi puesto</Button>
+              {claimError && <p>{claimError}</p>}
+            </>
+          )}
+        </section>
+      )}
+      <p className="mt-3 text-[length:var(--text-s)] text-ink-2">{DEMO_NOTE}</p>
       {/* Mobile: amount on top, keypad under it, Cobrar fixed above the bottom nav (bottom-16 = nav height). pb leaves room for both. */}
       <div data-cobrar-page className="grid gap-6 py-6 pb-28 md:gap-8 md:py-8 md:pb-0 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className={showOrder ? "flex min-w-0 flex-col gap-6 lg:contents" : "flex min-w-0 flex-col gap-6"}>
