@@ -9,14 +9,14 @@ Priority: P0
 Paths: web/src/features/voz/index.tsx, web/src/features/voz/fecha.test.tsx, .uak-shots/HACK-094/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/voz`
-Lease-Until: 1796493461
-Updated: 1796490761
+Lease-Until: 1796493635
+Updated: 1796490935
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
-Next: rojo de fecha_por_defecto_es_cdmx_de_noche con `vi.setSystemTime`.
+Next: Dictamen visual, PR, uak done y revisión cruzada
 PR: -
 Evidence: -
-Participants: author dylan-4 (unknown)
-Events: 1
-Checkpoints: 0
-Sessions: 1
-Last-Checkpoint: 0
+Participants: author dylan-4 (unknown); author dylan-4 (gpt-6.1-sol)
+Events: 2
+Checkpoints: 1
+Sessions: 2
+Last-Checkpoint: 1796490935

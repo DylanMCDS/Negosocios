@@ -213,3 +213,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796490284 | plan | dylan/dylan | tasks added: HACK-092 HACK-093 HACK-094 HACK-095 HACK-096 HACK-097 | Why: backlog without PR (Plan-Channel: claims)
 - 1796490358 | allow | dylan | test change: HACK-096 | Why: test_owner_auth.py:178 usa id interno; desde HACK-083 debe usar public_ref (loop-app C-0)
 - 1796490856 | HACK-096 | no-red | Why: bug ya rojo en main
+- 1796490935 | HACK-094 | Copiar Intl.DateTimeFormat de cierre sin importar su módulo | Why: Mismo día de negocio con cambio limitado a today
