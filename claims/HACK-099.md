@@ -6,7 +6,7 @@ Branch: feat/hack-099
 Worktree: /home/box/projects/Negosocios-main-wt/hack-099
 Worklog: worklog/WL-1796495656-dylan-3-HACK-099-hack.nTbhvm.md
 Priority: P0
-Paths: app/services/push_guard.py, app/config.py, app/services/owner_auth.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
+Paths: app/services/push_guard.py, app/config.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
 Depends: None
 Verify: `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
 Lease-Until: 1796498514

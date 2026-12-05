@@ -291,3 +291,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Next step:** cambiar la línea 178 y los tres textos de docs.
 - **Corte:** si el allow no llega, se entrega solo la parte de docs.
 
+## HACK-099 · El límite de altas (5/hora por IP) funciona detrás del proxy de Render
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · E2E en vivo 2026-12-05 sobre 08b6cb7: 8 POST /api/businesses seguidos desde la misma IP respondieron 201, ningún 429 (tope app/config.py:22 = 5). El conteo usa push_guard.client_ip (app/services/push_guard.py:32-44) con trusted_proxy_hops=1: con una sola entrada en X-Forwarded-For devuelve request.client.host, que en Render es la IP interna del balanceador (cambia entre peticiones), y con varias toma la penúltima. Con 1 proxy de confianza, la entrada que ese proxy agrega es la última (la IP del cliente). Uvicorn corre sin --proxy-headers (Dockerfile:19). Los límites por IP de push (app/routers/push.py:39) usan la misma función: hoy tampoco cuentan bien.
+- **Depends on:** None
+- **Paths:** app/services/push_guard.py, app/config.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** Con trusted_proxy_hops=N, client_ip devuelve la N-ésima entrada de X-Forwarded-For contando desde la derecha (N=1 → la última), validada con ipaddress; sin cabecera, con menos de N entradas o con una entrada inválida, devuelve request.client.host. Las entradas que el cliente pone a la izquierda (falsas) nunca se usan. No se confía en CF-Connecting-IP / True-Client-IP / X-Real-IP (el cliente puede mandarlas). Seis altas desde la misma IP de cliente con balanceadores distintos (request.client.host distinto en cada una) → la sexta es 429 con el texto T429; una IP de cliente distinta sigue pudiendo dar de alta. Los límites de push por IP cuentan con la misma IP (un test). Se permite cambiar solo las aserciones de client_ip en app/tests/test_push_guard.py:303-311 a la nueva semántica (autorizado por Dylan con `uak allow HACK-099 --tests`); ningún otro test existente se edita. Documenta en el docstring de client_ip la forma de la cabecera que se espera de Render.
+- **Tests:** client_ip_uses_rightmost_entry_with_one_hop, client_ip_ignores_left_forged_entries, client_ip_falls_back_to_peer_without_header, signup_sixth_from_same_client_behind_rotating_proxy_is_429, signup_other_client_still_allowed, push_ip_limit_uses_forwarded_client
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
+- **Nota de Paths:** app/services/owner_auth.py es de HACK-100; check_creation_cap ya llama a client_ip, así que el arreglo va en push_guard.py.
+- **Next step:** rojo de signup_sixth_from_same_client_behind_rotating_proxy_is_429 con TestClient(client=(ip_distinta, ...)) y X-Forwarded-For fijo.
+

@@ -227,3 +227,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796495617 | allow | dylan | test change: HACK-100 | Why: Dylan t30u: test_profile_rosa.py:18,47 esperan PUT de rosa 200, que contradice HACK-080; solo esas líneas
 - 1796495710 | HACK-098 | helper _is_stale compartido por dueño y público | Why: misma regla
 - 1796495814 | HACK-099 | Esperar autorización del helper existente antes de editarlo | Why: Solo test_push_guard.py:303-311 autorizado; helper :53 codifica cadena anterior
+- 1796495888 | plan --amend | dylan/dylan | amended: HACK-099 Paths: app/services/push_guard.py, app/config.py, app/services/owner_auth.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py → app/services/push_guard.py, app/config.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py; | Why: scope or criteria fixed before review
