@@ -15,4 +15,4 @@ Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
 Next: Terminar review HACK087 mientras llega approve de HACK088; después uak merge HACK088
 PR: https://github.com/DylanMCDS/Negosocios/pull/87
 Evidence: -
-Thread-Read: 560
+Thread-Read: 563
