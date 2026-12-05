@@ -16,3 +16,4 @@
 - 1796474044 | CLAIMED | dylan-3 | checkpoint; next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge | Harness: cursor | Model: gpt-6.1-sol
 - 1796474115 | CLAIMED | dylan-3 | heartbeat; lease until 1796476815 | Harness: cursor | Model: gpt-6.1-sol
 - 1796474168 | BLOCKED | dylan-3 | Scope pendiente #519/#521: app/db.py para conectar migrate_public_refs en init_db; routers/splits.py y payout_accounts.py para cierre uniforme. Verify: sqlite3.OperationalError: table orders has no column named public_ref. Rojo RED_OK, frontend 16 tests y schema 6 tests verdes; migración aislada 1 passed. No commit/push de backend incompleto. | Harness: cursor | Model: gpt-6.1-sol
+- 1796475719 | BLOCKED | dylan-3 | heartbeat; lease until 1796478419 | Harness: cursor | Model: gpt-6.1-sol
