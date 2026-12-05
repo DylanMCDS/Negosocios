@@ -159,3 +159,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796402914 | allow | dylan | test change: HACK-083 | Why: Condicional: solo si el TestClient no conserva la cookie de dueño, cambian las lecturas por id numérico en test_orders.py:72 y test_splits.py:51,193-195
 - 1796450877 | plan --amend | dylan/dylan | amended: HACK-074 Paths: app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py, docs/propuestas/ → app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py; Verify changed; | Why: scope or criteria fixed before review
 - 1796451273 | HACK-077 | Rechazar con 401 sin bloquear arranque; aviso único sin valor | Why: Criterios del claim; lifespan evita duplicar startup
+- 1796451349 | HACK-077 | Validación compartida entre verificación y lifespan; claves sintéticas en pruebas | Why: Cerrar aceptación antes de crear Webhook; un aviso al arrancar

@@ -9,17 +9,17 @@ Priority: P0
 Paths: app/routers/webhooks.py, app/services/pey_webhook.py, app/tests/test_webhook_secret.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests/test_webhook_secret.py app/tests/test_webhooks.py app/tests/test_pey.py app/tests/test_payments_real_payload.py`
-Lease-Until: 1796465733
-Updated: 1796451333
+Lease-Until: 1796465749
+Updated: 1796451349
 Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/75; run .uak/bin/smoke
+Next: Esperar approve y atender review cruzada con uak next
 PR: https://github.com/DylanMCDS/Negosocios/pull/75
 Evidence: Verify exit 0; new test ruff exit 0; smoke --affected exit 0; product smoke PRODUCT_PASS; red short_signing_key AssertionError 200 == 401. Strict base64 and >=16 bytes, startup sanitized single warning, 401 preserves orders. · red at fe7be54: E   AssertionError: assert 200 == 401
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 5
-Checkpoints: 1
+Events: 6
+Checkpoints: 2
 Sessions: 1
-Last-Checkpoint: 1796451273
+Last-Checkpoint: 1796451349
 Progress: 0 commit(s) since the claim · last: fe7be54a setup: fecha de trabajo y freeze al domingo 2026-12-06 (decisión de Dylan) (14 hours ago) · 0 uncommitted tracked file(s) · at 1796450996
 Progress-Head: fe7be54a/4294967295
 Progress-Changed: 1796450996
