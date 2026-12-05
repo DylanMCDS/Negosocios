@@ -222,3 +222,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796492126 | HACK-095 | Reutilizar ownerErrorText exclusivamente para ApiError 429 | Why: Mantener mensaje genérico para otros errores y evitar duplicar copy
 - 1796492190 | HACK-095 | Mensaje compartido solo para 429; rama feat/hack-095 publicada | Why: Cumplir NEG-2 sin cambios de API ni tests existentes
 - 1796492289 | HACK-097 | scrollIntoView en alert para visibilidad sin scroll | Why: reject dylan-3: aviso fuera de viewport; dylan-4: critic desactualizado
+- 1796495605 | plan | dylan/dylan | tasks added: HACK-098 HACK-099 HACK-100 | Why: backlog without PR (Plan-Channel: claims)

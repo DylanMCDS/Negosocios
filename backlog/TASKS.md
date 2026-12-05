@@ -1116,3 +1116,44 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Verify:** `npm --prefix web test -- --run src/features/cobrar`
 - **Next step:** esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`.
 - **Corte:** si HACK-088 no integra antes de las 07:00, no se hace y se declara en el ensayo ("un cobro de rosa sin pagar a los 10 min dice 'No pudimos crear el cobro'; crea uno nuevo").
+## HACK-098 · Cobrar del dueño dice "Ese cobro ya venció" cuando la orden vence
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 45 min
+- **Rubric / Spec:** loop-app · E2E en vivo 2026-12-05 sobre 08b6cb7: un dueño con cookie crea un cobro, a los 11 min Cobrar sigue en "Pendiente" con el QR (evidencia /workspace/negosocios-test/run2/exp.json). app/routers/orders.py:54 devuelve la orden tal cual al dueño (y a órdenes sin public_ref); solo la rama pública (:59-61) pasa `pending` → `expired` cuando `expires_at <= now`. Por eso cobrar/index.tsx:384 nunca ve `expired` y :607 no pinta "Ese cobro ya venció. Crea uno nuevo." (HACK-097 solo funciona en la rama pública).
+- **Depends on:** None
+- **Paths:** app/routers/orders.py, app/tests/test_owner_expired.py, web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido-dueno.test.tsx
+- **Freeze-Allowed:** yes
+- **Acceptance:** GET /api/orders/{id} con la cookie del dueño (por public_ref y por id interno) responde `status: "expired"` cuando la orden está `pending` y `expires_at` ya pasó (mismo cálculo y mismo `get_now` que la rama pública, fechas sin zona = UTC); antes de vencer sigue `pending`; `paid`, `failed` y demás estados no cambian. La respuesta del dueño conserva todos sus campos (id interno incluido). No se escribe nada en la base (solo la respuesta). La rama pública y test_public_expired.py quedan igual. Test de frontend: Cobrar con una orden de dueño que pasa a `expired` en el sondeo muestra "Ese cobro ya venció. Crea uno nuevo." y no el QR "Pendiente". Los tests existentes siguen verdes sin editarse.
+- **Tests:** owner_sees_expired_after_expires_at, owner_sees_pending_before_expires_at, owner_paid_order_not_marked_expired, cobrar_dueno_muestra_vencido
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_owner_expired.py app/tests/test_public_expired.py app/tests/test_orders.py app/tests/test_public_ref.py app/tests/test_owner_auth.py && npm --prefix web test -- --run src/features/cobrar`
+- **Next step:** rojo de owner_sees_expired_after_expires_at con TestClient, cookie de dueño y get_now sobreescrito.
+
+## HACK-099 · El límite de altas (5/hora por IP) funciona detrás del proxy de Render
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · E2E en vivo 2026-12-05 sobre 08b6cb7: 8 POST /api/businesses seguidos desde la misma IP respondieron 201, ningún 429 (tope app/config.py:22 = 5). El conteo usa push_guard.client_ip (app/services/push_guard.py:32-44) con trusted_proxy_hops=1: con una sola entrada en X-Forwarded-For devuelve request.client.host, que en Render es la IP interna del balanceador (cambia entre peticiones), y con varias toma la penúltima. Con 1 proxy de confianza, la entrada que ese proxy agrega es la última (la IP del cliente). Uvicorn corre sin --proxy-headers (Dockerfile:19). Los límites por IP de push (app/routers/push.py:39) usan la misma función: hoy tampoco cuentan bien.
+- **Depends on:** None
+- **Paths:** app/services/push_guard.py, app/config.py, app/services/owner_auth.py, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** Con trusted_proxy_hops=N, client_ip devuelve la N-ésima entrada de X-Forwarded-For contando desde la derecha (N=1 → la última), validada con ipaddress; sin cabecera, con menos de N entradas o con una entrada inválida, devuelve request.client.host. Las entradas que el cliente pone a la izquierda (falsas) nunca se usan. No se confía en CF-Connecting-IP / True-Client-IP / X-Real-IP (el cliente puede mandarlas). Seis altas desde la misma IP de cliente con balanceadores distintos (request.client.host distinto en cada una) → la sexta es 429 con el texto T429; una IP de cliente distinta sigue pudiendo dar de alta. Los límites de push por IP cuentan con la misma IP (un test). Se permite cambiar solo las aserciones de client_ip en app/tests/test_push_guard.py:303-311 a la nueva semántica (autorizado por Dylan con `uak allow HACK-099 --tests`); ningún otro test existente se edita. Documenta en el docstring de client_ip la forma de la cabecera que se espera de Render.
+- **Tests:** client_ip_uses_rightmost_entry_with_one_hop, client_ip_ignores_left_forged_entries, client_ip_falls_back_to_peer_without_header, signup_sixth_from_same_client_behind_rotating_proxy_is_429, signup_other_client_still_allowed, push_ip_limit_uses_forwarded_client
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
+- **Next step:** rojo de signup_sixth_from_same_client_behind_rotating_proxy_is_429 con TestClient(client=(ip_distinta, ...)) y X-Forwarded-For fijo.
+
+## HACK-100 · El puesto demo `rosa` es de solo lectura y sus cobros no se filtran por id
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · contradice HACK-080. app/routers/profile.py:25 y app/routers/network.py:47 usan `demo_open=True`: cualquiera edita el perfil y el horario de `rosa` (PUT 200). app/services/owner_auth.py:140 `guard_order(demo_open=True)`: GET /api/orders/<id numérico>/settlement de una orden de `rosa` responde 200 a cualquiera, mientras que GET .../split responde un 404 con texto distinto al de una orden inexistente (se distingue si el id existe).
+- **Depends on:** None
+- **Paths:** app/routers/profile.py, app/routers/network.py, app/services/owner_auth.py, app/routers/splits.py, app/routers/payout_accounts.py, app/tests/test_rosa_readonly.py, app/tests/test_profile_rosa.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** PUT /api/profile/rosa y PUT /api/network/rosa → 403 con T403_ROSA y nada cambia; GET públicos de rosa (perfil, red, explorar) siguen 200. GET /api/orders/{id}/settlement y GET /api/orders/{id}/split de una orden de rosa sin prueba de dueño responden exactamente igual (status y cuerpo) que un id inexistente (T404_ORDER). El demo sigue funcionando: crear cobro en rosa, Pagar por public_ref, el sondeo de Cobrar de rosa y el cierre de rosa. Si Dividir de rosa necesita split/settlement, decide con `uak decision` (clase scope) antes de cerrarlo y documenta el corte; no rompas el flujo de pago. test_profile_rosa.py:18 y :47 (PUT de rosa = 200) se cambian para sembrar la edición directo en la base o esperar 403, conservando lo que prueban (la resiembra no pisa ediciones) (autorizado por Dylan con `uak allow HACK-100 --tests`); ningún otro test existente se edita.
+- **Tests:** rosa_profile_put_forbidden, rosa_network_put_forbidden, rosa_public_profile_still_readable, rosa_settlement_404_same_as_missing, rosa_split_404_same_as_missing, rosa_order_create_and_public_read_still_work
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_rosa_readonly.py app/tests/test_profile_rosa.py app/tests/test_owner_routes.py app/tests/test_owner_auth.py app/tests/test_splits.py app/tests/test_payout_accounts.py app/tests/test_network.py app/tests/test_profile.py`
+- **Next step:** rojo de rosa_profile_put_forbidden y rosa_settlement_404_same_as_missing.
