@@ -15,4 +15,4 @@ Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
 Next: tras approve: uak merge HACK-087, luego LISTO HACK-087
 PR: https://github.com/DylanMCDS/Negosocios/pull/89
 Evidence: -
-Thread-Read: 546
+Thread-Read: 564
