@@ -15,9 +15,9 @@ Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/88; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/88
 Evidence: Verify exit 0: pytest test_push_switch.py test_push.py OK; test -s docs/propuestas/PROPUESTA-v6.md y DECISIONES-DYLAN.md OK. Solo docs. · no red: solo documentación, no hay comportamiento que probar · no red: solo documentación, no hay comportamiento que probar · no red: solo documentación, no hay comportamiento que probar
-Participants: author dylan (unknown)
-Events: 2
+Participants: author dylan (unknown); reviewer dylan-3 (gpt-6.1-sol) reject
+Events: 3
 Checkpoints: 0
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 0
 Task-Tip: 197742f6fea8000cf81e97de29dfc211cdec4ae3
