@@ -29,7 +29,8 @@ function speechCtor(): RecognitionCtor | undefined {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = (now = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 const field =
   "h-14 w-full rounded-md border border-line bg-surface px-4 text-[length:var(--text-body)] text-ink";
 
