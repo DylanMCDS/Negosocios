@@ -1,12 +1,12 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: Verify backend 96 tests y frontend 16 tests verdes; build y smoke affected verdes; commit 14db0d07
-- Decision: Autorización #524 aplicada: 404 y detalle idéntico por ruta; split/settlement intactos
-- Why: Conservar contrato HACK-081 y no exponer existencia de órdenes
-- Failing: Ninguno en Verify; critic visual y smoke producto en curso
-- Commands: q uv run pytest (exit0); npm pagar 16 passed; npm build exit0; smoke --affected exit0
-- Next: Push feat/hack-083, critic SHIP, PR y uak done para review cruzada
+- Done: f14ee440 push en PR85; Verify completo fresco exit0: 96 backend +16 Pagar; DataBadge corregido; build y design-lint verdes
+- Decision: No tocar split/settlement; tests comparan 404 por ruta según autorización #524
+- Why: Cumplir alcance ampliado solo db.py y contrato de autenticación HACK081
+- Failing: Sin fallos de Verify; pendiente verdict visual final
+- Commands: q Verify completo exit0 8s; smoke --affected exit0; smoke producto BOOT_PASS200/PRODUCT_PASS; npm build exit0
+- Next: Con SHIP actual ejecutar done HACK-083 --pr PR85; esperar review por claims y merge Auto-Merge
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -24,3 +24,4 @@
 - 1796479131 | CLAIMED | dylan-3 | Dylan autoriza ajuste #524; retomo Verify y smoke | Harness: cursor | Model: gpt-6.1-sol
 - 1796479138 | CLAIMED | dylan-3 | heartbeat; lease until 1796481838 | Harness: cursor | Model: gpt-6.1-sol
 - 1796479233 | CLAIMED | dylan-3 | checkpoint; next: Push feat/hack-083, critic SHIP, PR y uak done para review cruzada | Harness: cursor | Model: gpt-6.1-sol
+- 1796479362 | CLAIMED | dylan-3 | checkpoint; next: Con SHIP actual ejecutar done HACK-083 --pr PR85; esperar review por claims y merge Auto-Merge | Harness: cursor | Model: gpt-6.1-sol

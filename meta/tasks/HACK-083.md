@@ -1,5 +1,5 @@
 Task: HACK-083
-Events: 15
-Checkpoints: 3
+Events: 16
+Checkpoints: 4
 Sessions: 2
-Last-Checkpoint: 1796479233
+Last-Checkpoint: 1796479362
