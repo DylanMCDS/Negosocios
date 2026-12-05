@@ -1,5 +1,5 @@
 Task: HACK-093
-Events: 5
-Checkpoints: 1
+Events: 6
+Checkpoints: 2
 Sessions: 1
-Last-Checkpoint: 1796491026
+Last-Checkpoint: 1796491178

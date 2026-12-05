@@ -9,10 +9,10 @@ Priority: P0
 Paths: web/src/features/puntos/index.tsx, web/src/features/puntos/estados.test.tsx, .uak-shots/HACK-093/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/puntos`
-Lease-Until: 1796505574
-Updated: 1796491174
+Lease-Until: 1796505578
+Updated: 1796491178
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/93; run .uak/bin/smoke
+Next: Esperar review con uak wait HACK-093 --for approve; resolver rechazos o uak merge HACK-093
 PR: https://github.com/DylanMCDS/Negosocios/pull/93
 Evidence: -
 Thread-Read: 576
