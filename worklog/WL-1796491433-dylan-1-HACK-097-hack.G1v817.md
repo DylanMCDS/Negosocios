@@ -10,3 +10,4 @@
 
 ## History
 - 1796491433 | CLAIMED | dylan-1 | claim; next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`. | Harness: unknown | Model: unknown
+- 1796491458 | CLAIMED | dylan-1 | heartbeat; lease until 1796494158 | Harness: claude-code | Model: claude-sonnet-5-5

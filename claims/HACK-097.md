@@ -9,8 +9,8 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido.test.tsx, .uak-shots/HACK-097/
 Depends: HACK-088
 Verify: `npm --prefix web test -- --run src/features/cobrar`
-Lease-Until: 1796494133
-Updated: 1796491433
+Lease-Until: 1796494158
+Updated: 1796491458
 Task-Base: 4f8762744ed7baf50840aaa8d5204840433e604a
 Next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`.
 PR: -
