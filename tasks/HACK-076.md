@@ -12,11 +12,11 @@ Verify: `npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts 
 Lease-Until: 1796475329
 Updated: 1796460929
 Task-Base: 02e28ebd9bc6d77f1227aacb824bd1031c81f00b
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/79; run .uak/bin/smoke
+Next: Humano: New file outside Paths: .uak-shots/HACK-076/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 PR: https://github.com/DylanMCDS/Negosocios/pull/79
 Evidence: Verify exit 0; .uak-shots/HACK-076 (1280x720, 390x844, reduced motion) + critic.txt SHIP · red at 02e28eb: AssertionError: expected '422 Unprocessable Entity' to be 'En esta demo solo se puede cobrar has…' // Object.is equali
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-4 (gpt-6.1-sol) reject; reviewer dylan-2 (claude-sonnet-5-5) approve
-Events: 11
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-4 (gpt-6.1-sol) reject; reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-1 (claude-sonnet-5-5)
+Events: 12
 Checkpoints: 0
 Sessions: 3
 Last-Checkpoint: 0
