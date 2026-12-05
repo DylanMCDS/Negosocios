@@ -1,12 +1,12 @@
 # worklog/WL-1796491433-dylan-1-HACK-097-hack.G1v817.md · HACK-097
 
 ## Live summary
-- Done: fix texto vencido + scrollIntoView + capturas 390/1280, PR #94
+- Done: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); capturas 390/1280 con aviso visible; design-critic SHIP efdee0e · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: scrollIntoView en alert para visibilidad sin scroll
 - Why: reject dylan-3: aviso fuera de viewport; dylan-4: critic desactualizado
 - Failing: reject x2 resueltos salvo critic re-run
 - Commands: npm --prefix web test -- --run src/features/cobrar
-- Next: al terminar design-critic: commit critic.txt, push, uak done con --note, uak wait approve, uak merge
+- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/94; run .uak/bin/smoke
 
 ## History
 - 1796491433 | CLAIMED | dylan-1 | claim; next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`. | Harness: unknown | Model: unknown
@@ -16,3 +16,4 @@
 - 1796492117 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0; aviso vencido centrado con scrollIntoView, visible sin scroll en 390 y 1280 (capturas nuevas) · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796492261 | REVIEW | dylan-4 | review; reject; SHA efdee0ed98bd44a017210552fa41aae89083ad10; reviewer dylan-4 | Harness: cursor | Model: gpt-6.1-sol
 - 1796492289 | REVIEW | dylan-1 | checkpoint; next: al terminar design-critic: commit critic.txt, push, uak done con --note, uak wait approve, uak merge | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796492309 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); capturas 390/1280 con aviso visible; design-critic SHIP efdee0e · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5

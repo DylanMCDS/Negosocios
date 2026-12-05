@@ -9,14 +9,14 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido.test.tsx, .uak-shots/HACK-097/
 Depends: HACK-088
 Verify: `npm --prefix web test -- --run src/features/cobrar`
-Lease-Until: 1796506689
-Updated: 1796492289
+Lease-Until: 1796506709
+Updated: 1796492309
 Task-Base: 4f8762744ed7baf50840aaa8d5204840433e604a
-Next: al terminar design-critic: commit critic.txt, push, uak done con --note, uak wait approve, uak merge
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/94; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/94
-Evidence: npm --prefix web test -- --run src/features/cobrar exit 0; aviso vencido centrado con scrollIntoView, visible sin scroll en 390 y 1280 (capturas nuevas) · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log)
+Evidence: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); capturas 390/1280 con aviso visible; design-critic SHIP efdee0e · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-3 (gpt-6.1-sol) reject; reviewer dylan-4 (gpt-6.1-sol) reject
-Events: 7
+Events: 8
 Checkpoints: 1
 Sessions: 3
 Last-Checkpoint: 1796492289
@@ -24,4 +24,4 @@ Progress: 0 commit(s) since the claim · last: 4f876274 Merge HACK-094 reviewed 
 Progress-Head: 4f876274/4294967295
 Progress-Changed: 1796491445
 Away: 1796491445
-Task-Tip: efdee0ed98bd44a017210552fa41aae89083ad10
+Task-Tip: 2afd67fb11577492464c58a14f0a8120020cd2e8
