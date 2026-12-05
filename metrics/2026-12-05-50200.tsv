@@ -16,6 +16,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -670,3 +671,33 @@
 1796463043	done	HACK-079	0	-	6882	dylan-1	claude-code
 1796463048	msg	-	0	-	2830	dylan-1	claude-code
 1796464786	wait	HACK-079	4	-	1737866	dylan-1	claude-code
+1796464788	board	-	0	-	1734	-	cursor
+1796464789	hook-inbox	-	0	-	1651	dylan-1	claude-code
+1796464789	hook-pr-sync	HACK-079	0	-	2485	dylan-1	claude-code
+1796464790	digest	-	0	-	1685	dylan	cursor
+1796464791	inbox	-	0	-	1192	dylan	cursor
+1796464793	next	-	0	-	3650	dylan-1	claude-code
+1796464796	hook-status	-	0	-	7375	dylan-1	claude-code
+1796464797	hook-heartbeat	HACK-079	0	-	10795	dylan-1	claude-code
+1796464797	hook-status	-	0	-	201	dylan-1	claude-code
+1796464806	review	HACK-079	0	-	3917	dylan-2	claude-code
+1796464806	status	HACK-076	1	-	160	dylan-2	claude-code
+1796464808	hook-pr-sync	HACK-085	0	-	1109	dylan-2	claude-code
+1796464808	hook-heartbeat	HACK-085	0	-	1153	dylan-2	claude-code
+1796464808	hook-status	-	0	-	171	dylan-2	claude-code
+1796464808	hook-status	-	0	-	176	dylan-2	claude-code
+1796464808	hook-inbox	-	0	-	1159	dylan-2	claude-code
+1796464813	status	HACK-079	1	-	195	dylan-2	claude-code
+1796464820	review	HACK-079	0	-	4135	dylan-2	claude-code
+1796464839	hook-inbox	-	0	-	1062	dylan-2	claude-code
+1796464853	review	HACK-079	0	-	4088	dylan-2	claude-code
+1796464862	wait	HACK-079	0	-	66904	dylan-1	claude-code
+1796464864	hook-inbox	-	0	-	1161	dylan-1	claude-code
+1796464884	merge	HACK-079	0	-	15535	dylan-1	claude-code
+1796464885	hook-inbox	-	0	-	1163	dylan-1	claude-code
+1796464890	inbox	-	0	-	3839	dylan-1	claude-code
+1796464893	msg	-	0	-	3003	dylan-1	claude-code
+1796464898	hook-inbox	-	0	-	1165	dylan-1	claude-code
+1796464900	status	HACK-079	1	-	154	dylan-1	claude-code
+1796466759	wait	HACK-079	4	-	1856759	dylan-1	claude-code
+1796466759	wait	-	4	-	1900731	dylan-2	claude-code
