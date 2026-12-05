@@ -15,3 +15,4 @@
 - 1796496472 | CLAIMED | dylan-2 | checkpoint; next: esperar uak allow --tests para test_network.py:118 (rows[1]); luego uak done HACK-100 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796497163 | CLAIMED | dylan-2 | heartbeat; lease until 1796499863 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796497237 | REVIEW | dylan-2 | done; PR https://github.com/DylanMCDS/Negosocios/pull/98; evidence: Verify (uv run pytest 8 archivos) exit 0 y app/tests completo exit 0; PUT rosa 403, settlement/split rosa 404=inexistente, crear cobro+lectura pública OK; test_network.py:118 autorizado por Dylan · existing tests changed with a human's approval (dylan) · red at 08b6cb7: E   assert (200 == 403); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796497892 | REVIEW | dylan-1 | review; approve; SHA fdbbb8f5470a87301cbd5d766b86a5c3acd6336e; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
