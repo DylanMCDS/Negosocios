@@ -1,6 +1,6 @@
 # HACK-099
 ID: HACK-099
-State: CLAIMED
+State: REVIEW
 Owner: dylan-3
 Branch: feat/hack-099
 Worktree: /home/box/projects/Negosocios-main-wt/hack-099
@@ -9,10 +9,10 @@ Priority: P0
 Paths: app/services/push_guard.py, app/config.py, Dockerfile, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
 Depends: None
 Verify: `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
-Lease-Until: 1796499574
-Updated: 1796496874
+Lease-Until: 1796511302
+Updated: 1796496902
 Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
-Next: uak done HACK-099 con URL PR y esperar revisión; HACK-098 aprobado por revisión cruzada
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/97; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/97
 Evidence: -
 Thread-Read: 628
