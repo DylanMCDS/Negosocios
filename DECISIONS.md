@@ -209,3 +209,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796488678 | HACK-091 | integrate con --reason: el reject fue solo por Paths | Why: followup heredó los Paths de HACK-074, que se integró sin los docs
 - 1796488836 | deadline decision/HACK-087-1796487888/1796488788 | BLOCKED_OTHER_TASK | Option: Push activado en producción: empezar HACK-087 ya (sábado), sin esperar al domingo ni a las variables de Render; Why: Dylan decidió el 5 dic 10:07 CST activar el push en producción; él mismo configura PUSH_HASH_SECRET y PUSH_ENABLED=true en Render. 078 y 083 INTEGRATED. El código se prueba con settings de conftest.; no money, accounts, publishing or scope expansion.
 - 1796489292 | HACK-087 | esperar aprobacion | Why: autor no revisa lo suyo
+- 1796490098 | HACK-088 | Merge humano según instrucción explícita de Dylan para scope de shots | Why: Gate MERGE_HUMAN: New file outside Paths .uak-shots/HACK-088/1280.png

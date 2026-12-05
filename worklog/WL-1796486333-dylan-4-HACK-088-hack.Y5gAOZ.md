@@ -1,12 +1,12 @@
 # worklog/WL-1796486333-dylan-4-HACK-088-hack.Y5gAOZ.md · HACK-088
 
 ## Live summary
-- Done: fcf67c05 PR87 en REVIEW; critic SHIP bd32ed7; Verify/build/lint/smoke y Playwright verdes
-- Decision: Auto-Merge por uak después de aprobación cruzada; si scope de shots bloquea, avisar human
-- Why: Cumplir gates del kit y autorización explícita del humano
-- Failing: Sin fallos de código; esperando aprobación
-- Commands: uak done HACK-088 --pr https://github.com/DylanMCDS/Negosocios/pull/87; uak wait HACK-088 --for approve (sesión61764)
-- Next: Humano: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
+- Done: Review aprobada por dylan-2; merge intentado
+- Decision: Merge humano según instrucción explícita de Dylan para scope de shots
+- Why: Gate MERGE_HUMAN: New file outside Paths .uak-shots/HACK-088/1280.png
+- Failing: Solo scope de artefactos; sin fallos de código
+- Commands: uak merge HACK-088 exit3 MERGE_HUMAN; msg human enviado
+- Next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088
 
 ## History
 - 1796486333 | CLAIMED | dylan-4 | claim; next: rojo de test_no_default_whatsapp_number. | Harness: unknown | Model: unknown
@@ -28,3 +28,4 @@
 - 1796488671 | REVIEW | dylan-4 | checkpoint; next: Terminar review HACK087 mientras llega approve de HACK088; después uak merge HACK088 | Harness: cursor | Model: gpt-6.1-sol
 - 1796489953 | REVIEW | dylan-2 | review; approve; SHA fcf67c05f85bd1647b3276161e31cbc7a43280ab; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796490040 | REVIEW | dylan-4 | merge rechazado; New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: cursor | Model: gpt-6.1-sol
+- 1796490098 | REVIEW | dylan-4 | checkpoint; next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088 | Harness: cursor | Model: gpt-6.1-sol

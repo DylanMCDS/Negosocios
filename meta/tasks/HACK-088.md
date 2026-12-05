@@ -1,5 +1,5 @@
 Task: HACK-088
-Events: 19
-Checkpoints: 7
+Events: 20
+Checkpoints: 8
 Sessions: 2
-Last-Checkpoint: 1796488671
+Last-Checkpoint: 1796490098
