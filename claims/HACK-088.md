@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/
 Lease-Until: 1796504625
 Updated: 1796490225
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088
+Next: Humano: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 PR: https://github.com/DylanMCDS/Negosocios/pull/87
 Evidence: -
 Thread-Read: 568

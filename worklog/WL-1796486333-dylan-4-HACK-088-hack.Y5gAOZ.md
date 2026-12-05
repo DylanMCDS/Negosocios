@@ -6,7 +6,7 @@
 - Why: Gate MERGE_HUMAN: New file outside Paths .uak-shots/HACK-088/1280.png
 - Failing: Solo scope de artefactos; sin fallos de código
 - Commands: uak merge HACK-088 exit3 MERGE_HUMAN; msg human enviado
-- Next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088
+- Next: Humano: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 
 ## History
 - 1796486333 | CLAIMED | dylan-4 | claim; next: rojo de test_no_default_whatsapp_number. | Harness: unknown | Model: unknown
@@ -30,3 +30,4 @@
 - 1796490040 | REVIEW | dylan-4 | merge rechazado; New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: cursor | Model: gpt-6.1-sol
 - 1796490098 | REVIEW | dylan-4 | checkpoint; next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088 | Harness: cursor | Model: gpt-6.1-sol
 - 1796490225 | REVIEW | dylan-4 | heartbeat; lease until 1796504625 | Harness: cursor | Model: gpt-6.1-sol
+- 1796490532 | REVIEW | dylan | merge rechazado; New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: claude-code | Model: claude-sonnet-5-5
