@@ -17,9 +17,16 @@ class PushRequest(BaseModel):
     phone: str
 
 
+PUSH_UNAVAILABLE = "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco."
+
+
 def require_push_enabled(settings: Annotated[Settings, Depends(get_settings)]) -> None:
     if not settings.push_enabled:
-        raise HTTPException(503, "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco.")
+        raise HTTPException(503, PUSH_UNAVAILABLE)
+    try:
+        settings.require_push_secret()  # fail closed: no PUSH_HASH_SECRET, no push
+    except RuntimeError:
+        raise HTTPException(503, PUSH_UNAVAILABLE) from None
 
 
 @router.post("/api/orders/{order_id}/push", dependencies=[Depends(require_push_enabled)])

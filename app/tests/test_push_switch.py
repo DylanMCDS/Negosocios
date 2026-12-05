@@ -80,3 +80,12 @@ def test_push_disabled_answers_503_even_if_pey_is_not_configured(monkeypatch, tm
     with TestClient(create_app(web_dist=None)) as client:
         r = client.post("/api/orders/1234/push", json={"phone": "5512345678"})
     assert r.status_code == 503
+
+
+def test_push_enabled_without_hash_secret_fails_closed(make, monkeypatch):
+    client, fake, _ = make("true")
+    monkeypatch.delenv("PUSH_HASH_SECRET", raising=False)
+    client.app.dependency_overrides[get_settings] = get_settings  # re-read env: secret now missing
+    r = client.post("/api/orders/1234/push", json={"phone": "5512345678"})
+    assert r.status_code == 503
+    assert fake.pushes == []
