@@ -192,3 +192,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796486630 | HACK-088 | Lectura separada y dueño estricto; sin estado de devolución inventado | Why: No alterar pagos ni totales ni esquema Closing
 - 1796486721 | HACK-090 | Capturas locales ignoradas; no agregar archivos fuera de Paths. | Why: Gate UI consume .uak-shots sin incluirlas en el diff del PR.
 - 1796487198 | HACK-088 | Sin cambios en payments ni en assertions existentes | Why: Lectura aislada preserva venta única y confidencialidad
+- 1796487264 | HACK-091 | follow-up of HACK-074 by dylan: Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas | Why: same Paths, no scope change

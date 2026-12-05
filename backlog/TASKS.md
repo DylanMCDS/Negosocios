@@ -1014,3 +1014,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** dividir carga una orden por public_ref y divide con el ID interno; sin ID interno muestra estado claro y no se queda cargando
 - **Verify:** `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
 - **Next step:** rojo del test de carga por public_ref en dividir.
+
+## HACK-091 · Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas (follow-up of HACK-074)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** HACK-074
+- **Follow-up of:** HACK-074
+- **Paths:** app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Subir PROPUESTA-v6 y DECISIONES-DYLAN a docs/propuestas
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
