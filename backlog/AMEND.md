@@ -249,3 +249,16 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** dividir_shows_creating_status_and_blocks_second_tap, reload_on_qr_route_restores_same_order, expired_order_on_qr_route_explains_and_returns_to_keypad, new_order_shows_pending_chips_immediately, qr_actions_are_visible_without_scrolling_on_mobile, push_to_phone_accessible_name_starts_with_visible_text
 - **Verify:** `npm --prefix web test -- --run src/features/cobrar src/features/dividir && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** test rojo de `reload_on_qr_route_restores_same_order`.
+## HACK-074 · El push queda apagado por defecto y la config del plan existe
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 30 min
+- **Rubric / Spec:** C1 seguridad · docs/propuestas/PROPUESTA-v6.md §HD-0 y §Preparación común
+- **Depends on:** None
+- **Paths:** app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `Settings` declara en este PR, con su forma final, todos los campos del plan (ninguna otra tarea edita config.py): MAX_CHARGE_CENTS=15 (`Field(15, gt=0, le=100000)`), PUSH_ENABLED=false, PUSH_HASH_SECRET (sin default: falla cerrado), PUSH_PER_NUMBER_HOUR=3, PUSH_PER_IP_HOUR=30, PUSH_GLOBAL_HOUR=60, PUSH_GLOBAL_DAY=300, PUSH_NEW_BUSINESS_DAY=10, PUSH_ROSA_HOUR=10, BUSINESS_CREATE_PER_HOUR=5, TRUSTED_PROXY_HOPS=1, COOKIE_SECURE=true, DEMO_ENDPOINTS_ENABLED=false, PEY_DIRECT_PAYOUT_ENABLED=false, TEAM_WHATSAPP=""., Con el interruptor apagado `POST /api/orders/{id}/push` responde 503 "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco." antes de leer la base y sin llamar a pey; con PUSH_ENABLED=true el comportamiento actual no cambia., `app/tests/conftest.py` (hoy vacío) gana un fixture autouse que fija para todos los tests: MAX_CHARGE_CENTS=100000, PUSH_ENABLED=true, PUSH_HASH_SECRET=test-secret, COOKIE_SECURE=false, DEMO_ENDPOINTS_ENABLED=true, PEY_DIRECT_PAYOUT_ENABLED=true. Ninguna tarea posterior toca conftest.py. No se edita ninguna aserción existente. (Los docs PROPUESTA-v6.md y DECISIONES-DYLAN.md los sube Dylan aparte: solo existen en su Mac.)
+- **Tests:** test_push_disabled_by_default_returns_503, test_push_disabled_never_calls_pey, test_push_enabled_flag_restores_current_behavior
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
+- **Next step:** escribir test_push_disabled_by_default_returns_503 (con monkeypatch.delenv("PUSH_ENABLED")) en rojo.
