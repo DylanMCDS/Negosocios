@@ -17,3 +17,4 @@ Append-only. Format: - ID | epoch | human | reason. Why: a test is a spec; chang
 - HACK-096 | 1796490358 | dylan | test_owner_auth.py:178 usa id interno; desde HACK-083 debe usar public_ref (loop-app C-0)
 - HACK-099 | 1796495614 | dylan | Dylan t30u: las aserciones de client_ip en test_push_guard.py:303-311 codifican el off-by-one que rompe el límite en Render; solo esas líneas
 - HACK-100 | 1796495617 | dylan | Dylan t30u: test_profile_rosa.py:18,47 esperan PUT de rosa 200, que contradice HACK-080; solo esas líneas
+- HACK-098 | 1796496578 | dylan | Dylan t30u: test_public_expired.py:85-88 (test_owner_view_of_expired_pending_order_unchanged) codifica el bug que HACK-098 arregla; se invierte a expired. Voto 3/3: el cobro CoDi vence también en pey, no hay pago tardío que mostrar en Cobrar
