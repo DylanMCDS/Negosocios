@@ -12,3 +12,4 @@
 - 1796495637 | CLAIMED | dylan-1 | claim; next: rojo de owner_sees_expired_after_expires_at con TestClient, cookie de dueño y get_now sobreescrito. | Harness: unknown | Model: unknown
 - 1796495661 | CLAIMED | dylan-1 | heartbeat; lease until 1796498361 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796495710 | CLAIMED | dylan-1 | checkpoint; next: esperar respuesta human, luego uak done | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796496615 | CLAIMED | dylan-1 | heartbeat; lease until 1796499315 | Harness: claude-code | Model: claude-sonnet-5-5

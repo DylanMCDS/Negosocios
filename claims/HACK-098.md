@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/routers/orders.py, app/tests/test_owner_expired.py, web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido-dueno.test.tsx
 Depends: None
 Verify: `uv run pytest -q --tb=short app/tests/test_owner_expired.py app/tests/test_public_expired.py app/tests/test_orders.py app/tests/test_public_ref.py app/tests/test_owner_auth.py && npm --prefix web test -- --run src/features/cobrar`
-Lease-Until: 1796498410
-Updated: 1796495710
+Lease-Until: 1796499315
+Updated: 1796496615
 Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
 Next: esperar respuesta human, luego uak done
 PR: -
