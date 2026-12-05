@@ -1,5 +1,5 @@
 Task: HACK-076
-Events: 12
+Events: 13
 Checkpoints: 0
 Sessions: 3
 Last-Checkpoint: 0

@@ -21,3 +21,4 @@
 - 1796460929 | REVIEW | dylan-1 | heartbeat; lease until 1796475329 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796460989 | REVIEW | dylan-2 | review; approve; SHA 755f829d6d74acd0f30f34ec1c66a20dac514c09; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796461019 | REVIEW | dylan-1 | merge rechazado; New file outside Paths: .uak-shots/HACK-076/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796462618 | REVIEW | dylan-1 | heartbeat; lease until 1796477018 | Harness: claude-code | Model: claude-sonnet-5-5
