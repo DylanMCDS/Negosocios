@@ -1,0 +1,6 @@
+VERDICT: SHIP efdee0e
+Scores (0-2): recipe 1 (failure state of keypad phase, not QR hero; unchanged scope); same product 2; hierarchy 2 (one filled primary Cobrar, Reintentar secondary); surfaces 2; shell 1 (nav entries differ from lock, historical); content 2; states 2 (expired alert now visible centered at 390 and 1280); craft 2; landing n/a; signature 1 (unchanged); numbers n/a; references 1.
+P1: none. "Ese cobro ya venció. Crea uno nuevo." is visible without scrolling at both widths, nothing clipped, design-lint --changed PASS.
+Non-blocking: alert is plain body text with no icon or tone, and "Reintentar" under an expired message would read better as "Crear uno nuevo". No generic 1280.png/390.png exist; only the vencido-* shots, which are this change's screens.
+References: lock cobrar has page title + QR hero, failure view is denser and QR-less (acceptable); alert text is body size, less prominent than lock's badges (mild); nav entries differ from lock (historical).
+Files read: .uak-shots/HACK-097/vencido-1280.png, vencido-390.png, web/public/design-lock/screens/cobrar-1280.png (refs absent).
