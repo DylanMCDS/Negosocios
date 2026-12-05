@@ -1,6 +1,6 @@
 # HACK-076
 ID: HACK-076
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-076
 Worktree: /home/box/projects/Negosocios-main-wt/hack-076
@@ -9,10 +9,10 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/features/cobrar/cobrar.test.tsx, web/src/features/cobrar/tope.test.tsx
 Depends: HACK-075, HACK-005
 Verify: `npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts && ! rg -n '\$20|\$200' web/src`
-Lease-Until: 1796457903
-Updated: 1796455203
+Lease-Until: 1796470052
+Updated: 1796455652
 Task-Base: 02e28ebd9bc6d77f1227aacb824bd1031c81f00b
-Next: rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx.
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/79; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/79
 Evidence: -
 Thread-Read: 472
