@@ -81,12 +81,16 @@ export default function App() {
     return views.some((v) => v.id === id) ? id : "notfound";
   };
   const [active, setActive] = useState(resolve);
+  // The part after "#view/" is state too: "#puntos" <-> "#puntos/<token>" keeps the same view but changes the chrome.
+  const readRest = () => window.location.hash.slice(1).split("/")[1] ?? "";
+  const [rest, setRest] = useState(readRest);
   // Scroll: a new screen starts at the top (smoothly); going back restores where the person was.
   const positions = useRef(new Map<string, number>());
   const current = useRef(active);
   const popped = useRef(false);
   useEffect(() => {
     const sync = () => {
+      setRest(readRest());
       const next = resolve();
       if (next !== current.current) {
         positions.current.set(current.current, window.scrollY);
@@ -126,7 +130,6 @@ export default function App() {
   }, [active]);
   const view = views.find((v) => v.id === active) ?? { id: "notfound", label: "No encontramos esa página" };
   // Customer-facing screens (a payment, a profile, a public point) show no menu and no business banner.
-  const rest = window.location.hash.slice(1).split("/")[1];
   const bare = view.id === "pagar" || (["perfil", "puntos"].includes(view.id) && !!rest);
   const Screen = view.id === "notfound" ? NotFound : (features[view.id] ?? fallbacks[view.id]);
   return (

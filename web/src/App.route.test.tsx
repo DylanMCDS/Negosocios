@@ -103,4 +103,14 @@ describe("Rutas y barra (HACK-072)", () => {
     expect(document.querySelector("[data-active-business]")).toBeNull();
     expect(screen.queryByText(/Estás en el demo/)).toBeNull();
   });
+
+  it("menu_sigue_al_hash_al_pasar_de_puntos_a_puntos_con_token_y_de_vuelta", async () => {
+    window.history.replaceState(null, "", "/#puntos");
+    render(<App />);
+    expect(screen.getAllByRole("navigation", { name: "Principal" }).length).toBeGreaterThan(0);
+    await go("#puntos/tok123");
+    expect(screen.queryByRole("navigation", { name: "Principal" })).not.toBeInTheDocument();
+    await go("#puntos");
+    expect(screen.getAllByRole("navigation", { name: "Principal" }).length).toBeGreaterThan(0);
+  });
 });
