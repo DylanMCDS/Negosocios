@@ -1,0 +1,9 @@
+VERDICT: SHIP b3d85ca
+Scope: HACK-095 replaces the existing creation-error sentence; layout and shell are unchanged.
+Scores (0–2): recipe 1; same product 2; hierarchy 2; surfaces 2; shell 1; content 2; states 2; craft 2; landing 2 (not changed); signature 1; numbers 2 (not applicable); references 2.
+No P1 introduced: the complete 429 message is readable at 390×844 and 1280×720 after normal form scrolling, with one primary action and no horizontal overflow.
+References: form density exceeds payment reference because creation needs inputs (appropriate); input text is smaller than payment amount hero (appropriate); single centered form replaces payment two-column QR layout (appropriate).
+Existing shell has seven desktop entries and the awning is above the scrolled error area; unchanged and outside this sentence-only task.
+Verified: Playwright Chromium, reduced motion, intercepted POST 429; design-lint --changed PASS files=2.
+Read: web/DESIGN.md; IDEA.md §4; .uak-shots/HACK-095/limite-390.png; .uak-shots/HACK-095/limite-1280.png; .uak-shots/HACK-095/390.png; .uak-shots/HACK-095/1280.png; web/public/design-lock/screens/pagar-390.png; web/public/design-lock/screens/pagar-1280.png.
+No web/public/design-lock/refs directory exists. Captures 1280.png and 390.png confirmed with ls.
