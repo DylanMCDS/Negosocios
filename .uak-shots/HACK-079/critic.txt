@@ -1,0 +1,6 @@
+VERDICT: SHIP a82dbc7
+design-lint --changed: DESIGN_LINT_PASS (4 files). 1280.png/390.png present.
+Scores: Recipe 1 (flow form state; amount card ~17% of frame, QR hero only after cobro; notice adds ~100px above it, not a P1 since the locked QR state is unchanged) · Same product 2 · Hierarchy 2 (one filled primary; Cobrar disabled reads disabled) · Surfaces 2 · Shell 2 (brand + 6 entries, nothing clipped at 390) · Content 2 (no raw IDs; demo line labeled) · States 2 (claimed state "Listo..." compact, demo line stays) · Craft 2 · Signature 1 (toldo not visible in this state, same as locked) · Numbers 2 ($0.15 cap consistent) .
+Differences vs locked cobrar-1280: (1) notice bar of ~160px pushes the amount card from y236 to y500, mild; (2) outlined bordered notice is a new surface but not a card in card; (3) denser form, no QR on screen, expected for pre-cobro.
+P1: none. Nit: at 1280 the "Proteger mi puesto" button is more saturated than the amount hero; acceptable as it is the one action until claimed.
+Files read: aviso-1280/390, protegido-1280/390, 1280, 390 (HACK-079), design-lock/screens/cobrar-1280.png, web/DESIGN.md (cobrar rows).
