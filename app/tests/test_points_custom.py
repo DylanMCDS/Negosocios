@@ -1,5 +1,9 @@
-from app.tests.test_points import api, order, link, BUSINESS
-from app.db import connect
+from fastapi.testclient import TestClient
+
+from app.tests.test_points import api, order, link, BUSINESS, NOW
+from app.db import connect, init_db
+from app.main import create_app
+from app.routers.points import get_now
 
 def custom(client, **kwargs):
     return client.post("/api/points", json={"business_id": BUSINESS, "kind": "table", "label": "Terraza", "icon": "plant", "target": "assigned", **kwargs})
@@ -66,10 +70,14 @@ def test_explicit_target_takes_precedence_and_preserves_order_boundaries(api):
     assert client.get(f'/api/points/{created["id"]}/resolve').status_code == 410
 
 
-def test_existing_database_upgrade_is_idempotent_and_preserves_assignments(api):
-    client, path = api
-    # Recreate the schema that shipped before icon/target existed.
+def test_existing_database_upgrade_is_idempotent_and_preserves_assignments(tmp_path, monkeypatch):
+    path = str(tmp_path / "legacy-points.db")
+    monkeypatch.setenv("DATABASE_PATH", path)
+    # Prepare the schema that shipped before icon/target existed, before startup.
     with connect(path) as conn:
+        init_db(conn)
+        conn.execute("INSERT INTO businesses(id,name,category,zone,demo_data) VALUES (?,?,?,?,1)",
+                     (BUSINESS, "Tacos del Mercado", "Tacos", "Pasillo 2"))
         conn.execute("CREATE TABLE points (id TEXT PRIMARY KEY, business_id TEXT, kind TEXT, label TEXT, active INTEGER DEFAULT 1)")
         conn.execute("CREATE TABLE point_orders (point_id TEXT, order_id TEXT, PRIMARY KEY(point_id,order_id))")
         conn.execute("INSERT INTO points(id,business_id,kind,label) VALUES ('legacy',?,'table','Mesa anterior')", (BUSINESS,))
@@ -78,9 +86,12 @@ def test_existing_database_upgrade_is_idempotent_and_preserves_assignments(api):
     with connect(path) as conn:
         conn.execute("INSERT INTO point_orders VALUES ('legacy','retained')")
         conn.commit()
-    for _ in range(2):
-        listed = client.get("/api/points", params={"business_id": BUSINESS}).json()["points"][0]
-        assert listed["label"] == "Mesa anterior"
-        assert listed["icon"] == "pin"
-        assert listed["assigned_orders"][0]["id"] == "retained"
-        assert client.get("/p/legacy", follow_redirects=False).headers["location"] == "/pagar/retained"
+    application = create_app(web_dist=None)
+    application.dependency_overrides[get_now] = lambda: NOW
+    with TestClient(application) as client:
+        for _ in range(2):
+            listed = client.get("/api/points", params={"business_id": BUSINESS}).json()["points"][0]
+            assert listed["label"] == "Mesa anterior"
+            assert listed["icon"] == "pin"
+            assert listed["assigned_orders"][0]["id"] == "retained"
+            assert client.get("/p/legacy", follow_redirects=False).headers["location"] == "/pagar/retained"
