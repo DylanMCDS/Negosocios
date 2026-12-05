@@ -9,8 +9,8 @@ Priority: P1
 Paths: app/routers/closing.py, app/routers/payout_accounts.py, app/routers/splits.py, app/routers/points.py, app/tests/test_route_surface.py
 Depends: HACK-079, HACK-080, HACK-082, HACK-084
 Verify: `uv run pytest -q --tb=short -x app/tests/test_route_surface.py app/tests/test_closing.py app/tests/test_splits.py app/tests/test_points.py app/tests/test_payout_accounts.py`
-Lease-Until: 1796474666
-Updated: 1796471966
+Lease-Until: 1796474693
+Updated: 1796471993
 Task-Base: 716d75316f012ec6b8b631f2fc4438f83c367722
 Next: rojo de test_write_route_surface_is_owner_or_allowlisted.
 PR: -
