@@ -1,13 +1,14 @@
 # worklog/WL-1796450823-dylan-2-HACK-085-hack.iGcnAy.md · HACK-085
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: npm --prefix web test -- --run src/features/pagar src/features/puntos src/App.route.test.tsx exit 0 + rg prohibidas vacío; 6 tests nuevos rojo->verde; capturas .uak-shots/HACK-085 1280/390; design-critic SHIP 4bf9d07 · existing tests changed with a human's approval (dylan) · red at fe7be54: AssertionError: expected <a href="#negocio" …(2)>…(1)</a> to be null · existing tests changed with a human's approval (dylan) · red at fe7be54: AssertionError: expected <a href="#negocio" …(2)>…(1)</a> to be null
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `npm --prefix web test -- --run src/features/pagar src/features/puntos src/App.route.test.tsx && ! rg -n 'ningún cargo|Recibe:|NFC' web/src/features/pagar web/src/App.tsx --glob '!*.test.tsx'`
-- Next: rojo de app_oculta_menu_en_pagar_perfil_y_puntos_con_token.
+- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/74; run .uak/bin/smoke
 
 ## History
 - 1796450823 | CLAIMED | dylan-2 | claim; next: rojo de app_oculta_menu_en_pagar_perfil_y_puntos_con_token. | Harness: unknown | Model: unknown
 - 1796450931 | CLAIMED | dylan-2 | heartbeat; lease until 1796453631 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796451174 | REVIEW | dylan-2 | done; PR https://github.com/DylanMCDS/Negosocios/pull/74; evidence: npm --prefix web test -- --run src/features/pagar src/features/puntos src/App.route.test.tsx exit 0 + rg prohibidas vacío; 6 tests nuevos rojo->verde; capturas .uak-shots/HACK-085 1280/390; design-critic SHIP 4bf9d07 · existing tests changed with a human's approval (dylan) · red at fe7be54: AssertionError: expected <a href="#negocio" …(2)>…(1)</a> to be null · existing tests changed with a human's approval (dylan) · red at fe7be54: AssertionError: expected <a href="#negocio" …(2)>…(1)</a> to be null; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
