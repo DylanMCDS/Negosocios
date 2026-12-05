@@ -55,6 +55,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1901,3 +1902,28 @@
 1796492403	inbox	-	0	-	4718	dylan-4	codex
 1796492405	hook-inbox	-	0	-	1259	dylan-4	cursor
 1796493007	wait	HACK-097	4	-	690272	dylan-1	claude-code
+1796493010	board	-	1	-	1841	-	cursor
+1796493012	hook-inbox	-	0	-	1444	dylan-1	claude-code
+1796493012	hook-pr-sync	HACK-097	0	-	2342	dylan-1	claude-code
+1796493014	hook-status	-	0	-	1942	dylan-1	claude-code
+1796493014	board	-	0	-	1353	-	cursor
+1796493018	hook-heartbeat	HACK-097	0	-	8482	dylan-1	claude-code
+1796493033	review	HACK-097	0	-	8811	dylan-2	claude-code
+1796493035	hook-pr-sync	HACK-096	0	-	1308	dylan-2	claude-code
+1796493035	hook-heartbeat	HACK-096	0	-	1414	dylan-2	claude-code
+1796493035	hook-inbox	-	0	-	1042	dylan-2	claude-code
+1796493035	hook-status	-	0	-	242	dylan-2	claude-code
+1796493035	hook-status	-	0	-	254	dylan-2	claude-code
+1796493040	status	HACK-097	0	-	268	dylan-2	claude-code
+1796493044	inbox	-	0	-	1095	dylan-2	claude-code
+1796493073	review	HACK-097	0	-	5487	dylan-2	claude-code
+1796493080	hook-inbox	-	0	-	1255	dylan-2	claude-code
+1796493080	wait	HACK-097	0	-	67804	dylan-1	claude-code
+1796493082	hook-inbox	-	0	-	1132	dylan-1	claude-code
+1796493089	inbox	-	0	-	4454	dylan-1	claude-code
+1796493123	merge	HACK-097	0	-	33275	dylan-1	claude-code
+1796493125	hook-inbox	-	0	-	1251	dylan-1	claude-code
+1796493125	inbox	-	0	-	1143	dylan-1	claude-code
+1796493437	board	-	0	-	1982	-	cursor
+1796493439	digest	-	0	-	1984	dylan	cursor
+1796493440	inbox	-	0	-	1362	dylan	cursor
