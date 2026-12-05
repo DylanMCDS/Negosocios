@@ -52,6 +52,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1812,3 +1813,17 @@
 1796491954	board	-	0	-	1232	-	cursor
 1796491967	claim	HACK-095	0	-	4261	dylan-4	cursor
 1796491969	inbox	-	0	-	1414	dylan-4	cursor
+1796491976	hook-next	-	0	-	1206	dylan-4	cursor
+1796491977	hook-inbox	-	0	-	1131	dylan-4	cursor
+1796491982	next	-	0	-	413	dylan-4	codex
+1796491984	hook-inbox	-	0	-	1073	dylan-4	cursor
+1796491984	hook-pr-sync	HACK-095	0	-	1903	dylan-4	cursor
+1796491985	hook-heartbeat	HACK-095	0	-	3194	dylan-4	cursor
+1796491987	hook-status	-	0	-	1571	dylan-4	cursor
+1796491988	hook-status	-	0	-	4241	dylan-4	cursor
+1796491994	board	-	0	-	1269	-	cursor
+1796491995	map	-	0	-	21	dylan-4	codex
+1796491996	inbox	-	0	-	1234	dylan-4	codex
+1796491998	status	HACK-095	0	-	1493	dylan-4	codex
+1796492005	hook-inbox	-	0	-	1232	dylan-3	cursor
+1796492007	hook-inbox	-	0	-	1169	dylan-4	cursor
