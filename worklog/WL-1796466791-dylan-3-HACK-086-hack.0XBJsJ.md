@@ -18,3 +18,4 @@
 - 1796467162 | CLAIMED | dylan-3 | checkpoint; next: Esperar resolución humana por claims; preparar fixture legacy antes de startup cuando se autorice; después full suite y uak done | Harness: cursor | Model: gpt-6.1-sol
 - 1796468077 | CLAIMED | scheduler | deadline decision HACK-086-1796466887; option: Conservar nombre existente mientras se resuelve contradicción y avanzar en siembra de puntos; Why: Acceptance Fonda Rosa contradice test_bootstrap.py:39; tests existentes no se editan
 - 1796468077 | CLAIMED | scheduler | deadline decision HACK-086-1796467124; option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana; Why: test_points_custom.py:73 asume que startup no crea points; contradice aceptación HACK-086
+- 1796468489 | CLAIMED | dylan-3 | heartbeat; lease until 1796471189 | Harness: cursor | Model: gpt-6.1-sol
