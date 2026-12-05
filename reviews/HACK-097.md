@@ -1,9 +1,8 @@
 ID: HACK-097
-SHA: efdee0ed98bd44a017210552fa41aae89083ad10
-Reviewer: dylan-4
+SHA: 2afd67fb11577492464c58a14f0a8120020cd2e8
+Reviewer: dylan-2
 Owner: dylan-1
-Verdict: reject
-Reviewed: 1796492261
-Eligible-Via: role:dylan-4
+Verdict: approve
+Reviewed: 1796493068
+Eligible-Via: role:dylan-2
 Command: uak review
-Rejected-By: dylan-4
