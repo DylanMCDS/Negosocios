@@ -1,15 +1,16 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: Rojo 200!=404 registrado; implementado lookup público, push/reviews, proyección mínima y referencias frontend
-- Decision: Scope pendiente para db/split/settlement; NULL conserva compatibilidad legacy
-- Why: No tocar archivos fuera de Paths sin autorización; schema migration necesita init_db
-- Failing: Pendiente conectar migración; se corrigió fallback de código en fixtures legacy tras 2 fallos distintos
-- Commands: uak red HACK-083 RED_OK; test_schemas 6 passed; npm pagar 14 passed 2 failed antes de fallback
-- Next: Esperar autorización de Paths mientras se verifica frontend y contratos
+- Done: Frontend build, 16 tests Pagar, 6 schema tests, design-lint y Chromium 1280/390 reduced motion verdes; capturas .uak-shots/HACK-083
+- Decision: Esperar scope #519: db.py, routers/splits.py, routers/payout_accounts.py
+- Why: Acceptance requiere init_db antes de insertar fixtures NULL y 404 uniforme en todas las rutas numéricas
+- Failing: Backend aún sin conexión de migración; no ejecutar done sin Verify completo
+- Commands: npm --prefix web run build; npm --prefix web test -- --run src/features/pagar; uv run pytest -q app/tests/test_schemas.py; python3 /tmp/hack083-browser.py; design-lint
+- Next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
 - 1796473645 | CLAIMED | dylan-3 | heartbeat; lease until 1796476345 | Harness: cursor | Model: gpt-6.1-sol
 - 1796473721 | CLAIMED | dylan-3 | pending decision HACK-083-1796473721; option: Migración en init_db y control uniforme en rutas split/settlement; Why: Acceptance exige backfill antiguo y compatibilidad NULL; esas rutas también reciben ID y están fuera de Paths | Harness: cursor | Model: gpt-6.1-sol
 - 1796473932 | CLAIMED | dylan-3 | checkpoint; next: Esperar autorización de Paths mientras se verifica frontend y contratos | Harness: cursor | Model: gpt-6.1-sol
+- 1796474044 | CLAIMED | dylan-3 | checkpoint; next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge | Harness: cursor | Model: gpt-6.1-sol
