@@ -1,5 +1,5 @@
 Task: HACK-099
-Events: 10
+Events: 11
 Checkpoints: 3
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 1796496932
