@@ -16,7 +16,7 @@ Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/86; run
 PR: https://github.com/DylanMCDS/Negosocios/pull/86
 Evidence: 5eb90ae; uak red: 3 regresiones fallaron antes; Verify 92/92; build y design-lint pasan; Playwright 1280x720 y 390x844 con movimiento reducido pasa; smoke --affected secret scan pasa, limitación light registrada. · red at 8842c45: exit 1 (no assertion line recognized: the reviewer reads the log)
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 5
+Events: 6
 Checkpoints: 2
 Sessions: 1
 Last-Checkpoint: 1796486721
