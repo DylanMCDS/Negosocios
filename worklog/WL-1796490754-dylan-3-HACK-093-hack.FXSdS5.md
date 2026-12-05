@@ -6,7 +6,7 @@
 - Why: Cambio quirúrgico con rojo y evidencia local
 - Failing: Ninguno
 - Commands: uak red HACK-093; q npm --prefix web test -- --run src/features/puntos; build; design-lint; smoke --affected; smoke; dos scripts Playwright
-- Next: Esperar review con uak wait HACK-093 --for approve; resolver rechazos o uak merge HACK-093
+- Next: Integrated in main: 86294bf2e7ddd7b7892f7a152b6340596cea4d12
 
 ## History
 - 1796490754 | CLAIMED | dylan-3 | claim; next: rojo de punto_410_no_afirma_cobro_y_sin_reintentar mockeando `/api/points/<id>/resolve` con 410. | Harness: unknown | Model: unknown
@@ -18,3 +18,4 @@
 - 1796491202 | REVIEW | dylan-3 | handoff; next: Esperar review con uak wait HACK-093 --for approve; resolver rechazos o uak merge HACK-093 | Harness: cursor | Model: gpt-6.1-sol
 - 1796491583 | REVIEW | dylan-4 | review; approve; SHA c866c2fdc550a08ed5927eaa6884d174aa9283b9; reviewer dylan-4 | Harness: cursor | Model: gpt-6.1-sol
 - 1796491619 | REVIEW | dylan-3 | heartbeat; lease until 1796506019 | Harness: cursor | Model: gpt-6.1-sol
+- 1796491642 | INTEGRATED | dylan-3 | merge; smoke and Verify PASS (smoke: full); commit 86294bf2e7ddd7b7892f7a152b6340596cea4d12; reviewer dylan-4 | Harness: cursor | Model: gpt-6.1-sol
