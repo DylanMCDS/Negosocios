@@ -1,0 +1,5 @@
+VERDICT: SHIP 337b56f
+design-lint: DESIGN_LINT_PASS. Scores: Recipe 2 (Importe card is hero of flow entry), Same product 2, Hierarchy 2 (one filled Cobrar), Surfaces 2, Shell 1 (desktop nav shows 7 entries, pre-existing and not in this diff; 390 nav 5, nothing clipped), Content 2, States 2 (muted notice -> dark-red alert, Cobrar/Aplicar look disabled), Craft 2 (red ~#7a0f1a on white, AA), Signature n/a (toldo not on this screen), Numbers 2 ($0.15 cap, $100.00 echoed).
+Refs diffs: locked cobrar is the QR state, this is the keypad entry (different state, same shell/type); notice is 14-15px muted vs locked 14px labels (ok); blocked shots are scrolled so hero top touches the nav (capture artifact, not hurting).
+P1: none. Non-blocking: reduce desktop nav to 6 entries in a separate task.
+Files read: tope-aviso-1280/390.png, tope-bloqueado-1280/390.png (1280.png identical by cmp), design-lock/screens/cobrar-1280.png, web/DESIGN.md.
