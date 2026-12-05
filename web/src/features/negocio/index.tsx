@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import QRCode from "qrcode";
 import { CheckCircle, Printer, WarningCircle } from "@phosphor-icons/react";
-import { api } from "../../lib/api";
+import { api, ApiError } from "../../lib/api";
 import type { Business } from "../../lib/types";
 import { Button, Chip, DataBadge, PageHeader, PageLayout, Surface } from "../../lib/ui";
 import { getBusinessId, saveBusinessId } from "./businessId";
-import { BUSINESS_CHANGED, DEMO_BUSINESS_NAME, listMyBusinesses, setActiveBusiness } from "../../lib/business";
+import { BUSINESS_CHANGED, DEMO_BUSINESS_NAME, listMyBusinesses, ownerErrorText, setActiveBusiness } from "../../lib/business";
 import { clabeComplete, clabeError } from "./clabe";
 import DemoBanner from "./DemoBanner";
 
@@ -38,7 +38,7 @@ function AltaForm({ onCreated, onCancel }: { onCreated: (b: Business) => void; o
   const [values, setValues] = useState({ name: "", category: "", zone: "" });
   const [clabe, setClabe] = useState("");
   const [consent, setConsent] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [clabeSaveFailed, setClabeSaveFailed] = useState<Business | null>(null);
   const [saving, setSaving] = useState(false);
   const set = (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -51,7 +51,7 @@ function AltaForm({ onCreated, onCancel }: { onCreated: (b: Business) => void; o
     e.preventDefault();
     if (!consent || !complete || !clabeOk || saving) return;
     setSaving(true);
-    setError(false);
+    setError(null);
     try {
       const created = await api<Business>("/businesses", {
         method: "POST",
@@ -70,8 +70,10 @@ function AltaForm({ onCreated, onCancel }: { onCreated: (b: Business) => void; o
         }
       }
       onCreated(created);
-    } catch {
-      setError(true);
+    } catch (error) {
+      setError(error instanceof ApiError && error.status === 429
+        ? ownerErrorText(error, "")
+        : "No pudimos guardar tu puesto. Intenta de nuevo.");
     } finally {
       setSaving(false);
     }
@@ -127,7 +129,7 @@ function AltaForm({ onCreated, onCancel }: { onCreated: (b: Business) => void; o
         <Button type="submit" disabled={!consent || !complete || !clabeOk || saving}>Guardar</Button>
         {onCancel && <Button type="button" variant="ghost" onClick={onCancel}>Cancelar</Button>}
       </form>
-      {error && <p role="alert">No pudimos guardar tu puesto. Intenta de nuevo.</p>}
+      {error && <p role="alert">{error}</p>}
       {clabeSaveFailed && (
         <div role="alert" className="flex flex-col gap-3">
           <p>Tu puesto se guardó, pero no pudimos registrar la CLABE. Podrás intentarlo más tarde.</p>
