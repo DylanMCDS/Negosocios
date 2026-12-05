@@ -12,11 +12,11 @@ Verify: `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests
 Lease-Until: 1796511302
 Updated: 1796496902
 Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/97; run .uak/bin/smoke
+Next: Apply option: Mantener el helper existente sin editar hasta autorización explícita de la línea 53; implementación lista y smoke verde
 PR: https://github.com/DylanMCDS/Negosocios/pull/97
 Evidence: e7ff412f: Verify exacto exit 0; smoke --affected exit 0; smoke producto PRODUCT_PASS exit 0; red assertion dockerfile_sets_two_trusted_hops registrado antes del ENV. Amend humano: client_ip conserva semántica y test_push_guard.py igual a main. Dockerfile fija hops=2; tests cubren Render real, 429 sexta alta, IP distinta, prefijos falsos y push. · red at 846f2a3: FAILED app/tests/test_client_ip_proxy.py::test_dockerfile_sets_two_trusted_hops
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 8
+Events: 9
 Checkpoints: 2
 Sessions: 1
 Last-Checkpoint: 1796496874

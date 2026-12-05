@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests
 Lease-Until: 1796511302
 Updated: 1796496902
 Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/97; run .uak/bin/smoke
+Next: Apply option: Mantener el helper existente sin editar hasta autorización explícita de la línea 53; implementación lista y smoke verde
 PR: https://github.com/DylanMCDS/Negosocios/pull/97
 Evidence: -
 Thread-Read: 628
