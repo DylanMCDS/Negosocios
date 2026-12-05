@@ -10,3 +10,5 @@ services:
         sync: false
       - key: PEY_WEBHOOK_SECRET
         sync: false
+      - key: MAX_CHARGE_CENTS
+        value: "15"
