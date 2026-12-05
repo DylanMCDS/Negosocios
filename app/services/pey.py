@@ -3,6 +3,8 @@ from typing import Protocol
 
 import httpx
 
+from app.config import get_settings
+
 
 @dataclass(frozen=True)
 class QrResult:
@@ -43,6 +45,12 @@ class PeyUnavailable(PeyError):
     pass
 
 
+def enforce_cap(amount_mxn: float) -> None:
+    """Demo charge cap, compared in integer cents before any network call (all businesses, splits included)."""
+    if round(amount_mxn * 100) > get_settings().max_charge_cents:
+        raise PeyError("AMOUNT_ABOVE_CAP")
+
+
 class PeyClient(Protocol):
     def create_qr(self, amount_mxn: float, concept: str, num_ref: str,
                   expiration_s: int) -> QrResult: ...
@@ -60,6 +68,7 @@ class HttpPeyClient:
 
     def create_qr(self, amount_mxn: float, concept: str, num_ref: str,
                   expiration_s: int) -> QrResult:
+        enforce_cap(amount_mxn)
         if self._client is not None:
             return self._create(self._client, amount_mxn, concept, num_ref, expiration_s)
         with httpx.Client() as client:
@@ -68,6 +77,7 @@ class HttpPeyClient:
     def create_push(self, phone: str, amount_mxn: float, concept: str, num_ref: str,
                     expiration_s: int = 360) -> PushResult:
         """CoDi push notification to the payer's phone (docs.pey.mx create-push-notification): POST /codi/pn -> 200."""
+        enforce_cap(amount_mxn)
         body = {"amount": round(amount_mxn, 2), "phoneNumber": phone, "concept": concept,
                 "numRef": num_ref, "expiration": expiration_s}
         if self._client is not None:
@@ -142,12 +152,14 @@ class FakePeyClient:
 
     def create_push(self, phone: str, amount_mxn: float, concept: str, num_ref: str,
                     expiration_s: int = 360) -> PushResult:
+        enforce_cap(amount_mxn)
         self.pushes.append({"phone": phone, "amount": amount_mxn, "concept": concept,
                             "numRef": num_ref, "expiration": expiration_s})
         return PushResult(f"fake-pn-{len(self.pushes)}", f"fake-codi-{len(self.pushes)}")
 
     def create_qr(self, amount_mxn: float, concept: str, num_ref: str,
                   expiration_s: int) -> QrResult:
+        enforce_cap(amount_mxn)
         self.requests.append({"amount": amount_mxn, "concept": concept,
                               "numRef": num_ref, "expiration": expiration_s})
         qr_id = f"fake-qr-{len(self.requests)}"
