@@ -3,7 +3,8 @@ import QRCode from "qrcode";
 import { ArrowLeft, CheckCircle, Clock, QrCode, ShieldCheck } from "@phosphor-icons/react";
 import { Button, Chip, DataBadge, PageHeader, Stat, Surface, SkeletonList } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
-import { api } from "../../lib/api";
+import { api, ApiError } from "../../lib/api";
+import { formatPhone, normalizePhone } from "../../lib/phone";
 import type { Business, PublicOrder, Payment } from "../../lib/types";
 
 const POLL_MS = 2000;
@@ -39,12 +40,165 @@ function QrCubes({ value }: { value: string }) {
   );
 }
 
+
+const MSG_429 = "Ya se mandaron varias solicitudes a este número. Espera un rato o paga con el QR desde otro celular.";
+const MSG_SENT = "Ya mandamos una solicitud a tu banco para este cobro. Ábrela y apruébala, o paga con el QR y rechaza esa solicitud.";
+const MSG_503 = "Por ahora no se puede pedir el pago al celular. Paga con el QR desde otro celular o con tu app del banco.";
+const MSG_OTHER = "No pudimos mandar la solicitud a tu banco. Revisa tu número o paga con el QR desde otro celular.";
+const SENT_SECONDS = 360; // the server keeps a sent request live for 6 minutes; "already sent" replies carry the real seconds
+const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+type Step = "input" | "confirm" | "consent" | "waiting";
+
+// Pay from the customer's own phone: the bank asks them to approve. The number only travels in the POST body, never in the URL.
+function PhonePay({ orderId, amount, qr, onOff }: { orderId: string; amount: string; qr: string | null; onOff: (message: string) => void }) {
+  const [step, setStep] = useState<Step>("input");
+  const [text, setText] = useState("");
+  const [phone, setPhone] = useState("");
+  const [invalid, setInvalid] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [qrOpen, setQrOpen] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
+  const [deadline, setDeadline] = useState(0);
+  const [now, setNow] = useState(0);
+  const last4 = phone.slice(-4);
+
+  useEffect(() => {
+    if (step !== "waiting") return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [step]);
+
+  const reset = () => {
+    setStep("input");
+    setText("");
+    setPhone("");
+    setInvalid(false);
+    setProblem(null);
+    setInfo(null);
+    setQrOpen(false);
+  };
+  const next = () => {
+    const digits = normalizePhone(text);
+    setInvalid(digits === null);
+    if (digits) {
+      setPhone(digits);
+      setStep("confirm");
+    }
+  };
+  const send = async () => {
+    setSending(true);
+    setProblem(null);
+    try {
+      const res = await api<{ sent?: boolean; already_sent?: boolean; seconds_left?: number }>(`/orders/${encodeURIComponent(orderId)}/push`, {
+        method: "POST",
+        body: JSON.stringify({ phone }),
+      });
+      const at = Date.now();
+      setDeadline(at + (res.already_sent && typeof res.seconds_left === "number" ? res.seconds_left : SENT_SECONDS) * 1000);
+      setNow(at);
+      setInfo(res.already_sent ? MSG_SENT : null);
+      setStep("waiting");
+    } catch (e) {
+      const status = e instanceof ApiError ? e.status : 0;
+      if (status === 503) {
+        onOff(MSG_503);
+      } else if (status === 429) setProblem(MSG_429);
+      else if (status === 409 && e instanceof ApiError && e.detail) setProblem(e.detail);
+      else setProblem(MSG_OTHER);
+      setQrOpen(true);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const left = Math.max(0, Math.ceil((deadline - now) / 1000));
+  return (
+    <div className="flex flex-col gap-4">
+      {step === "input" && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="celular" className="font-display">Tu celular</label>
+          <input
+            id="celular"
+            inputMode="tel"
+            autoComplete="tel"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            className="min-h-12 rounded-lg border border-line bg-surface px-4 text-[length:var(--text-l,1.25rem)]"
+            aria-invalid={invalid}
+          />
+          {invalid && <p role="alert" className="text-ink-2">Escribe tu celular de 10 dígitos, por ejemplo 55 1234 5678.</p>}
+          <Button onClick={next}>Continuar</Button>
+        </div>
+      )}
+      {step === "confirm" && (
+        <div className="flex flex-col gap-3">
+          <p className="font-display text-[length:var(--text-l,1.25rem)]">¿Es {formatPhone(phone)}?</p>
+          <div className="flex gap-2">
+            <Button onClick={() => setStep("consent")}>Sí, es mío</Button>
+            <Button variant="secondary" onClick={() => setStep("input")}>Cambiar</Button>
+          </div>
+        </div>
+      )}
+      {step === "consent" && (
+        <div className="flex flex-col gap-3">
+          <p>Te mandaremos a tu banco una solicitud de pago de {amount} al celular que termina en {last4}. Usamos tu número solo para este cobro.</p>
+          <Button onClick={() => void send()} disabled={sending}>Pagar {amount}</Button>
+          <Button variant="secondary" onClick={() => setStep("input")}>Cambiar</Button>
+        </div>
+      )}
+      {step === "waiting" && (
+        <div className="flex flex-col gap-3" aria-live="polite">
+          {info && <p>{info}</p>}
+          <p className="flex items-center gap-2">
+            <Clock size={20} aria-hidden="true" />
+            Abre tu app del banco y aprueba el pago de {amount}. Te quedan {clock(left)}.
+          </p>
+        </div>
+      )}
+      {problem && (
+        <p role="alert" className="text-ink">
+          {problem}
+        </p>
+      )}
+      {step === "waiting" && !qrOpen && (
+        <Button variant="secondary" onClick={() => setQrOpen(true)}>¿No te llegó? Paga con el QR desde otro celular</Button>
+      )}
+      {qrOpen && (
+        <div className="flex flex-col items-center gap-4 rounded-lg border border-line bg-tint p-6">
+          {step === "waiting" && (
+            <>
+              <p>Ya mandamos una solicitud al celular que termina en {last4}. Si pagas con este QR, rechaza esa solicitud en tu banco.</p>
+              <Button variant="secondary" onClick={reset}>No es mi celular</Button>
+            </>
+          )}
+          {qr && <QrCubes value={qr} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PagarScreen() {
   const orderId = readOrderId();
   const [order, setOrder] = useState<PublicOrder | null>(null);
   const [business, setBusiness] = useState<Business | null>(null);
   const [payment, setPayment] = useState<Payment | null>(null);
   const [missing, setMissing] = useState(false);
+  // Unknown or off → the QR stays the way to pay; only an explicit "on" from the server shows the phone form.
+  const [pushOn, setPushOn] = useState(false);
+  const [pushNote, setPushNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!orderId) return;
+    let alive = true;
+    api<{ push_enabled?: boolean }>("/health/limits")
+      .then((r) => alive && setPushOn(r.push_enabled === true))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [orderId]);
 
   const status = order?.status;
   const [checking, setChecking] = useState(false);
@@ -189,6 +343,7 @@ function PagarScreen() {
             <ShieldCheck size={20} className="mr-2" aria-hidden="true" />
             Sin comisión con CoDi
           </Chip>
+          {pushOn && <PhonePay orderId={orderId} amount={pesos(order.amount_cents)} qr={order.qr_string} onOff={(message) => { setPushOn(false); setPushNote(message); }} />}
           <div className="flex flex-col gap-2">
             <Button onClick={() => void recheck()} disabled={checking}>
               Ya pagué: revisar
@@ -199,8 +354,9 @@ function PagarScreen() {
             </p>
           </div>
         </Surface>
-        {order.qr_string && (
-          <div className="flex items-center justify-center rounded-lg border border-line bg-tint p-6">
+        {!pushOn && order.qr_string && (
+          <div className="flex flex-col items-center justify-center gap-4 rounded-lg border border-line bg-tint p-6">
+            {pushNote && <p role="alert">{pushNote}</p>}
             <QrCubes value={order.qr_string} />
           </div>
         )}
