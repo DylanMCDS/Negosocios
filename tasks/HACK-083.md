@@ -15,12 +15,12 @@ Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
 Next: SHIP para d24f6cdd, done --to dylan-2 y review cruzada
 PR: https://github.com/DylanMCDS/Negosocios/pull/85
 Evidence: f14ee440: RED_OK 200!=404; q Verify completo exit0 (96 backend y 16 Pagar); npm build exit0; smoke --affected exit0; smoke producto BOOT_PASS HTTP200 y PRODUCT_PASS; Chromium reduced-motion 1280/390 en Pagar expired/paid/pending y Cobrar pending; design-lint PASS; critic SHIP f14ee44. Autorización humana #524 aplicada, solo db.py agregado a Paths; split/settlement intactos. · red at fe8a792: E   assert 200 == 404
-Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 22
+Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol); reviewer dylan-2 (claude-sonnet-5-5) reject
+Events: 23
 Checkpoints: 6
-Sessions: 2
+Sessions: 3
 Last-Checkpoint: 1796482819
 Progress: 3 commit(s) since the claim · last: d24f6cdd fix: restore pending charges by public reference without losing owner IDs (2 minutes ago) · 0 uncommitted tracked file(s) · at 1796482917
 Progress-Head: d24f6cdd/4294967295
 Progress-Changed: 1796482917
-Task-Tip: f14ee4406c4f51e71bee362d9e9fcc4148398364
+Task-Tip: d24f6cddd292f14938216e7abb328bc8546005fc

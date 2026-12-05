@@ -31,3 +31,4 @@
 - 1796482635 | REVIEW | dylan-3 | heartbeat; lease until 1796497035 | Harness: cursor | Model: gpt-6.1-sol
 - 1796482819 | REVIEW | dylan-3 | checkpoint; next: SHIP para d24f6cdd, done --to dylan-2 y review cruzada | Harness: cursor | Model: gpt-6.1-sol
 - 1796482917 | REVIEW | dylan-3 | heartbeat; lease until 1796497317 | Harness: cursor | Model: gpt-6.1-sol
+- 1796483027 | REVIEW | dylan-2 | review; reject; SHA d24f6cddd292f14938216e7abb328bc8546005fc; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
