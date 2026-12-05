@@ -309,3 +309,42 @@ def test_proxy_hops_and_missing_header_use_trusted_side(guard):
     assert push_guard.client_ip(request(""), 1) == "203.0.113.9"
     assert push_guard.client_ip(request("forged"), 1) == "203.0.113.9"
     assert push_guard.client_ip(request("forged, 10.0.0.1"), 1) == "203.0.113.9"
+
+
+def test_delayed_provider_keeps_push_live_for_full_expiration(guard):
+    add_order(guard, seconds=None)
+
+    class SlowPey(FakePeyClient):
+        def create_push(self, *args, **kwargs):
+            guard[4][0] += timedelta(seconds=30)
+            return super().create_push(*args, **kwargs)
+
+    fake = SlowPey()
+    guard[0].app.dependency_overrides[get_pey_client] = lambda: fake
+    assert send(guard).status_code == 200
+    guard[4][0] += timedelta(seconds=330)
+    response = send(guard)
+    assert response.json() == {"already_sent": True, "seconds_left": 30}
+    assert len(fake.pushes) == 1 and count(guard) == 1
+
+
+@pytest.mark.parametrize("change", ["paid", "split", "expires"])
+def test_order_revalidated_after_reservation_before_provider(guard, monkeypatch, change):
+    add_order(guard)
+    real_reserve = push_guard.reserve
+
+    def reserve_then_change(conn, *args):
+        result = real_reserve(conn, *args)
+        if change == "paid":
+            conn.execute("UPDATE orders SET status = 'paid' WHERE id = '1'")
+        elif change == "expires":
+            guard[4][0] += timedelta(seconds=241)
+        else:
+            splits.ensure_tables(conn)
+            conn.execute("INSERT INTO order_splits (id,order_id,idx,amount_cents,num_ref,codi_qr_id) VALUES ('part','1',1,1000,'part','part')")
+        conn.commit()
+        return result
+
+    monkeypatch.setattr(push_guard, "reserve", reserve_then_change)
+    assert send(guard).status_code == 409
+    assert guard[2].pushes == [] and count(guard) == 0

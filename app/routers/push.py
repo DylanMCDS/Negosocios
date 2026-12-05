@@ -35,7 +35,7 @@ def send_push(order_id: str, body: PushRequest, request: Request, settings: Anno
     if not re.fullmatch(r"[0-9]{10}", body.phone):
         raise HTTPException(422, "El celular debe tener 10 dígitos, sin espacios ni lada")
     with orders.database(settings.database_path) as conn:
-        order, status = push_guard.reserve(
+        order, status, reservation_id = push_guard.reserve(
             conn, order_id, body.phone, push_guard.client_ip(request, settings.trusted_proxy_hops), settings)
         if status is not None:
             return status
@@ -43,9 +43,20 @@ def send_push(order_id: str, body: PushRequest, request: Request, settings: Anno
         # provider transaction mapping exists, so an early webhook waits for it.
         conn.execute("BEGIN IMMEDIATE")
         try:
+            order = orders.find_order(conn, order_id)
+            push_guard.require_eligible(conn, order, push_guard.now().timestamp())
+        except HTTPException:
+            # Eligibility changed before sending: no provider call, no spent quota.
+            conn.execute("DELETE FROM push_reservations WHERE id = ?", (reservation_id,))
+            conn.commit()
+            raise
+        try:
             result = pey.create_push(body.phone, order.amount_cents / 100, push_guard.CONCEPT, order.id)
         except PeyError:
+            push_guard.extend_live(conn, reservation_id)
+            conn.commit()  # An ambiguous failure still spends quota and exclusivity.
             raise HTTPException(502, "No pudimos enviar el cobro al celular") from None
+        push_guard.extend_live(conn, reservation_id)
         payments.record_push(conn, order.id, result.transaction_id, result.codi_id, body.phone)
         conn.commit()
     return {"sent": True, "transaction_id": result.transaction_id, "phone_last4": body.phone[-4:]}

@@ -50,6 +50,18 @@ def sanitize_concept(concept: str) -> str:
     return CONCEPT if re.search(unsafe, plain, re.IGNORECASE) else concept
 
 
+def require_eligible(conn, order, stamp: float) -> None:
+    if (order.status != "pending" or splits.is_split(conn, order.id)
+            or (order.expires_at is not None and order.expires_at.timestamp() - stamp < EXPIRATION_SECONDS)):
+        raise HTTPException(409, NEAR_EXPIRY)
+
+
+def extend_live(conn, reservation_id: int) -> None:
+    # Count from the response too: latency must never free a still-live push.
+    conn.execute("UPDATE push_reservations SET live_until = MAX(live_until, ?) WHERE id = ?",
+                 (now().timestamp() + EXPIRATION_SECONDS, reservation_id))
+
+
 def reserve(conn, order_id: str, phone: str, ip: str, settings):
     """Check and reserve atomically; rejected requests spend no buckets.
 
@@ -58,20 +70,18 @@ def reserve(conn, order_id: str, phone: str, ip: str, settings):
     """
     from app.services import orders
 
-    stamp = now().timestamp()
     hashed = phone_hash(phone, settings.require_push_secret())
     ip_hash = phone_hash("ip:" + ip, settings.require_push_secret())
     conn.execute("BEGIN IMMEDIATE")
     try:
+        stamp = now().timestamp()
         def total(where, args):
             return conn.execute("SELECT COUNT(*) FROM push_reservations WHERE " + where, args).fetchone()[0]
 
         if total("ip_hash = ? AND created_at > ?", (ip_hash, stamp - 3600)) >= settings.push_per_ip_hour:
             raise HTTPException(429, LIMIT)
         order = orders.find_order(conn, order_id)
-        if (order.status != "pending" or splits.is_split(conn, order_id)
-                or (order.expires_at is not None and order.expires_at.timestamp() - stamp < EXPIRATION_SECONDS)):
-            raise HTTPException(409, NEAR_EXPIRY)
+        require_eligible(conn, order, stamp)
         live = conn.execute(
             "SELECT phone_hash, live_until FROM push_reservations WHERE order_id = ? AND live_until > ?"
             " ORDER BY live_until DESC LIMIT 1", (order_id, stamp)).fetchone()
@@ -79,7 +89,7 @@ def reserve(conn, order_id: str, phone: str, ip: str, settings):
             seconds = math.ceil(live["live_until"] - stamp)
             if hmac.compare_digest(live["phone_hash"], hashed):
                 conn.rollback()
-                return order, {"already_sent": True, "seconds_left": seconds}
+                return order, {"already_sent": True, "seconds_left": seconds}, None
             raise HTTPException(409, "Alguien ya está pagando este cobro. Si nadie lo aprueba, se libera en "
                                 f"{math.ceil(seconds / 60)} min. Mientras, puedes pagar con el QR.")
         if total("phone_hash = ? AND created_at > ?", (hashed, stamp - 3600)) >= settings.push_per_number_hour:
@@ -93,11 +103,11 @@ def reserve(conn, order_id: str, phone: str, ip: str, settings):
         if (total("created_at > ?", (stamp - 3600,)) >= settings.push_global_hour
                 or total("created_at > ?", (stamp - 86400,)) >= settings.push_global_day):
             raise HTTPException(429, LIMIT)
-        conn.execute("INSERT INTO push_reservations (order_id,business_id,phone_hash,phone_last4,ip_hash,created_at,live_until)"
+        inserted = conn.execute("INSERT INTO push_reservations (order_id,business_id,phone_hash,phone_last4,ip_hash,created_at,live_until)"
                      " VALUES (?,?,?,?,?,?,?)",
                      (order.id, order.business_id, hashed, phone[-4:], ip_hash, stamp, stamp + EXPIRATION_SECONDS))
         conn.commit()
-        return order, None
+        return order, None, inserted.lastrowid
     except BaseException:
         conn.rollback()
         raise
