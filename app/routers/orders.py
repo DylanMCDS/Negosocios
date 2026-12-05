@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
@@ -14,6 +15,10 @@ def get_pey_client(settings: Annotated[Settings, Depends(get_settings)]) -> PeyC
     if not settings.pey_api_key:
         raise HTTPException(502, "Servicio de cobro no configurado")
     return HttpPeyClient(settings.pey_api_key)
+
+
+def get_now():
+    return datetime.now(UTC)
 
 
 class OrderDetail(Contract):
@@ -40,7 +45,8 @@ def create_order(
 
 
 @router.get("/api/orders/{order_id}")
-def get_order(order_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)]):
+def get_order(order_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)],
+              now: Annotated[datetime, Depends(get_now)]):
     with orders.database(settings.database_path) as conn:
         order = orders.public_order(conn, order_id, request)
         business = orders.find_business(conn, order.business_id)
@@ -48,4 +54,9 @@ def get_order(order_id: str, request: Request, settings: Annotated[Settings, Dep
             return OrderDetail(order=order, business=business)
         public = order.model_dump(include={"public_ref", "business_id", "amount_cents", "concept", "currency",
                                            "status", "qr_string", "created_at", "expires_at", "paid_at", "demo_data"})
+        if public["status"] == "pending" and public["expires_at"] is not None:
+            expires_at = public["expires_at"]
+            expires_at = expires_at if expires_at.tzinfo is not None else expires_at.replace(tzinfo=UTC)
+            if expires_at <= now:
+                public["status"] = "expired"
         return {"order": public | {"id": order.public_ref}, "business": business}
