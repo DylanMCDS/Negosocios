@@ -169,3 +169,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796462805 | HACK-079 | find_business excluye owner_key_hash (orders.py de HACK-006 ya integrada) | Why: SELECT * filtraba el hash al modelo Business
 - 1796466975 | HACK-086 | Usar points_db e INSERT OR IGNORE en una transacción, sin disco persistente | Why: Reusar esquema de puntos; preservar negocio y puntos existentes
 - 1796467099 | HACK-086 | Pausar solo nombre contradictorio sin editar test existente; mantener PR revisable | Why: Acceptance Fonda Rosa y test_bootstrap.py:39 Tacos de Doña Rosa requieren resolución humana
+- 1796467162 | HACK-086 | No editar tests existentes; asesor confirma que no hay fix de producción legítimo para satisfacer CREATE TABLE después del arranque | Why: Startup debe sembrar points; test_points_custom.py:73 asume tabla inexistente. Nombre fixture también contradice Acceptance

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796467124
+Updated: 1796467162
 AVAILABLE: HACK-081 HACK-082 HACK-083 HACK-087 HACK-088 HACK-089 
 CLAIMED: HACK-086 
 BLOCKED: -
@@ -10,15 +10,15 @@ INTEGRATED: (82; last 12) ... HACK-071 HACK-072 HACK-073 HACK-074 HACK-075 HACK-
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-HACK-086 | CLAIMED | dylan-3 | until 1796469799
+HACK-086 | CLAIMED | dylan-3 | until 1796469862
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796453746 | deadline decision/HACK-084-1796451851/1796452751 | REVERSIBLE_AND_LOG | Option: Use the existing demo_endpoints_enabled setting to return 404 before either demo muta
 - 1796454101 | HACK-078 | Revalidar orden tras segundo lock; extender live_until tras respuesta y fallo ambiguo; reloj después del lock | Why: Regresiones deterministas confirmaro
 - 1796462805 | HACK-079 | find_business excluye owner_key_hash (orders.py de HACK-006 ya integrada) | Why: SELECT * filtraba el hash al modelo Business
 - 1796466975 | HACK-086 | Usar points_db e INSERT OR IGNORE en una transacción, sin disco persistente | Why: Reusar esquema de puntos; preservar negocio y puntos existentes
 - 1796467099 | HACK-086 | Pausar solo nombre contradictorio sin editar test existente; mantener PR revisable | Why: Acceptance Fonda Rosa y test_bootstrap.py:39 Tacos de Doña Rosa
+- 1796467162 | HACK-086 | No editar tests existentes; asesor confirma que no hay fix de producción legítimo para satisfacer CREATE TABLE después del arranque | Why: Startup debe
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

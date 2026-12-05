@@ -1,12 +1,12 @@
 # worklog/WL-1796466791-dylan-3-HACK-086-hack.0XBJsJ.md · HACK-086
 
 ## Live summary
-- Done: Commit 3118eb29 y PR 82; Verify y smoke verde; revisión HACK-080 aprobada con 61 passed
-- Decision: Pausar solo nombre contradictorio sin editar test existente; mantener PR revisable
-- Why: Acceptance Fonda Rosa y test_bootstrap.py:39 Tacos de Doña Rosa requieren resolución humana
-- Failing: Nombre del negocio pendiente de respuesta a mensaje 490
-- Commands: git push -u origin feat/hack-086; gh pr create (PR 82); uak review HACK-080 approve
-- Next: Respuesta por claims; full app regression en ejecución; después uak done y revisión cruzada
+- Done: PR 82 commit 3118eb29; Verify y smoke --affected exit 0; full app/tests descubre fixture legacy incompatible
+- Decision: No editar tests existentes; asesor confirma que no hay fix de producción legítimo para satisfacer CREATE TABLE después del arranque
+- Why: Startup debe sembrar points; test_points_custom.py:73 asume tabla inexistente. Nombre fixture también contradice Acceptance
+- Failing: sqlite3.OperationalError: table points already exists en test_points_custom.py:73 (94 passed antes); nombre Fonda Rosa versus Tacos de Doña Rosa
+- Commands: uv run pytest -q --tb=short -x app/tests; uak msg human #490 y #496; uak wait HACK-086 --for message
+- Next: Esperar resolución humana por claims; preparar fixture legacy antes de startup cuando se autorice; después full suite y uak done
 
 ## History
 - 1796466791 | CLAIMED | dylan-3 | claim; next: rojo de test_seed_is_idempotent_and_ids_fixed. | Harness: unknown | Model: unknown
@@ -15,3 +15,4 @@
 - 1796466975 | CLAIMED | dylan-3 | checkpoint; next: Smoke, commit push PR; resolver criterio de nombre y solicitar revisión | Harness: cursor | Model: gpt-6.1-sol
 - 1796467099 | CLAIMED | dylan-3 | checkpoint; next: Respuesta por claims; full app regression en ejecución; después uak done y revisión cruzada | Harness: cursor | Model: gpt-6.1-sol
 - 1796467124 | CLAIMED | dylan-3 | pending decision HACK-086-1796467124; option: Mantener siembra exigida al arranque; pausar corrección del test legacy fuera de Paths y esperar autorización humana; Why: test_points_custom.py:73 asume que startup no crea points; contradice aceptación HACK-086 | Harness: cursor | Model: gpt-6.1-sol
+- 1796467162 | CLAIMED | dylan-3 | checkpoint; next: Esperar resolución humana por claims; preparar fixture legacy antes de startup cuando se autorice; después full suite y uak done | Harness: cursor | Model: gpt-6.1-sol

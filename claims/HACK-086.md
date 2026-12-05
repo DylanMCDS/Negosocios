@@ -9,10 +9,10 @@ Priority: P1
 Paths: app/services/bootstrap.py, app/routers/bootstrap.py, app/tests/test_bootstrap.py
 Depends: HACK-078, HACK-079
 Verify: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/test_points.py`
-Lease-Until: 1796469799
-Updated: 1796467099
+Lease-Until: 1796469862
+Updated: 1796467162
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
-Next: Respuesta por claims; full app regression en ejecución; después uak done y revisión cruzada
+Next: Esperar resolución humana por claims; preparar fixture legacy antes de startup cuando se autorice; después full suite y uak done
 PR: -
 Evidence: -
 Thread-Read: 493
