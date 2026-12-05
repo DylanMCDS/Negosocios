@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/routers/payout_accounts.py, app/routers/profile.py, app/routers/network.py, app/tests/test_owner_routes.py
 Depends: HACK-079
 Verify: `uv run pytest -q --tb=short -x app/tests/test_owner_routes.py app/tests/test_payout_accounts.py app/tests/test_profile.py app/tests/test_profile_rosa.py app/tests/test_network.py`
-Lease-Until: 1796469484
-Updated: 1796466784
+Lease-Until: 1796469521
+Updated: 1796466821
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
 Next: rojo de test_payout_put_get_require_owner.
 PR: -
