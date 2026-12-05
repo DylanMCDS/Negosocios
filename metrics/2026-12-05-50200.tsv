@@ -14,6 +14,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -587,3 +588,26 @@
 1796459883	hook-status	-	0	-	1184	dylan-4	cursor
 1796459883	hook-status	-	0	-	1181	dylan-4	cursor
 1796460921	wait	HACK-076	4	-	1241910	dylan-1	claude-code
+1796460923	board	-	0	-	1322	-	cursor
+1796460924	hook-inbox	-	0	-	1547	dylan-1	claude-code
+1796460925	hook-pr-sync	HACK-076	0	-	2723	dylan-1	claude-code
+1796460925	digest	-	0	-	1605	dylan	cursor
+1796460928	hook-status	-	0	-	3208	dylan-1	claude-code
+1796460932	hook-heartbeat	HACK-076	0	-	9948	dylan-1	claude-code
+1796460940	review	HACK-076	0	-	4605	dylan-2	claude-code
+1796460941	inbox	-	0	-	1017	dylan-2	claude-code
+1796460942	hook-pr-sync	HACK-085	0	-	1200	dylan-2	claude-code
+1796460942	hook-heartbeat	HACK-085	0	-	1218	dylan-2	claude-code
+1796460943	hook-status	-	0	-	188	dylan-2	claude-code
+1796460943	hook-status	-	0	-	180	dylan-2	claude-code
+1796460943	hook-inbox	-	0	-	1059	dylan-2	claude-code
+1796460957	review	HACK-076	0	-	8459	dylan-2	claude-code
+1796460957	status	HACK-076	1	-	182	dylan-2	claude-code
+1796460966	hook-inbox	-	0	-	1012	dylan-2	claude-code
+1796460994	review	HACK-076	0	-	4833	dylan-2	claude-code
+1796461006	wait	HACK-076	0	-	81993	dylan-1	claude-code
+1796461008	hook-inbox	-	0	-	1122	dylan-1	claude-code
+1796461028	merge	HACK-076	0	-	15206	dylan-1	claude-code
+1796461029	hook-inbox	-	0	-	1151	dylan-1	claude-code
+1796461034	inbox	-	0	-	3732	dylan-1	claude-code
+1796461036	msg	-	0	-	2657	dylan-1	claude-code
