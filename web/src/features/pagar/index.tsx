@@ -166,14 +166,14 @@ function PhonePay({ orderId, amount, qr, onOff }: { orderId: string; amount: str
         <Button variant="secondary" onClick={() => setQrOpen(true)}>¿No te llegó? Paga con el QR desde otro celular</Button>
       )}
       {qrOpen && (
-        <div className="flex flex-col items-center gap-4 rounded-lg border border-line bg-tint p-6">
+        <div className="flex flex-col items-center gap-4 border-t border-line pt-6">
           {step === "waiting" && (
             <>
               <p>Ya mandamos una solicitud al celular que termina en {last4}. Si pagas con este QR, rechaza esa solicitud en tu banco.</p>
-              <Button variant="secondary" onClick={reset}>No es mi celular</Button>
             </>
           )}
           {qr && <QrCubes value={qr} />}
+          {step === "waiting" && <Button variant="secondary" onClick={reset}>No es mi celular</Button>}
         </div>
       )}
     </div>
@@ -324,9 +324,9 @@ function PagarScreen() {
   }
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-8 py-2">
+    <div className={`mx-auto flex flex-col gap-8 py-2 ${pushOn ? "max-w-xl" : "max-w-4xl"}`}>
       <PageHeader title="Confirma tu pago" lead={pushOn ? "Revisa a quién pagas y cuánto. Tu banco te pedirá aprobar el pago." : "Revisa a quién pagas y cuánto. Escanea el QR con tu app bancaria."} />
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className={pushOn ? "grid gap-6" : "grid gap-6 md:grid-cols-2"}>
         <Surface className="flex flex-col gap-6">
           {order.demo_data && <DataBadge />}
           <div>
@@ -345,7 +345,7 @@ function PagarScreen() {
           </Chip>
           {pushOn && <PhonePay orderId={orderId} amount={pesos(order.amount_cents)} qr={order.qr_string} onOff={(message) => { setPushOn(false); setPushNote(message); }} />}
           <div className="flex flex-col gap-2">
-            <Button onClick={() => void recheck()} disabled={checking}>
+            <Button variant={pushOn ? "secondary" : undefined} onClick={() => void recheck()} disabled={checking}>
               Ya pagué: revisar
             </Button>
             <p className="flex items-center gap-2 text-ink-2" aria-live="polite">
