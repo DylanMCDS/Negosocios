@@ -16,3 +16,4 @@
 - 1796487198 | CLAIMED | dylan-4 | checkpoint; next: Capturas, critic SHIP, uak done y esperar revisión por claims | Harness: cursor | Model: gpt-6.1-sol
 - 1796487224 | CLAIMED | dylan-4 | heartbeat; lease until 1796489924 | Harness: cursor | Model: gpt-6.1-sol
 - 1796487315 | CLAIMED | dylan-4 | heartbeat; lease until 1796490015 | Harness: cursor | Model: gpt-6.1-sol
+- 1796487396 | CLAIMED | dylan-4 | pending decision HACK-088-1796487396; option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths; Why: Critic pide hero QR/utilidad y cambiar shell; contradice hero explícito del criterio y reserva de archivos. Agregar estados de consulta sí está dentro del alcance. | Harness: cursor | Model: gpt-6.1-sol
