@@ -2,11 +2,11 @@
 
 ## Live summary
 - Done: 332a2a6e subido, Verify 93 UI tests + backend y build verdes; smoke PRODUCT_PASS
-- Decision: Consulta en Cobrar solo después de confirmar dueño; simulados ocultos
-- Why: Conservar estados accesibles sin interferir protección; no mostrar pagos ficticios como incidencias reales
+- Decision: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths
+- Why: Critic pide hero QR/utilidad y cambiar shell; contradice hero explícito del criterio y reserva de archivos. Agregar estados de consulta sí está dentro del alcance.
 - Failing: Sin fallos actuales de código; renovando screenshots y critic
 - Commands: q Verify+build exit0; smoke --affected exit0; smoke PRODUCT_PASS
-- Next: Critic SHA final, commit artefactos, uak done PR87 y esperar review
+- Next: Apply option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths
 
 ## History
 - 1796486333 | CLAIMED | dylan-4 | claim; next: rojo de test_no_default_whatsapp_number. | Harness: unknown | Model: unknown
@@ -21,3 +21,4 @@
 - 1796487447 | CLAIMED | dylan-4 | checkpoint; next: Verify estados, commit push, recaptura y recriticar | Harness: cursor | Model: gpt-6.1-sol
 - 1796487780 | CLAIMED | dylan-4 | checkpoint; next: Critic SHA final, commit artefactos, uak done PR87 y esperar review | Harness: cursor | Model: gpt-6.1-sol
 - 1796488224 | CLAIMED | dylan-4 | heartbeat; lease until 1796490924 | Harness: cursor | Model: gpt-6.1-sol
+- 1796488349 | CLAIMED | scheduler | deadline decision HACK-088-1796487396; option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths; Why: Critic pide hero QR/utilidad y cambiar shell; contradice hero explícito del criterio y reserva de archivos. Agregar estados de consulta sí está dentro del alcance.

@@ -12,11 +12,11 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/
 Lease-Until: 1796490924
 Updated: 1796488224
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Critic SHA final, commit artefactos, uak done PR87 y esperar review
+Next: Apply option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths
 PR: -
 Evidence: -
 Participants: author dylan-4 (unknown); author dylan-4 (gpt-6.1-sol)
-Events: 12
+Events: 13
 Checkpoints: 4
 Sessions: 1
 Last-Checkpoint: 1796487780
