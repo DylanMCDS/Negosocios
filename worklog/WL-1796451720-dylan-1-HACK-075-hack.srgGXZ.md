@@ -10,3 +10,4 @@
 
 ## History
 - 1796451720 | CLAIMED | dylan-1 | claim; next: rojo de test_order_above_cap_returns_422 con setenv MAX_CHARGE_CENTS=15 y amount_cents=16. | Harness: unknown | Model: unknown
+- 1796451770 | CLAIMED | dylan-1 | heartbeat; lease until 1796454470 | Harness: claude-code | Model: claude-sonnet-5-5

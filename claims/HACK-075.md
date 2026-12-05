@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/schemas/__init__.py, app/services/pey.py, app/main.py, render.yaml, app/routers/orders.py, app/tests/test_max_charge.py, app/tests/test_health.py
 Depends: HACK-074
 Verify: `uv run pytest -q --tb=short -x app/tests/test_max_charge.py app/tests/test_pey_amounts.py app/tests/test_orders.py app/tests/test_pey.py app/tests/test_health.py`
-Lease-Until: 1796454420
-Updated: 1796451720
+Lease-Until: 1796454470
+Updated: 1796451770
 Task-Base: 173fbf036310e62b6973c9725fae8b9d8fe61899
 Next: rojo de test_order_above_cap_returns_422 con setenv MAX_CHARGE_CENTS=15 y amount_cents=16.
 PR: -
