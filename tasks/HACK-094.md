@@ -9,15 +9,15 @@ Priority: P0
 Paths: web/src/features/voz/index.tsx, web/src/features/voz/fecha.test.tsx, .uak-shots/HACK-094/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/voz`
-Lease-Until: 1796505388
-Updated: 1796490988
+Lease-Until: 1796505495
+Updated: 1796491095
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/92; run .uak/bin/smoke
+Next: uak wait HACK-094 --for approve en ejecución; al aprobar uak merge HACK-094
 PR: https://github.com/DylanMCDS/Negosocios/pull/92
 Evidence: RED_OK antes del arreglo: 2 aserciones fallidas por fecha UTC. Verify npm --prefix web test -- --run src/features/voz: 21/21. Build y lint exit 0. smoke --affected exit 0. Playwright reduced-motion 1280x720 y 390x844: fecha visible y POST 2026-12-05 a 2026-12-06T02:00Z, API fake; capturas y design-critic SHIP 65d221a en .uak-shots/HACK-094/. · red at c23a3c9: Received:
 Participants: author dylan-4 (unknown); author dylan-4 (gpt-6.1-sol)
-Events: 3
-Checkpoints: 1
+Events: 4
+Checkpoints: 2
 Sessions: 2
-Last-Checkpoint: 1796490935
+Last-Checkpoint: 1796491095
 Task-Tip: 65d221a9712cca72357ed4e4db6d091982046159

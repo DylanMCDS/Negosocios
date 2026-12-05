@@ -215,3 +215,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796490856 | HACK-096 | no-red | Why: bug ya rojo en main
 - 1796490935 | HACK-094 | Copiar Intl.DateTimeFormat de cierre sin importar su módulo | Why: Mismo día de negocio con cambio limitado a today
 - 1796491026 | HACK-093 | Reutilizar ownerErrorText y conservar payment choose y cupón | Why: Corrección mínima dentro de Paths y contratos existentes
+- 1796491095 | HACK-094 | Cambio únicamente de today al huso CDMX | Why: Evitar gastos fechados mañana entre 18:00 y 23:59 CDMX

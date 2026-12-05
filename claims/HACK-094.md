@@ -9,10 +9,10 @@ Priority: P0
 Paths: web/src/features/voz/index.tsx, web/src/features/voz/fecha.test.tsx, .uak-shots/HACK-094/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/voz`
-Lease-Until: 1796505388
-Updated: 1796490988
+Lease-Until: 1796505495
+Updated: 1796491095
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/92; run .uak/bin/smoke
+Next: uak wait HACK-094 --for approve en ejecución; al aprobar uak merge HACK-094
 PR: https://github.com/DylanMCDS/Negosocios/pull/92
 Evidence: -
 Thread-Read: 569

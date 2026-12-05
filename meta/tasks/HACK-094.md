@@ -1,5 +1,5 @@
 Task: HACK-094
-Events: 3
-Checkpoints: 1
+Events: 4
+Checkpoints: 2
 Sessions: 2
-Last-Checkpoint: 1796490935
+Last-Checkpoint: 1796491095
