@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/config.py, app/routers/push.py, app/tests/conftest.py, app/tests/test_push_switch.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests/test_push_switch.py app/tests/test_push.py`
-Lease-Until: 1796453510
-Updated: 1796450810
+Lease-Until: 1796453627
+Updated: 1796450927
 Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
 Next: copiar los dos .md a docs/propuestas/ y escribir test_push_disabled_by_default_returns_503 (con monkeypatch.delenv("PUSH_ENABLED")) en rojo.
 PR: -
