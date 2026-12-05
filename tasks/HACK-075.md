@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 173fbf03 Merge HACK-074 reviewed by dylan-4 (73 seconds ago) · 0 uncommitted tracked file(s) · at 1796451759
+Progress-Head: 173fbf03/4294967295
+Progress-Changed: 1796451759
+Away: 1796451759
