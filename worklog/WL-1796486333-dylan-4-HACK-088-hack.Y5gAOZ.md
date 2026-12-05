@@ -6,7 +6,7 @@
 - Why: Cumplir gates del kit y autorización explícita del humano
 - Failing: Sin fallos de código; esperando aprobación
 - Commands: uak done HACK-088 --pr https://github.com/DylanMCDS/Negosocios/pull/87; uak wait HACK-088 --for approve (sesión61764)
-- Next: Terminar review HACK087 mientras llega approve de HACK088; después uak merge HACK088
+- Next: Humano: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 
 ## History
 - 1796486333 | CLAIMED | dylan-4 | claim; next: rojo de test_no_default_whatsapp_number. | Harness: unknown | Model: unknown
@@ -27,3 +27,4 @@
 - 1796488590 | REVIEW | dylan-4 | done; PR https://github.com/DylanMCDS/Negosocios/pull/87; evidence: Verify completo exit0 (backend y 93 tests Cobrar/Cierre); npm build exit0; design-lint PASS; smoke --affected exit0; smoke PRODUCT_PASS; Playwright reduced-motion 1280/390 con carga error retry; critic SHIP bd32ed7, artefactos .uak-shots/HACK-088 · red at c9c43b3: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: cursor | Model: gpt-6.1-sol
 - 1796488671 | REVIEW | dylan-4 | checkpoint; next: Terminar review HACK087 mientras llega approve de HACK088; después uak merge HACK088 | Harness: cursor | Model: gpt-6.1-sol
 - 1796489953 | REVIEW | dylan-2 | review; approve; SHA fcf67c05f85bd1647b3276161e31cbc7a43280ab; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796490040 | REVIEW | dylan-4 | merge rechazado; New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: cursor | Model: gpt-6.1-sol
