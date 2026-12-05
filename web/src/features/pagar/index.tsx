@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
-import { ArrowLeft, CheckCircle, Clock, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowLeft, CheckCircle, Clock, QrCode, ShieldCheck } from "@phosphor-icons/react";
 import { Button, Chip, PageHeader, Stat, Surface, SkeletonList } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
 import { api } from "../../lib/api";
@@ -88,6 +88,10 @@ function PagarScreen() {
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-8 py-2">
         <PageHeader title="Escanea el QR del puesto para pagar" lead="Todavía no hay nada por pagar en esta mesa. Avisa al mesero o al dueño." />
+        <Surface className="flex items-center gap-4">
+          <QrCode size={32} aria-hidden="true" />
+          <p className="text-ink-2">Cuando el negocio te muestre su QR, escanéalo con la cámara de tu celular.</p>
+        </Surface>
       </div>
     );
   }
@@ -127,6 +131,7 @@ function PagarScreen() {
           </div>
           <Stat label="Importe" value={pesos(order.amount_cents)} unit="MXN" hero />
           <p className="text-ink-2">{order.concept}</p>
+          <p className="font-display text-[length:var(--text-l,1.25rem)]">Código <span className="tracking-wider">{shortRef}</span></p>
         </Surface>
       </div>
     );
@@ -146,6 +151,7 @@ function PagarScreen() {
           </div>
           <Stat label="Importe" value={pesos(order.amount_cents)} unit="MXN" hero />
           <p>{order.concept}</p>
+          <p className="font-display text-[length:var(--text-l,1.25rem)]">Código <span className="tracking-wider">{shortRef}</span></p>
           {order.paid_at && <p className="text-ink-2">{when(order.paid_at)}</p>}
           {payment && (
             <p className="text-[length:var(--text-s)] text-ink-2">
