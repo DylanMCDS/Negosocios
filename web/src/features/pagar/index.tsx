@@ -325,7 +325,7 @@ function PagarScreen() {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-8 py-2">
-      <PageHeader title="Confirma tu pago" lead="Revisa a quién pagas y cuánto. Escanea el QR con tu app bancaria." />
+      <PageHeader title="Confirma tu pago" lead={pushOn ? "Revisa a quién pagas y cuánto. Tu banco te pedirá aprobar el pago." : "Revisa a quién pagas y cuánto. Escanea el QR con tu app bancaria."} />
       <div className="grid gap-6 md:grid-cols-2">
         <Surface className="flex flex-col gap-6">
           {order.demo_data && <DataBadge />}
