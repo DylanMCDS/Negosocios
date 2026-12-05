@@ -13,6 +13,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -566,3 +567,23 @@
 1796457927	hook-inbox	-	0	-	996	dylan-4	cursor
 1796457938	hook-inbox	-	0	-	1093	dylan-4	cursor
 1796459554	wait	-	4	-	1689841	dylan-4	codex
+1796459557	board	-	0	-	1406	-	cursor
+1796459559	digest	-	0	-	1575	dylan	cursor
+1796459560	inbox	-	0	-	1040	dylan	cursor
+1796459561	board	-	0	-	1239	-	cursor
+1796459578	status	HACK-076	0	-	1751	dylan-1	claude-code
+1796459580	inbox	-	0	-	1134	dylan-1	claude-code
+1796459581	hook-inbox	-	0	-	980	dylan-1	claude-code
+1796459581	hook-pr-sync	HACK-076	0	-	1820	dylan-1	claude-code
+1796459583	hook-heartbeat	HACK-076	0	-	2889	dylan-1	claude-code
+1796459583	hook-status	-	0	-	1332	dylan-1	claude-code
+1796459584	hook-status	-	0	-	1224	dylan-1	claude-code
+1796459611	hook-inbox	-	0	-	1129	dylan-1	claude-code
+1796459677	done	HACK-076	0	-	6110	dylan-1	claude-code
+1796459679	hook-inbox	-	0	-	966	dylan-1	claude-code
+1796459881	hook-heartbeat	HACK-084	0	-	1055	dylan-4	cursor
+1796459881	hook-pr-sync	HACK-084	0	-	1075	dylan-4	cursor
+1796459882	hook-inbox	-	0	-	986	dylan-4	cursor
+1796459883	hook-status	-	0	-	1184	dylan-4	cursor
+1796459883	hook-status	-	0	-	1181	dylan-4	cursor
+1796460921	wait	HACK-076	4	-	1241910	dylan-1	claude-code
