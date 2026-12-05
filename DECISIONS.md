@@ -189,3 +189,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796486144 | plan | dylan/dylan | tasks added: HACK-090 | Why: backlog without PR (Plan-Channel: claims)
 - 1796486227 | HACK-083 | Dylan separó Dividir en HACK-090; 083 no recibe más cambios | Why: Respetar alcance y aprobación exacta del SHA
 - 1796486587 | HACK-090 | Resolver public_ref desde owners locales; conservar ID interno solo para split. | Why: Cobrar navega con ID interno, pero GET orders exige referencia pública.
+- 1796486630 | HACK-088 | Lectura separada y dueño estricto; sin estado de devolución inventado | Why: No alterar pagos ni totales ni esquema Closing

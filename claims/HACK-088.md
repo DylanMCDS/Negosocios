@@ -9,10 +9,10 @@ Priority: P2
 Paths: app/services/reconciliation.py, app/routers/closing.py, web/src/features/cobrar/index.tsx, web/src/features/cierre/, app/tests/test_overpayment.py
 Depends: HACK-081, HACK-083
 Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre`
-Lease-Until: 1796489052
-Updated: 1796486352
+Lease-Until: 1796489330
+Updated: 1796486630
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: rojo de test_no_default_whatsapp_number.
+Next: Repetir Verify, navegador, commit push y review
 PR: -
 Evidence: -
 Thread-Read: 537
