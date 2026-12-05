@@ -67,5 +67,16 @@ def test_push_enabled_flag_restores_current_behavior(make):
 def test_app_boots_without_push_hash_secret(monkeypatch):
     monkeypatch.delenv("PUSH_HASH_SECRET", raising=False)
     assert get_settings().push_hash_secret == ""
+    with pytest.raises(RuntimeError):
+        get_settings().require_push_secret()
     with TestClient(create_app(web_dist=None)) as client:
         assert client.get("/api/health").status_code == 200
+
+
+def test_push_disabled_answers_503_even_if_pey_is_not_configured(monkeypatch, tmp_path):
+    monkeypatch.delenv("PUSH_ENABLED", raising=False)
+    monkeypatch.delenv("PEY_API_KEY", raising=False)
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "x.db"))
+    with TestClient(create_app(web_dist=None)) as client:
+        r = client.post("/api/orders/1234/push", json={"phone": "5512345678"})
+    assert r.status_code == 503

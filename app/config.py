@@ -26,6 +26,12 @@ class Settings(BaseSettings):
     pey_direct_payout_enabled: bool = False
     team_whatsapp: str = ""
 
+    def require_push_secret(self) -> str:
+        """Fail closed at the point of use: an empty PUSH_HASH_SECRET never hashes anything."""
+        if not self.push_hash_secret:
+            raise RuntimeError("PUSH_HASH_SECRET no está configurado")
+        return self.push_hash_secret
+
 
 def get_settings() -> Settings:
     try:
