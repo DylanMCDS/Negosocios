@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -262,3 +263,44 @@
 1796451730	inbox	-	0	-	1077	dylan-3	cursor
 1796451735	claim	HACK-084	0	-	3136	dylan-4	cursor
 1796451736	inbox	-	0	-	980	dylan-4	cursor
+1796451761	hook-next	-	0	-	1690	dylan-1	claude-code
+1796451761	hook-next	-	0	-	618	dylan-3	cursor
+1796451761	hook-next	-	0	-	606	dylan-4	cursor
+1796451761	hook-away	-	0	-	2776	dylan-1	claude-code
+1796451762	hook-inbox	-	0	-	1023	dylan-1	claude-code
+1796451762	hook-inbox	-	0	-	1102	dylan-3	cursor
+1796451763	hook-inbox	-	0	-	1110	dylan-4	cursor
+1796451763	next	-	0	-	255	dylan-1	claude-code
+1796451765	hook-inbox	-	0	-	969	dylan-1	claude-code
+1796451765	hook-pr-sync	HACK-075	0	-	1574	dylan-1	claude-code
+1796451765	hook-status	-	0	-	141	dylan-1	claude-code
+1796451765	next	-	0	-	245	dylan-3	codex
+1796451767	hook-pr-sync	HACK-078	0	-	1517	dylan-3	cursor
+1796451767	hook-inbox	-	0	-	1054	dylan-3	cursor
+1796451767	next	-	0	-	277	dylan-4	codex
+1796451767	hook-status	-	0	-	150	dylan-3	cursor
+1796451768	status	HACK-075	0	-	136	dylan-1	claude-code
+1796451768	hook-heartbeat	HACK-078	0	-	2817	dylan-3	cursor
+1796451769	hook-status	-	0	-	148	dylan-3	cursor
+1796451769	hook-inbox	-	0	-	915	dylan-4	cursor
+1796451769	hook-pr-sync	HACK-084	0	-	1547	dylan-4	cursor
+1796451769	hook-status	-	0	-	171	dylan-4	cursor
+1796451770	wait	-	130	-	244204	dylan-3	codex
+1796451772	hook-heartbeat	HACK-075	0	-	8755	dylan-1	claude-code
+1796451773	hook-status	-	0	-	173	dylan-1	claude-code
+1796451776	hook-heartbeat	HACK-084	0	-	8838	dylan-4	cursor
+1796451776	hook-status	-	0	-	148	dylan-4	cursor
+1796451776	inbox	-	0	-	1089	dylan-3	codex
+1796451777	map	-	0	-	16	dylan-3	codex
+1796451777	status	HACK-078	0	-	127	dylan-3	codex
+1796451783	status	HACK-084	0	-	1186	dylan-4	codex
+1796451783	map	-	0	-	15	dylan-4	codex
+1796451783	next	-	0	-	1129	dylan-2	claude-code
+1796451784	inbox	-	0	-	995	dylan-4	codex
+1796451784	hook-pr-sync	HACK-085	0	-	1110	dylan-2	claude-code
+1796451785	hook-inbox	-	0	-	1102	dylan-2	claude-code
+1796451786	hook-status	-	0	-	1096	dylan-2	claude-code
+1796451791	hook-inbox	-	0	-	1052	dylan-4	cursor
+1796451792	msg	-	0	-	2696	dylan-3	codex
+1796451795	hook-inbox	-	0	-	1020	dylan-1	claude-code
+1796451796	inbox	-	0	-	3771	dylan-3	codex
