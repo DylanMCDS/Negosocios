@@ -1,12 +1,12 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: Frontend build, 16 tests Pagar, 6 schema tests, design-lint y Chromium 1280/390 reduced motion verdes; capturas .uak-shots/HACK-083
-- Decision: Esperar scope #519: db.py, routers/splits.py, routers/payout_accounts.py
-- Why: Acceptance requiere init_db antes de insertar fixtures NULL y 404 uniforme en todas las rutas numéricas
-- Failing: Scope pendiente #519/#521: app/db.py para conectar migrate_public_refs en init_db; routers/splits.py y payout_accounts.py para cierre uniforme. Verify: sqlite3.OperationalError: table orders has no column named public_ref. Rojo RED_OK, frontend 16 tests y schema 6 tests verdes; migración aislada 1 passed. No commit/push de backend incompleto.
-- Commands: npm --prefix web run build; npm --prefix web test -- --run src/features/pagar; uv run pytest -q app/tests/test_schemas.py; python3 /tmp/hack083-browser.py; design-lint
-- Next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge
+- Done: Verify backend 96 tests y frontend 16 tests verdes; build y smoke affected verdes; commit 14db0d07
+- Decision: Autorización #524 aplicada: 404 y detalle idéntico por ruta; split/settlement intactos
+- Why: Conservar contrato HACK-081 y no exponer existencia de órdenes
+- Failing: Ninguno en Verify; critic visual y smoke producto en curso
+- Commands: q uv run pytest (exit0); npm pagar 16 passed; npm build exit0; smoke --affected exit0
+- Next: Push feat/hack-083, critic SHIP, PR y uak done para review cruzada
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -23,3 +23,4 @@
 - 1796476231 | CLAIMED | dylan-3 | pending decision HACK-083-1796476231; option: Corregir prueba nueva test_public_ref.py:71 a igualdad existente/desconocido por endpoint conservando 404; Why: Dylan excluye cambios split/settlement; prueba exige texto global innecesario, HACK-081 ya devuelve mensaje uniforme por ruta. Reproducción enviada en #524. | Harness: cursor | Model: gpt-6.1-sol
 - 1796479131 | CLAIMED | dylan-3 | Dylan autoriza ajuste #524; retomo Verify y smoke | Harness: cursor | Model: gpt-6.1-sol
 - 1796479138 | CLAIMED | dylan-3 | heartbeat; lease until 1796481838 | Harness: cursor | Model: gpt-6.1-sol
+- 1796479233 | CLAIMED | dylan-3 | checkpoint; next: Push feat/hack-083, critic SHIP, PR y uak done para review cruzada | Harness: cursor | Model: gpt-6.1-sol
