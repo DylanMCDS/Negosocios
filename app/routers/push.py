@@ -1,12 +1,12 @@
 import re
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 
 from app.config import Settings, get_settings
 from app.routers.orders import get_pey_client
-from app.services import orders, payments
+from app.services import orders, payments, push_guard
 from app.services.pey import PeyClient, PeyError
 
 router = APIRouter()
@@ -30,18 +30,33 @@ def require_push_enabled(settings: Annotated[Settings, Depends(get_settings)]) -
 
 
 @router.post("/api/orders/{order_id}/push", dependencies=[Depends(require_push_enabled)])
-def send_push(order_id: str, body: PushRequest, settings: Annotated[Settings, Depends(get_settings)],
+def send_push(order_id: str, body: PushRequest, request: Request, settings: Annotated[Settings, Depends(get_settings)],
               pey: Annotated[PeyClient, Depends(get_pey_client)]):
     if not re.fullmatch(r"[0-9]{10}", body.phone):
         raise HTTPException(422, "El celular debe tener 10 dígitos, sin espacios ni lada")
     with orders.database(settings.database_path) as conn:
-        order = orders.find_order(conn, order_id)
-        if order.status != "pending":
-            raise HTTPException(409, "Sólo se puede pedir el pago de una orden pendiente")
+        order, status, reservation_id = push_guard.reserve(
+            conn, order_id, body.phone, push_guard.client_ip(request, settings.trusted_proxy_hops), settings)
+        if status is not None:
+            return status
+        # The reservation already counts. Hold a new write transaction until the
+        # provider transaction mapping exists, so an early webhook waits for it.
+        conn.execute("BEGIN IMMEDIATE")
         try:
-            result = pey.create_push(body.phone, order.amount_cents / 100, order.concept, order.id)
+            order = orders.find_order(conn, order_id)
+            push_guard.require_eligible(conn, order, push_guard.now().timestamp())
+        except HTTPException:
+            # Eligibility changed before sending: no provider call, no spent quota.
+            conn.execute("DELETE FROM push_reservations WHERE id = ?", (reservation_id,))
+            conn.commit()
+            raise
+        try:
+            result = pey.create_push(body.phone, order.amount_cents / 100, push_guard.CONCEPT, order.id)
         except PeyError:
+            push_guard.extend_live(conn, reservation_id)
+            conn.commit()  # An ambiguous failure still spends quota and exclusivity.
             raise HTTPException(502, "No pudimos enviar el cobro al celular") from None
+        push_guard.extend_live(conn, reservation_id)
         payments.record_push(conn, order.id, result.transaction_id, result.codi_id, body.phone)
         conn.commit()
     return {"sent": True, "transaction_id": result.transaction_id, "phone_last4": body.phone[-4:]}

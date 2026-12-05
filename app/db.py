@@ -76,6 +76,18 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             paid_at TEXT NOT NULL,
             demo_data INTEGER NOT NULL DEFAULT 0 CHECK (demo_data IN (0, 1))
         );
+        -- Attempts survive provider failures; resetting SQLite resets these quotas.
+        CREATE TABLE IF NOT EXISTS push_reservations (
+            id INTEGER PRIMARY KEY,
+            order_id TEXT NOT NULL, business_id TEXT NOT NULL,
+            phone_hash TEXT NOT NULL, phone_last4 TEXT NOT NULL,
+            ip_hash TEXT NOT NULL, created_at REAL NOT NULL, live_until REAL NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS push_phone_time ON push_reservations (phone_hash, created_at);
+        CREATE INDEX IF NOT EXISTS push_ip_time ON push_reservations (ip_hash, created_at);
+        CREATE INDEX IF NOT EXISTS push_business_time ON push_reservations (business_id, created_at);
+        CREATE INDEX IF NOT EXISTS push_order_live ON push_reservations (order_id, live_until);
+        CREATE INDEX IF NOT EXISTS push_time ON push_reservations (created_at);
         CREATE TABLE IF NOT EXISTS expenses (
             id TEXT PRIMARY KEY NOT NULL,
             business_id TEXT NOT NULL REFERENCES businesses(id),

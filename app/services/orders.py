@@ -12,7 +12,7 @@ from fastapi import HTTPException
 
 from app.db import connect, init_db
 from app.schemas import Business, Order, OrderCreate
-from app.services import payout_accounts
+from app.services import payout_accounts, push_guard
 from app.services.pey import FakePeyClient, PeyClient, PeyError
 
 
@@ -74,7 +74,7 @@ def create_order(conn, body: OrderCreate, key: str, pey: PeyClient) -> tuple[Ord
         raise HTTPException(503, payout_accounts.DIRECT_UNAVAILABLE)  # never a 500 for a saved pey account
     extra = {"bank_account_id": bank_account_id} if bank_account_id else {}
     try:
-        qr = pey.create_qr(body.amount_cents / 100, body.concept, order_id, 600, **extra)
+        qr = pey.create_qr(body.amount_cents / 100, push_guard.sanitize_concept(body.concept), order_id, 600, **extra)
     except PeyError:
         raise HTTPException(502, "No se pudo crear el cobro; revisa pey antes de reintentar") from None
     order = Order(
