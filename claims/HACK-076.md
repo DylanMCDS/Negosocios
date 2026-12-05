@@ -15,4 +15,4 @@ Task-Base: 02e28ebd9bc6d77f1227aacb824bd1031c81f00b
 Next: rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx.
 PR: -
 Evidence: -
-Thread-Read: 470
+Thread-Read: 472
