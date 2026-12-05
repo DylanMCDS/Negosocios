@@ -9,8 +9,8 @@ Priority: P0
 Paths: web/src/App.tsx, web/src/App.route.test.tsx, web/src/features/pagar/, web/src/features/puntos/, web/src/features/perfil/, web/src/features/cupones/
 Depends: HACK-005
 Verify: `npm --prefix web test -- --run src/features/pagar src/features/puntos src/App.route.test.tsx && ! rg -n 'ningún cargo|Recibe:|NFC' web/src/features/pagar web/src/App.tsx --glob '!*.test.tsx'`
-Lease-Until: 1796453523
-Updated: 1796450823
+Lease-Until: 1796453631
+Updated: 1796450931
 Task-Base: fe7be54a3d1b34a35e1ad8ca828362c3664fd01f
 Next: rojo de app_oculta_menu_en_pagar_perfil_y_puntos_con_token.
 PR: -
