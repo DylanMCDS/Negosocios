@@ -33,6 +33,8 @@ def init_db(conn: sqlite3.Connection) -> None:
         if key in _initialized:
             return
         _create_schema(conn)
+        from app.services.orders import migrate_public_refs
+        migrate_public_refs(conn)
         key = _schema_key(conn)
         if key is not None:
             _initialized.add(key)

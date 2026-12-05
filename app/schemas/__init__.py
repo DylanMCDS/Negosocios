@@ -27,6 +27,7 @@ class OrderCreate(Contract):
     currency: Literal["MXN"] = "MXN"
 
 class Order(OrderCreate):
+    public_ref: str | None = None
     id: Identifier
     status: OrderStatus = "pending"
     idempotency_key: Identifier
