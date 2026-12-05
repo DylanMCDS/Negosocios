@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/dividir/index.tsx, web/src/features/dividir/index.test.tsx
 Depends: HACK-083
 Verify: `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
-Lease-Until: 1796501722
-Updated: 1796487322
+Lease-Until: 1796501729
+Updated: 1796487329
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
 Next: Esperar review cruzada; resolver hallazgos dentro de Paths; gate merge con Auto-Merge.
 PR: https://github.com/DylanMCDS/Negosocios/pull/86
