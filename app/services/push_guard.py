@@ -30,7 +30,13 @@ def phone_hash(phone: str, secret: str) -> str:
 
 
 def client_ip(request: Request, trusted_proxy_hops: int) -> str:
-    """Render appends its peer: walk from the right, never trust the first entry."""
+    """Walk from the right past trusted proxies, ignoring client-supplied prefixes.
+
+    Render sends X-Forwarded-For: <client>, <Cloudflare edge>, <internal 10.x>;
+    request.client.host is another internal peer. Both proxy entries can rotate,
+    so production uses two trusted hops to select the client at forwarded[-3].
+    Missing or invalid client entries fall back to the connecting peer.
+    """
     peer = request.client.host if request.client else "unknown"
     if trusted_proxy_hops <= 0:
         return peer
