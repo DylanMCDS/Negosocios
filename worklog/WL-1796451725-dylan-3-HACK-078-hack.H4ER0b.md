@@ -19,3 +19,4 @@
 - 1796454101 | CLAIMED | dylan-3 | checkpoint; next: Crear PR, uak done y revisión cruzada | Harness: cursor | Model: gpt-6.1-sol
 - 1796454128 | REVIEW | dylan-3 | done; PR https://github.com/DylanMCDS/Negosocios/pull/78; evidence: RED_OK concurrencia assert10==1; RED_OK latencia; Verify exit0 (61 casos); suite app/tests exit0; ruff exit0; smoke --affected exit0; smoke PRODUCT_PASS; arquitectura GO; 18 conductas cubiertas, sin activar push · existing tests changed with a human's approval (dylan) · red at e32a3ec: E   AssertionError: assert {'sent': True...ast4': '5678'} == {'already_sen...nds_left': 30}; reviewer: - | Harness: cursor | Model: gpt-6.1-sol
 - 1796454275 | REVIEW | dylan-1 | review; approve; SHA b47f8b1c82db73270cd05cdbfe668d36393c6c5b; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796454307 | REVIEW | dylan-3 | heartbeat; lease until 1796468707 | Harness: cursor | Model: gpt-6.1-sol
