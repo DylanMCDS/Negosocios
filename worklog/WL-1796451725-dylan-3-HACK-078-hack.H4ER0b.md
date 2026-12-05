@@ -13,3 +13,4 @@
 - 1796451766 | CLAIMED | dylan-3 | heartbeat; lease until 1796454466 | Harness: cursor | Model: gpt-6.1-sol
 - 1796452049 | CLAIMED | dylan-3 | pending decision HACK-078-1796452049; option: Exclusividad del push por 360 s; IP solo cuenta reservas aceptadas; saneamiento QR se aplica al concepto enviado al proveedor; Why: TTL coincide con create_push; aceptación excluye 404/409/422 de cubos y conserva idempotencia del concepto interno | Harness: cursor | Model: gpt-6.1-sol
 - 1796452071 | CLAIMED | dylan-3 | checkpoint; next: Integrar origin/main HACK-075; smoke; revisión independiente y done | Harness: cursor | Model: gpt-6.1-sol
+- 1796452732 | CLAIMED | dylan-3 | heartbeat; lease until 1796455432 | Harness: cursor | Model: gpt-6.1-sol
