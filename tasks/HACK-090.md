@@ -9,17 +9,17 @@ Priority: P1
 Paths: web/src/features/dividir/index.tsx, web/src/features/dividir/index.test.tsx
 Depends: HACK-083
 Verify: `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
-Lease-Until: 1796489056
-Updated: 1796486356
+Lease-Until: 1796489287
+Updated: 1796486587
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: rojo del test de carga por public_ref en dividir.
+Next: Verify ampliado, smoke afectado y capturas con critic antes de PR.
 PR: -
 Evidence: -
 Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol)
-Events: 2
-Checkpoints: 0
+Events: 3
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1796486587
 Progress: 0 commit(s) since the claim · last: 8842c45a Merge pull request #85 from DylanMCDS/feat/hack-083 (65 seconds ago) · 0 uncommitted tracked file(s) · at 1796486356
 Progress-Head: 8842c45a/4294967295
 Progress-Changed: 1796486356

@@ -188,3 +188,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796482819 | HACK-083 | Referencias públicas para recovery; metadata interna solo en navegador creador, limitada20; no Dividir sin ID interno | Why: Proyección pública no debe sustituir ID numérico interno para split
 - 1796486144 | plan | dylan/dylan | tasks added: HACK-090 | Why: backlog without PR (Plan-Channel: claims)
 - 1796486227 | HACK-083 | Dylan separó Dividir en HACK-090; 083 no recibe más cambios | Why: Respetar alcance y aprobación exacta del SHA
+- 1796486587 | HACK-090 | Resolver public_ref desde owners locales; conservar ID interno solo para split. | Why: Cobrar navega con ID interno, pero GET orders exige referencia pública.
