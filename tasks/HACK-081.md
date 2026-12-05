@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 716d7531 Merge HACK-082 reviewed by dylan-2 (35 minutes ago) · 0 uncommitted tracked file(s) · at 1796471984
+Progress-Head: 716d7531/4294967295
+Progress-Changed: 1796471984
+Away: 1796471984
