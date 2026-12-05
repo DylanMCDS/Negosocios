@@ -306,3 +306,16 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Nota de Paths:** app/services/owner_auth.py es de HACK-100; check_creation_cap ya llama a client_ip, así que el arreglo va en push_guard.py.
 - **Next step:** rojo de signup_sixth_from_same_client_behind_rotating_proxy_is_429 con TestClient(client=(ip_distinta, ...)) y X-Forwarded-For fijo.
 
+## HACK-099 · El límite de altas (5/hora por IP) funciona detrás del proxy de Render
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 1 h
+- **Rubric / Spec:** C1 seguridad · E2E en vivo 2026-12-05 sobre 08b6cb7: 8 POST /api/businesses seguidos desde la misma IP respondieron 201, ningún 429 (tope app/config.py:22 = 5). Forma real de la cabecera en Render (Cloudflare delante, medido públicamente: github.com/arcjet/arcjet-js/issues/5411 y rohitpaulk.com/articles/render-rails-remote-ip): `X-Forwarded-For: <cliente>, <borde Cloudflare 172.70.x/104.x, cambia>, <proxy interno 10.x, cambia>`, y request.client.host es otra 10.x. Render no limpia lo que mande el cliente: lo antepone (`2.2.2.2, <cliente>, <cf>, <10.x>`). push_guard.client_ip (app/services/push_guard.py:32-44) con trusted_proxy_hops=1 toma forwarded[-2] = el borde de Cloudflare, que rota: por eso nunca llega al tope. Con trusted_proxy_hops=2 la semántica actual toma forwarded[-3] = el cliente, y lo antepuesto por el cliente se ignora.
+- **Depends on:** None
+- **Paths:** app/services/push_guard.py, app/config.py, Dockerfile, app/tests/test_client_ip_proxy.py, app/tests/test_push_guard.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** La semántica de client_ip NO cambia (forwarded[-1 - hops], fallback a request.client.host); los tests existentes de test_push_guard.py quedan como en main, sin editarse. Producción usa 2 saltos de confianza: `ENV TRUSTED_PROXY_HOPS=2` en el Dockerfile (antes del CMD); el default de app/config.py sigue en 1 para no romper tests ni local. No se confía en CF-Connecting-IP / True-Client-IP / X-Real-IP. El docstring de client_ip documenta la forma de la cabecera de Render y por qué son 2 saltos. Tests nuevos con la forma real (`cliente, 172.70.x rotando, 10.x rotando` y request.client.host rotando) y trusted_proxy_hops=2: seis altas del mismo cliente → la sexta es 429 con T429; otro cliente sigue pudiendo; una entrada falsa antepuesta por el cliente no cambia el contador; los límites de push por IP cuentan por el mismo cliente; un test lee el Dockerfile y exige TRUSTED_PROXY_HOPS=2.
+- **Tests:** render_shape_resolves_client_with_two_hops, render_shape_ignores_left_forged_entries, signup_sixth_from_same_client_behind_render_is_429, signup_other_client_still_allowed, push_ip_limit_counts_render_client, dockerfile_sets_two_trusted_hops
+- **Verify:** `uv run pytest -q --tb=short app/tests/test_client_ip_proxy.py app/tests/test_push_guard.py app/tests/test_owner_auth.py app/tests/test_push.py app/tests/test_businesses_multi.py`
+- **Next step:** revertir el cambio de semántica de client_ip y del helper de test_push_guard.py a como están en main; Dockerfile + tests nuevos.
