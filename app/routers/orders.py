@@ -50,13 +50,17 @@ def get_order(order_id: str, request: Request, settings: Annotated[Settings, Dep
     with orders.database(settings.database_path) as conn:
         order = orders.public_order(conn, order_id, request)
         business = orders.find_business(conn, order.business_id)
-        if order.public_ref is None or owner_auth.owner_status(conn, request, order.business_id)["is_owner"]:
-            return OrderDetail(order=order, business=business)
-        public = order.model_dump(include={"public_ref", "business_id", "amount_cents", "concept", "currency",
+        is_owner = order.public_ref is None or owner_auth.owner_status(conn, request, order.business_id)["is_owner"]
+        shown = order.model_copy(update={"status": "expired"}) if _is_stale(order.status, order.expires_at, now) else order
+        if is_owner:
+            return OrderDetail(order=shown, business=business)
+        public = shown.model_dump(include={"public_ref", "business_id", "amount_cents", "concept", "currency",
                                            "status", "qr_string", "created_at", "expires_at", "paid_at", "demo_data"})
-        if public["status"] == "pending" and public["expires_at"] is not None:
-            expires_at = public["expires_at"]
-            expires_at = expires_at if expires_at.tzinfo is not None else expires_at.replace(tzinfo=UTC)
-            if expires_at <= now:
-                public["status"] = "expired"
         return {"order": public | {"id": order.public_ref}, "business": business}
+
+
+def _is_stale(status, expires_at, now: datetime) -> bool:
+    if status != "pending" or expires_at is None:
+        return False
+    expires_at = expires_at if expires_at.tzinfo is not None else expires_at.replace(tzinfo=UTC)
+    return expires_at <= now
