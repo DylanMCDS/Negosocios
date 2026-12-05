@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/routers/orders.py, app/tests/test_public_expired.py
 Depends: None
 Verify: `uv run pytest -q --tb=short -x app/tests --deselect app/tests/test_owner_auth.py::test_rosa_allows_order_and_attach_but_not_point_changes`
-Lease-Until: 1796493427
-Updated: 1796490727
+Lease-Until: 1796493490
+Updated: 1796490790
 Task-Base: c23a3c97d82c7cc6a2cc22af797889b9c13096c8
 Next: rojo de test_public_order_pending_past_expiry_reports_expired sobreescribiendo `get_now` con `app.dependency_overrides`.
 PR: -

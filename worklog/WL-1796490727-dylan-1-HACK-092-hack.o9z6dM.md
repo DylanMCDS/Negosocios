@@ -10,3 +10,4 @@
 
 ## History
 - 1796490727 | CLAIMED | dylan-1 | claim; next: rojo de test_public_order_pending_past_expiry_reports_expired sobreescribiendo `get_now` con `app.dependency_overrides`. | Harness: unknown | Model: unknown
+- 1796490790 | CLAIMED | dylan-1 | heartbeat; lease until 1796493490 | Harness: claude-code | Model: claude-sonnet-5-5
