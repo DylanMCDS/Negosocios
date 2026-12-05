@@ -276,3 +276,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/test_orders.py app/tests/test_push_guard.py app/tests/test_push.py app/tests/test_points.py app/tests/test_points_custom.py app/tests/test_splits.py app/tests/test_reviews.py app/tests/test_schemas.py && npm --prefix web test -- --run src/features/pagar`
 - **Next step:** rojo de test_numeric_id_without_owner_is_404.
 
+## HACK-096 · El guion del jurado cobra $0.10 y el test viejo de rosa vuelve a verde
+
+- **Type:** bug
+- **Priority:** P0
+- **Estimate:** 15 min
+- **Rubric / Spec:** loop-app ATA-1 + C-0 · docs/DEMO.md:7,15 y docs/SUBMISSION.md:34 mandan cobrar $1.00, pero el servidor responde 422 sobre $0.15 (app/routers/orders.py:31-34): el guion falla en el primer paso. app/tests/test_owner_auth.py:178 manda el id interno de la orden; desde HACK-083 `public_order` solo lo acepta con cookie de dueño (app/services/orders.py:66-77) y el test está rojo en main (assert :180). La UI no está rota: la lista de pendientes ya entrega `public_ref` (app/services/points.py:66-68).
+- **Depends on:** None
+- **Paths:** docs/DEMO.md, docs/SUBMISSION.md, app/tests/test_owner_auth.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** docs/DEMO.md:7,15 y docs/SUBMISSION.md:34: el importe de prueba pasa de $1.00 a $0.10 y se menciona que el tope de la demo es $0.15. Se conservan los $1.00 que son evidencia histórica (docs/SUBMISSION.md:13, docs/DEMO.md:28)., test_owner_auth.py:178 pasa a `order_id = order(client, "rosa", "k2").json()["public_ref"]` (pre-autorizado por Dylan con `uak allow HACK-096 --tests`); ninguna otra línea del test cambia; test_rosa_allows_order_and_attach_but_not_point_changes (existente) debe pasar vía Verify.
+- **Tests:** -
+- **Verify:** `uv run pytest -q --tb=short -x app/tests/test_owner_auth.py && ! grep -n 'cobro de \$1.00\|Teclear \$1.00\|por ejemplo \$1.00' docs/DEMO.md docs/SUBMISSION.md`
+- **Next step:** cambiar la línea 178 y los tres textos de docs.
+- **Corte:** si el allow no llega, se entrega solo la parte de docs.
+

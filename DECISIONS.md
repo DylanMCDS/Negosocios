@@ -217,3 +217,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796491026 | HACK-093 | Reutilizar ownerErrorText y conservar payment choose y cupón | Why: Corrección mínima dentro de Paths y contratos existentes
 - 1796491095 | HACK-094 | Cambio únicamente de today al huso CDMX | Why: Evitar gastos fechados mañana entre 18:00 y 23:59 CDMX
 - 1796491178 | HACK-093 | Reutilizar ownerErrorText y mantener contratos y casos de pago | Why: Cambio quirúrgico con rojo y evidencia local
+- 1796491416 | plan --amend | dylan/dylan | amended: HACK-096 | Why: scope or criteria fixed before review
