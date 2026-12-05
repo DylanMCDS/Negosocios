@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { ArrowLeft, CheckCircle, Clock, QrCode, ShieldCheck } from "@phosphor-icons/react";
-import { Button, Chip, PageHeader, Stat, Surface, SkeletonList } from "../../lib/ui";
+import { Button, Chip, DataBadge, PageHeader, Stat, Surface, SkeletonList } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
 import { api } from "../../lib/api";
 import type { Business, PublicOrder, Payment } from "../../lib/types";
@@ -121,6 +121,7 @@ function PagarScreen() {
           lead={`Este cobro ya venció y no se puede pagar. Pide otro cobro al negocio. Si ya aprobaste el pago en tu banco, enséñale este código al negocio: ${proof}. Si no aprobaste nada, no se te cobró nada.`}
         />
         <Surface className="flex flex-col gap-6">
+          {order.demo_data && <DataBadge />}
           <Chip tone="warn">
             <Clock size={20} className="mr-2" aria-hidden="true" />
             Vencido
@@ -145,6 +146,7 @@ function PagarScreen() {
           lead={`Listo, tu pago llegó. ${proof}. No tienes que hacer nada más. Guarda esta pantalla. Si ves otra solicitud igual en tu banco, recházala. ¿Pagaste dos veces? Enséñale este código al negocio.`}
         />
         <Surface className="flex flex-col gap-6">
+          {order.demo_data && <DataBadge />}
           <div>
             <p className="text-[length:var(--text-s)] text-ink-2">Pagaste a</p>
             <p className="font-display text-[length:var(--text-xl)] leading-tight">{business.name}</p>
@@ -172,6 +174,7 @@ function PagarScreen() {
       <PageHeader title="Confirma tu pago" lead="Revisa a quién pagas y cuánto. Escanea el QR con tu app bancaria." />
       <div className="grid gap-6 md:grid-cols-2">
         <Surface className="flex flex-col gap-6">
+          {order.demo_data && <DataBadge />}
           <div>
             <p className="text-[length:var(--text-s)] text-ink-2">Pagas a</p>
             <p className="font-display text-[length:var(--text-xl)] leading-tight">{business.name}</p>
