@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short app/tests/test_owner_expired.py app/tests/t
 Lease-Until: 1796511030
 Updated: 1796496630
 Task-Base: 08b6cb7be1434e8e782b644ea8876486378e2b3e
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/96; run .uak/bin/smoke
+Next: Humano: Edits a file outside Paths: app/tests/test_public_expired.py (Paths of HACK-092). Revert that file on the branch (git checkout origin/main -- app/tests/test_public_expired.py), or the human merges the PR
 PR: https://github.com/DylanMCDS/Negosocios/pull/96
 Evidence: -
 Thread-Read: 627

@@ -1,5 +1,5 @@
 ID: HACK-098
-State: MERGING
+State: HUMAN
 Owner: dylan-1
-Queued: 1796496858
-Reason: Waiting for queue
+Updated: 1796496864
+Reason: Edits a file outside Paths: app/tests/test_public_expired.py (Paths of HACK-092). Revert that file on the branch (git checkout origin/main -- app/tests/test_public_expired.py), or the human merges the PR
