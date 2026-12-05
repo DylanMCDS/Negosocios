@@ -14,3 +14,4 @@
 - 1796473721 | CLAIMED | dylan-3 | pending decision HACK-083-1796473721; option: Migración en init_db y control uniforme en rutas split/settlement; Why: Acceptance exige backfill antiguo y compatibilidad NULL; esas rutas también reciben ID y están fuera de Paths | Harness: cursor | Model: gpt-6.1-sol
 - 1796473932 | CLAIMED | dylan-3 | checkpoint; next: Esperar autorización de Paths mientras se verifica frontend y contratos | Harness: cursor | Model: gpt-6.1-sol
 - 1796474044 | CLAIMED | dylan-3 | checkpoint; next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge | Harness: cursor | Model: gpt-6.1-sol
+- 1796474115 | CLAIMED | dylan-3 | heartbeat; lease until 1796476815 | Harness: cursor | Model: gpt-6.1-sol
