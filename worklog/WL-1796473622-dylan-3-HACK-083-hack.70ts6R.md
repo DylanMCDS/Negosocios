@@ -22,3 +22,4 @@
 - 1796476140 | CLAIMED | dylan-3 | Dylan autoriza app/db.py; migración conectada, split/settlement intactos | Harness: cursor | Model: gpt-6.1-sol
 - 1796476231 | CLAIMED | dylan-3 | pending decision HACK-083-1796476231; option: Corregir prueba nueva test_public_ref.py:71 a igualdad existente/desconocido por endpoint conservando 404; Why: Dylan excluye cambios split/settlement; prueba exige texto global innecesario, HACK-081 ya devuelve mensaje uniforme por ruta. Reproducción enviada en #524. | Harness: cursor | Model: gpt-6.1-sol
 - 1796479131 | CLAIMED | dylan-3 | Dylan autoriza ajuste #524; retomo Verify y smoke | Harness: cursor | Model: gpt-6.1-sol
+- 1796479138 | CLAIMED | dylan-3 | heartbeat; lease until 1796481838 | Harness: cursor | Model: gpt-6.1-sol
