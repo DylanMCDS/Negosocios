@@ -6,7 +6,7 @@
 - Why: Respetar alcance y aprobación exacta del SHA
 - Failing: MERGE_HUMAN Smoke red or product unverified; integrate: app/db.py is not on main as task branch
 - Commands: uak merge HACK-083 exit3; uak integrate HACK-083 exit3; msgs human539 y respuesta con fallo; uak wait integrated
-- Next: Esperar merge humano PR85 y ejecutar uak integrate HACK-083; tras INTEGRATED responder LISTO HACK-083 y detenerse
+- Next: Integrated in main: 8842c45a8e1ca4b6e895c780c6a12a510d322240 (recorded by dylan)
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -38,3 +38,4 @@
 - 1796486170 | REVIEW | dylan-3 | heartbeat; lease until 1796500570 | Harness: cursor | Model: gpt-6.1-sol
 - 1796486177 | REVIEW | dylan-3 | merge rechazado; Smoke red or product unverified | Harness: cursor | Model: gpt-6.1-sol
 - 1796486227 | REVIEW | dylan-3 | checkpoint; next: Esperar merge humano PR85 y ejecutar uak integrate HACK-083; tras INTEGRATED responder LISTO HACK-083 y detenerse | Harness: cursor | Model: gpt-6.1-sol
+- 1796486296 | INTEGRATED | dylan | integrate; recorded by dylan; PR https://github.com/DylanMCDS/Negosocios/pull/85; merged 8842c45a8e1ca4b6e895c780c6a12a510d322240; proof ancestry | Harness: cursor | Model: gpt-6.1-sol
