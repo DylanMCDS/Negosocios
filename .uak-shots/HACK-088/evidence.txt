@@ -1,0 +1,14 @@
+UI code SHA: bd32ed76
+Browser fixtures: synthetic test data, not live payment evidence.
+Fixture: business test-owner, folio-prueba-088, sale 1234 cents, no TEAM_WHATSAPP link.
+Playwright Chromium, reduced_motion=reduce, 1280x720 and 390x844.
+Cierre and Cobrar: exact notice, folio visible, WhatsApp absent, no horizontal overflow.
+Error: HTTP 503 displays notice and retry; retry loads the duplicate notice.
+Loading: pending reconciliation response displays Revisando pagos adicionales…
+Verify: uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre
+Verify exit 0; frontend 93 tests.
+npm --prefix web run build: exit 0.
+bash .uak/bin/design-lint --changed: DESIGN_LINT_PASS.
+bash .uak/bin/smoke --affected: exit 0; lightweight kit says PRODUCT_UNVERIFIED.
+bash .uak/bin/smoke: exit 0; PRODUCT_PASS current adapter.
+No changes to payments.py, deployment or payment provider configuration.

@@ -7,8 +7,17 @@ from app.config import Settings, get_settings
 from app.schemas import Closing
 from app.services import expenses as svc
 from app.services import owner_auth
+from app.services import reconciliation
+from app.services.orders import database
 
 router = APIRouter()
+
+
+@router.get("/api/closing/reconciliation")
+def reconciliation_notices(business_id: str, request: Request,
+                           settings: Annotated[Settings, Depends(get_settings)]) -> dict:
+    with database(settings.database_path) as conn:
+        return {"items": reconciliation.notices(conn, request, business_id)}
 
 
 @router.get("/api/closing/today", response_model=Closing)

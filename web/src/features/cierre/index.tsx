@@ -8,6 +8,7 @@ import { mxn } from "../../lib/ui/locked/demoDay";
 import { getBusinessId } from "../negocio/businessId";
 import ExpenseForm from "./ExpenseForm";
 import Recomendaciones from "./Recomendaciones";
+import Overpayment from "./Overpayment";
 
 const DEMO_BUSINESS_ID = "rosa"; // negocio de la jornada de ejemplo cuando aún no hay alta en este navegador
 
@@ -39,6 +40,7 @@ export default function Cierre() {
   return (
     <>
       <PageHeader title="Cierre del día" lead="Cobros con CoDi y gastos de hoy" action={demo ? <DataBadge /> : undefined} />
+      {closing && <Overpayment businessId={businessId} />}
       <PageLayout
         aside={
           <details className="rounded-xl border border-hairline">
