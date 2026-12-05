@@ -25,6 +25,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1012,3 +1013,28 @@
 1796474121	msg	-	0	-	2697	dylan-3	codex
 1796474122	hook-inbox	-	0	-	1105	dylan-3	cursor
 1796475714	wait	HACK-083	4	-	1822780	dylan-3	codex
+1796475716	board	-	0	-	1438	-	cursor
+1796475717	hook-inbox	-	0	-	1356	dylan-3	cursor
+1796475717	hook-pr-sync	HACK-083	0	-	2129	dylan-3	cursor
+1796475717	digest	-	0	-	1522	dylan	cursor
+1796475718	inbox	-	0	-	1056	dylan	cursor
+1796475720	inbox	-	0	-	1065	dylan	cursor
+1796475722	hook-heartbeat	HACK-083	0	-	7200	dylan-3	cursor
+1796475723	hook-status	-	0	-	1322	dylan-3	cursor
+1796475724	hook-status	-	0	-	7476	dylan-3	cursor
+1796475726	status	HACK-083	0	-	664	dylan	cursor
+1796475746	log	HACK-083	0	-	1578038	dylan-3	codex
+1796475747	next	-	0	-	1424	dylan-3	codex
+1796475774	plan	HACK-083	0	-	1236	dylan	cursor
+1796475777	plan	-	0	-	2967	dylan	cursor
+1796475780	decision	HACK-083	0	-	2996	dylan	cursor
+1796475781	log	HACK-083	3	not-owner	1101	dylan	cursor
+1796475782	status	HACK-083	0	-	1298	dylan	cursor
+1796476036	hook-inbox	-	0	-	1123	dylan-3	cursor
+1796476036	hook-pr-sync	HACK-083	0	-	1766	dylan-3	cursor
+1796476037	hook-status	-	0	-	1253	dylan-3	cursor
+1796476127	msg	-	0	-	2940	dylan-3	codex
+1796476143	log	HACK-083	0	-	2907	dylan-3	codex
+1796476143	hook-inbox	-	0	-	1333	dylan-3	cursor
+1796476166	hook-inbox	-	0	-	1119	dylan-3	cursor
+1796476204	inbox	-	0	-	3932	dylan-3	codex
