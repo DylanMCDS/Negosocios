@@ -167,3 +167,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796453746 | deadline decision/HACK-084-1796451851/1796452751 | REVERSIBLE_AND_LOG | Option: Use the existing demo_endpoints_enabled setting to return 404 before either demo mutation; Why: The flag already defaults to false; both routes omit its check; no money, accounts, publishing or scope expansion.
 - 1796454101 | HACK-078 | Revalidar orden tras segundo lock; extender live_until tras respuesta y fallo ambiguo; reloj después del lock | Why: Regresiones deterministas confirmaron latencia e invalidación entre transacciones
 - 1796462805 | HACK-079 | find_business excluye owner_key_hash (orders.py de HACK-006 ya integrada) | Why: SELECT * filtraba el hash al modelo Business
+- 1796466975 | HACK-086 | Usar points_db e INSERT OR IGNORE en una transacción, sin disco persistente | Why: Reusar esquema de puntos; preservar negocio y puntos existentes
