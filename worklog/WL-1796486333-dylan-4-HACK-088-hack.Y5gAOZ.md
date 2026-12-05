@@ -29,3 +29,4 @@
 - 1796489953 | REVIEW | dylan-2 | review; approve; SHA fcf67c05f85bd1647b3276161e31cbc7a43280ab; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796490040 | REVIEW | dylan-4 | merge rechazado; New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: cursor | Model: gpt-6.1-sol
 - 1796490098 | REVIEW | dylan-4 | checkpoint; next: Esperar merge humano PR87; uak integrate HACK-088 y finalizar LISTO HACK-088 | Harness: cursor | Model: gpt-6.1-sol
+- 1796490225 | REVIEW | dylan-4 | heartbeat; lease until 1796504625 | Harness: cursor | Model: gpt-6.1-sol
