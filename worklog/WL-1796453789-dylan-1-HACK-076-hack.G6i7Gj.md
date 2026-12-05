@@ -10,3 +10,4 @@
 
 ## History
 - 1796453789 | CLAIMED | dylan-1 | claim; next: rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx. | Harness: unknown | Model: unknown
+- 1796453820 | CLAIMED | dylan-1 | heartbeat; lease until 1796456520 | Harness: claude-code | Model: claude-sonnet-5-5
