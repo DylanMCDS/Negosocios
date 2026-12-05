@@ -15,4 +15,4 @@ Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
 Next: Al autorizar Paths conectar init_db a migrate_public_refs, proteger split/settlement, correr Verify y smoke, commit push done review merge
 PR: -
 Evidence: -
-Thread-Read: 517
+Thread-Read: 522
