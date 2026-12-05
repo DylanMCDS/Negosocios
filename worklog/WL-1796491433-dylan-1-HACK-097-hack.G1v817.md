@@ -12,3 +12,4 @@
 - 1796491433 | CLAIMED | dylan-1 | claim; next: esperar a que HACK-088 esté INTEGRATED; rojo de cobro_vencido_dice_que_vencio con `GET /api/orders/<ref>` devolviendo `status: "expired"`. | Harness: unknown | Model: unknown
 - 1796491458 | CLAIMED | dylan-1 | heartbeat; lease until 1796494158 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796491576 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); cobro_vencido_dice_que_vencio y fallo_al_crear_conserva_texto_actual verdes; capturas 390/1280 en .uak-shots/HACK-097; design-critic SHIP · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796492045 | REVIEW | dylan-3 | review; reject; SHA 43026f912cd1e17e737475d2ebd821bcd57b77d9; reviewer dylan-3 | Harness: cursor | Model: gpt-6.1-sol
