@@ -1,0 +1,10 @@
+VERDICT: SHIP bd32ed7
+Scores (0–2): recipe 2; same product 2; hierarchy 1; surfaces 2; shell 1 (historical/out of scope); content 1; states 2; craft 1; landing 1 (unchanged); signature 1; numbers 2; references 1.
+P1: none within HACK-088 scope; required duplicate-payment hero now measures approximately 1216×320px, 42.2% of desktop frame, fully above fold; mobile copy remains readable.
+Scope: task-specific hero is Tu cliente pagó dos veces; historical shell and unchanged landing are excluded from requested changes.
+States: loading and error/retry are distinct and consistent; exact notice and public folio fit both widths; no WhatsApp action when unconfigured.
+Evidence: current SHA, design-lint --changed PASS and required PNG existence verified; final reduced-motion Playwright evidence reviewed, not rerun after server stop.
+References: notice adds four text rows (acceptable required detail); 32px desktop heading is smaller than money display (acceptable hierarchy); expanded desktop spacing delays dashboard controls (minor cost of required hero prominence).
+Numbers: fixture 1234 cents = $12.34; sales 1234 minus expenses 0 = profit 1234; evidence.txt labels synthetic fixtures and excludes live payment claims.
+Images read: .uak-shots/HACK-088/{1280,390,cobrar-1280,cobrar-390,error-1280,error-390,loading-1280,loading-390}.png; web/public/design-lock/screens/{inicio,cobrar,cobrar-pagado,cierre,pagar}-{1280,390}.png; refs absent.
+Sources read: web/DESIGN.md; IDEA.md §4; landing-story/SKILL.md §6; .uak/PROJECT.md; .uak/modes/sprint.md; .claude/agents/design-critic.md; web/src/features/cierre/{Overpayment.tsx,overpayment.test.tsx}; app/services/reconciliation.py; /tmp/hack088_browser.py; .uak-shots/HACK-088/evidence.txt.
