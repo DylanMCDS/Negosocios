@@ -206,3 +206,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796488551 | HACK-088 | Corregir único P1 restante aumentando superficie y título en escritorio | Why: Hero alcanza umbral visual sin ampliar alcance
 - 1796488644 | HACK-091 | merged by dylan over the reject of dylan-3 | Why: El reject fue solo por Paths (docs/propuestas fuera de los registrados); el revisor confirmó contenido y Verify. Dylan hizo el merge de los documentos aprobados.
 - 1796488671 | HACK-088 | Auto-Merge por uak después de aprobación cruzada; si scope de shots bloquea, avisar human | Why: Cumplir gates del kit y autorización explícita del humano
+- 1796488678 | HACK-091 | integrate con --reason: el reject fue solo por Paths | Why: followup heredó los Paths de HACK-074, que se integró sin los docs
