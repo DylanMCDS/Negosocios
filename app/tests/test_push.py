@@ -59,7 +59,7 @@ def test_sends_push_with_phone_and_amount(api):
     client, conn, fake = api
     r = push(client)
     assert r.status_code == 200 and r.json()["sent"] is True
-    assert fake.pushes == [{"phone": "5512345678", "amount": 10.5, "concept": "Tacos", "numRef": "1234", "expiration": 360}]
+    assert fake.pushes == [{"phone": "5512345678", "amount": 10.5, "concept": "Negosocios · Pago", "numRef": "1234", "expiration": 360}]
     assert "5512345678" not in json.dumps(r.json())  # the full phone number is never echoed back
     # The real adapter follows docs.pey.mx create-push-notification: POST /codi/pn, 10-digit phoneNumber, 2-decimal amount.
     seen = []
