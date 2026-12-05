@@ -82,7 +82,7 @@ def test_public_order_paid_after_expiry_stays_paid(api):
     assert public()["status"] == "paid"
 
 
-def test_owner_view_of_expired_pending_order_unchanged(api):
+def test_owner_view_of_expired_pending_order_is_expired(api):
     client, order, setup, _, _ = api
     setup("2026-01-01T11:00:00+00:00")
-    assert client.get(f"/api/orders/{order['public_ref']}").json()["order"]["status"] == "pending"
+    assert client.get(f"/api/orders/{order['public_ref']}").json()["order"]["status"] == "expired"
