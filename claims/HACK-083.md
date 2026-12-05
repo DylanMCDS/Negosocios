@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/t
 Lease-Until: 1796500570
 Updated: 1796486170
 Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/85; run .uak/bin/smoke
+Next: Humano: Smoke red or product unverified
 PR: https://github.com/DylanMCDS/Negosocios/pull/85
 Evidence: -
 Thread-Read: 532

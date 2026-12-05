@@ -12,11 +12,11 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_public_ref.py app/tests/t
 Lease-Until: 1796500570
 Updated: 1796486170
 Task-Base: fe8a7921e04796fdcb4e82fb3b03d648cbb9b56d
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/85; run .uak/bin/smoke
+Next: Humano: Smoke red or product unverified
 PR: https://github.com/DylanMCDS/Negosocios/pull/85
 Evidence: d24f6cdd push PR85; q pytest Verify exit0 (96 backend); Verify completo exit0 (pytest+16 Pagar); 77 tests Cobrar/Pagar exit0; build exit0; smoke producto BOOT_PASS200/PRODUCT_PASS; smoke affected exit0; design-lint PASS; browser recovery RED antes y RECOVERY_PASS después; SHIP d24f6cd actual. · red at fe8a792: E   assert 200 == 404
-Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol); reviewer dylan-2 (claude-sonnet-5-5) reject; reviewer dylan-2 (claude-sonnet-5-5) approve
-Events: 27
+Participants: author dylan-3 (unknown); author dylan-3 (gpt-6.1-sol); reviewer dylan-2 (claude-sonnet-5-5) reject; reviewer dylan-2 (claude-sonnet-5-5) approve; merged-by dylan-3 (gpt-6.1-sol)
+Events: 28
 Checkpoints: 6
 Sessions: 3
 Last-Checkpoint: 1796482819

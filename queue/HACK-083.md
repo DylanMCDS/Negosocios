@@ -1,5 +1,5 @@
 ID: HACK-083
-State: MERGING
+State: HUMAN
 Owner: dylan-3
-Queued: 1796486168
-Reason: Waiting for queue
+Updated: 1796486177
+Reason: Smoke red or product unverified
