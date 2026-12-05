@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/negocio/index.tsx, web/src/features/negocio/limite.test.tsx, .uak-shots/HACK-095/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/negocio`
-Lease-Until: 1796506577
-Updated: 1796492177
+Lease-Until: 1796506590
+Updated: 1796492190
 Task-Base: 3bfab4cc3a6a1f9970a94f0eeadf64b422ff8c1f
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/95; run .uak/bin/smoke
+Next: Esperar approve por claims; atender reviews que ofrezca next; después uak merge HACK-095
 PR: https://github.com/DylanMCDS/Negosocios/pull/95
 Evidence: -
 Thread-Read: 0
