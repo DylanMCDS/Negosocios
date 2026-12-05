@@ -1,6 +1,6 @@
 # HACK-075
 ID: HACK-075
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-075
 Worktree: /home/box/projects/Negosocios-main-wt/hack-075
@@ -9,10 +9,10 @@ Priority: P0
 Paths: app/schemas/__init__.py, app/services/pey.py, app/main.py, render.yaml, app/routers/orders.py, app/tests/test_max_charge.py, app/tests/test_health.py
 Depends: HACK-074
 Verify: `uv run pytest -q --tb=short -x app/tests/test_max_charge.py app/tests/test_pey_amounts.py app/tests/test_orders.py app/tests/test_pey.py app/tests/test_health.py`
-Lease-Until: 1796454470
-Updated: 1796451770
+Lease-Until: 1796466274
+Updated: 1796451874
 Task-Base: 173fbf036310e62b6973c9725fae8b9d8fe61899
-Next: rojo de test_order_above_cap_returns_422 con setenv MAX_CHARGE_CENTS=15 y amount_cents=16.
-PR: -
+Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/76; run .uak/bin/smoke
+PR: https://github.com/DylanMCDS/Negosocios/pull/76
 Evidence: -
 Thread-Read: 457
