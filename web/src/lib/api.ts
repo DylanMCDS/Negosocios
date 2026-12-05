@@ -6,7 +6,8 @@ export class ApiError extends Error {
   status: number;
   detail: string | null;
   constructor(status: number, detail: string | null, statusText = "") {
-    super(`${status} ${statusText}`.trim());
+    // A 422 carries the server's own sentence (the demo charge cap): that text is the message, not "422 Unprocessable".
+    super(status === 422 && detail ? detail : `${status} ${statusText}`.trim());
     this.status = status;
     this.detail = detail;
   }
