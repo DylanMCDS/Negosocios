@@ -13,3 +13,4 @@
 - 1796468098 | CLAIMED | dylan-1 | heartbeat; lease until 1796470798 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796468147 | CLAIMED | dylan-1 | checkpoint; next: uak done | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796468161 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/83; evidence: uv run pytest -q --tb=short -x app/tests/test_payout_mode.py app/tests/test_payout_accounts.py exit 0; full app/tests exit 0; mode=pey→422 con flag falso, simulated intacto, docs/PEY.md actualizado · red at 053a6d1: E   assert 200 == 422; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796469828 | REVIEW | dylan-1 | heartbeat; lease until 1796484228 | Harness: claude-code | Model: claude-sonnet-5-5

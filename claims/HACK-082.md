@@ -9,8 +9,8 @@ Priority: P0
 Paths: app/routers/payout_accounts.py, docs/PEY.md, app/tests/test_payout_mode.py
 Depends: HACK-080
 Verify: `uv run pytest -q --tb=short -x app/tests/test_payout_mode.py app/tests/test_payout_accounts.py`
-Lease-Until: 1796482561
-Updated: 1796468161
+Lease-Until: 1796484228
+Updated: 1796469828
 Task-Base: 053a6d1d13175fc3e3200ae7d5866a9c018d090f
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/83; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/83
