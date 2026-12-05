@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
 from app.config import Settings, get_settings
 from app.schemas import Business, Contract, Order, OrderCreate
-from app.services import orders
+from app.services import orders, owner_auth
 from app.services.pey import HttpPeyClient, PeyClient
 
 router = APIRouter()
@@ -23,7 +23,7 @@ class OrderDetail(Contract):
 
 @router.post("/api/orders", status_code=201, response_model=Order)
 def create_order(
-    body: OrderCreate, response: Response,
+    body: OrderCreate, request: Request, response: Response,
     idempotency_key: Annotated[str, Header(min_length=1)],
     settings: Annotated[Settings, Depends(get_settings)],
     pey: Annotated[PeyClient, Depends(get_pey_client)],
@@ -33,6 +33,7 @@ def create_order(
         raise HTTPException(422, f"En esta demo solo se puede cobrar hasta {dollars}. "
                                  f"Pon un monto de {dollars} o menos.")
     with orders.database(settings.database_path) as conn:
+        owner_auth.require_owner(conn, request, body.business_id, demo_open=True)
         order, created = orders.create_order(conn, body, idempotency_key, pey)
     response.status_code = 201 if created else 200
     return order

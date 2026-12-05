@@ -36,7 +36,7 @@ def find_business(conn, business_id: str) -> Business:
     row = conn.execute("SELECT * FROM businesses WHERE id = ?", (business_id,)).fetchone()
     if row is None:
         raise HTTPException(404, "Negocio no encontrado")
-    return Business.model_validate(dict(row))
+    return Business.model_validate({k: row[k] for k in row.keys() if k != "owner_key_hash"})  # never expose the hash
 
 
 def find_order(conn, order_id: str) -> Order:

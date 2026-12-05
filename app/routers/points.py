@@ -3,11 +3,11 @@ from pathlib import Path
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse
 
 from app.config import Settings, get_settings
-from app.services import points
+from app.services import owner_auth, points
 from app.services.points import PointCreate, PointOrder
 
 router = APIRouter()
@@ -19,8 +19,9 @@ def get_now():
 
 
 @router.post("/api/points", status_code=201)
-def create_point(body: PointCreate, settings: Annotated[Settings, Depends(get_settings)],
+def create_point(body: PointCreate, request: Request, settings: Annotated[Settings, Depends(get_settings)],
                  now: Annotated[datetime, Depends(get_now)]):
+    owner_auth.guard(settings.database_path, request, body.business_id)
     return points.create_point(settings.database_path, body, now)
 
 
@@ -37,14 +38,16 @@ def pending_orders(business_id: Annotated[str, Query(min_length=1)],
 
 
 @router.post("/api/points/{point_id}/orders")
-def attach_order(point_id: str, body: PointOrder, settings: Annotated[Settings, Depends(get_settings)],
-                 now: Annotated[datetime, Depends(get_now)]):
+def attach_order(point_id: str, body: PointOrder, request: Request,
+                 settings: Annotated[Settings, Depends(get_settings)], now: Annotated[datetime, Depends(get_now)]):
+    owner_auth.guard_point(settings.database_path, request, point_id, demo_open=True)
     return points.link_order(settings.database_path, point_id, body.order_id, now)
 
 
 @router.delete("/api/points/{point_id}")
-def revoke_point(point_id: str, settings: Annotated[Settings, Depends(get_settings)],
+def revoke_point(point_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)],
                  now: Annotated[datetime, Depends(get_now)]):
+    owner_auth.guard_point(settings.database_path, request, point_id)
     return points.revoke_point(settings.database_path, point_id, now)
 
 
