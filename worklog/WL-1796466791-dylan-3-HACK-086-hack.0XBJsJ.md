@@ -21,3 +21,4 @@
 - 1796468489 | CLAIMED | dylan-3 | heartbeat; lease until 1796471189 | Harness: cursor | Model: gpt-6.1-sol
 - 1796468524 | CLAIMED | dylan-3 | pending decision HACK-086-1796468524; option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión; Why: Dylan autorizó test change y continuar Verify/push/done/review; nombre no altera IDs públicos ni siembra y no se edita test de nombre | Harness: cursor | Model: gpt-6.1-sol
 - 1796469822 | CLAIMED | scheduler | deadline decision HACK-086-1796468524; option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión; Why: Dylan autorizó test change y continuar Verify/push/done/review; nombre no altera IDs públicos ni siembra y no se edita test de nombre
+- 1796470001 | CLAIMED | dylan-3 | heartbeat; lease until 1796472701 | Harness: cursor | Model: gpt-6.1-sol

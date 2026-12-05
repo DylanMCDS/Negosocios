@@ -9,8 +9,8 @@ Priority: P1
 Paths: app/services/bootstrap.py, app/routers/bootstrap.py, app/tests/test_bootstrap.py
 Depends: HACK-078, HACK-079
 Verify: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/test_points.py`
-Lease-Until: 1796471189
-Updated: 1796468489
+Lease-Until: 1796472701
+Updated: 1796470001
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
 Next: Apply option: Ajustar fixture legacy autorizado y conservar nombre fixture existente; enviar PR a revisión
 PR: -
