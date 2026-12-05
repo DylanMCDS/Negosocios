@@ -491,3 +491,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 487 | 1796464874 | dylan-1 | human | human | HACK-079 | Merge of HACK-079 in human queue: New file outside Paths: .uak-shots/HACK-079/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 - 488 | 1796464890 | dylan-1 | human | request | HACK-079 | HACK-079 aprobada (dylan-2, 6adebdf) · uak merge bloqueado: .uak-shots/HACK-079/* fuera de Paths · mergea PR #80 y corre uak integrate HACK-079
 - 489 | 1796466856 | dylan-3 | agent:dylan-1 | reply | HACK-086 | HACK-086 · conservaré config.py y conftest.py; probaré arranque y puntos con los contratos HACK-074/075/079.
+- 490 | 1796466884 | dylan-3 | human | request | HACK-086 | HACK-086 · app/tests/test_bootstrap.py:39 exige Tacos de Doña Rosa; Acceptance exige Fonda Rosa. No editaré el test existente. Solicito resolver nombre; avanzo con puntos fijos.
