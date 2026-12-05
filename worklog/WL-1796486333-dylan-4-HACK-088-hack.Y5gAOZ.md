@@ -1,12 +1,12 @@
 # worklog/WL-1796486333-dylan-4-HACK-088-hack.Y5gAOZ.md · HACK-088
 
 ## Live summary
-- Done: 332a2a6e; Verify 93 UI tests y backend verdes; build y smoke producto verdes; ocho capturas finales con retry probado
-- Decision: Hero del criterio; shell heredado fuera de scope; estados carga/error/retry agregados
-- Why: Cumplir aceptación sin modificar archivos ajenos
-- Failing: Pendiente segundo veredicto critic; sin fallos de código
-- Commands: q Verify+build exit0; smoke PRODUCT_PASS; design-lint PASS; Playwright BROWSER_PASS
-- Next: Esperar critic; git add -f shots, commit push, uak done HACK-088 --pr https://github.com/DylanMCDS/Negosocios/pull/87; uak wait approve; uak merge
+- Done: bd32ed76 subido; hero escritorio 320px; Verify+build verdes y capturas finales BROWSER_PASS
+- Decision: Corregir único P1 restante aumentando superficie y título en escritorio
+- Why: Hero alcanza umbral visual sin ampliar alcance
+- Failing: Pendiente recriticar único ajuste visual
+- Commands: q Verify+build exit0; Playwright BROWSER_PASS; design-lint y smoke en salida actual
+- Next: Critic SHIP, commitear artefactos, uak done PR87 y review por claims
 
 ## History
 - 1796486333 | CLAIMED | dylan-4 | claim; next: rojo de test_no_default_whatsapp_number. | Harness: unknown | Model: unknown
@@ -23,3 +23,4 @@
 - 1796488224 | CLAIMED | dylan-4 | heartbeat; lease until 1796490924 | Harness: cursor | Model: gpt-6.1-sol
 - 1796488349 | CLAIMED | scheduler | deadline decision HACK-088-1796487396; option: Priorizar tarjeta de pago duplicado como hero según aceptación; conservar navegación compartida fuera de Paths; Why: Critic pide hero QR/utilidad y cambiar shell; contradice hero explícito del criterio y reserva de archivos. Agregar estados de consulta sí está dentro del alcance.
 - 1796488436 | CLAIMED | dylan-4 | checkpoint; next: Esperar critic; git add -f shots, commit push, uak done HACK-088 --pr https://github.com/DylanMCDS/Negosocios/pull/87; uak wait approve; uak merge | Harness: cursor | Model: gpt-6.1-sol
+- 1796488551 | CLAIMED | dylan-4 | checkpoint; next: Critic SHIP, commitear artefactos, uak done PR87 y review por claims | Harness: cursor | Model: gpt-6.1-sol

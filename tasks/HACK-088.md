@@ -9,17 +9,17 @@ Priority: P2
 Paths: app/services/reconciliation.py, app/routers/closing.py, web/src/features/cobrar/index.tsx, web/src/features/cierre/, app/tests/test_overpayment.py
 Depends: HACK-081, HACK-083
 Verify: `uv run pytest -q --tb=short -x app/tests/test_overpayment.py app/tests/test_payments_real_payload.py && npm --prefix web test -- --run src/features/cobrar src/features/cierre`
-Lease-Until: 1796491136
-Updated: 1796488436
+Lease-Until: 1796491251
+Updated: 1796488551
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Esperar critic; git add -f shots, commit push, uak done HACK-088 --pr https://github.com/DylanMCDS/Negosocios/pull/87; uak wait approve; uak merge
+Next: Critic SHIP, commitear artefactos, uak done PR87 y review por claims
 PR: -
 Evidence: -
 Participants: author dylan-4 (unknown); author dylan-4 (gpt-6.1-sol)
-Events: 14
-Checkpoints: 5
+Events: 15
+Checkpoints: 6
 Sessions: 1
-Last-Checkpoint: 1796488436
+Last-Checkpoint: 1796488551
 Progress: 2 commit(s) since the claim · last: 332a2a6e fix: expose reconciliation loading and retry states to owners (8 minutes ago) · 0 uncommitted tracked file(s) · at 1796488224
 Progress-Head: 332a2a6e/4294967295
 Progress-Changed: 1796488224
