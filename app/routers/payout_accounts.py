@@ -53,7 +53,7 @@ def get_payout_account(
 
 @router.get("/api/orders/{order_id}/settlement")
 def get_settlement(order_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)]) -> dict:
-    owner_auth.guard_order(settings.database_path, request, order_id)
+    owner_auth.guard_order(settings.database_path, request, order_id, demo_open=False)
     with database(settings.database_path) as conn:
         found = svc.settlement_for(conn, order_id)
     if found is None:

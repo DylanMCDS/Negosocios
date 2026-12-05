@@ -22,5 +22,5 @@ def get_profile(business_id: str, settings: Annotated[Settings, Depends(get_sett
 @router.put("/api/profile/{business_id}")
 def put_profile(business_id: str, body: profile.ProfileUpdate, request: Request,
                 settings: Annotated[Settings, Depends(get_settings)], now: Annotated[datetime, Depends(get_now)]):
-    owner_auth.guard(settings.database_path, request, business_id, demo_open=True)
+    owner_auth.guard(settings.database_path, request, business_id)
     return profile.save_profile(settings.database_path, business_id, body, now)

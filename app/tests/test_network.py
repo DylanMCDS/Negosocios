@@ -114,7 +114,7 @@ def test_seeds_demo_network_once(tmp_path, monkeypatch):
         assert 8 <= len(rows) <= 10
         assert all(p["demo_data"] for p in rows)
         assert all(not p["verified"] and p["rating"] is None for p in rows)
-        identifier = rows[0]["business_id"]
+        identifier = next(p["business_id"] for p in rows if p["business_id"] != "rosa")  # rosa is read-only (HACK-100)
         assert client.put(f"/api/network/{identifier}", json=profile(19.5)).status_code == 200
         seed_demo_network(path)
         seed_demo_network(path)

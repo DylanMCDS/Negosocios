@@ -30,7 +30,7 @@ def split_order(
 
 @router.get("/api/orders/{order_id}/split")
 def get_split(order_id: str, request: Request, settings: Annotated[Settings, Depends(get_settings)]) -> dict:
-    owner_auth.guard_order(settings.database_path, request, order_id)
+    owner_auth.guard_order(settings.database_path, request, order_id, demo_open=False)
     with database(settings.database_path) as conn:
         find_order(conn, order_id)
         found = splits.get_split(conn, order_id)

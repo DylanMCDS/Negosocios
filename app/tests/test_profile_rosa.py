@@ -42,9 +42,13 @@ def test_rosa_profile_has_menu_and_description(api):
 
 
 def test_rosa_profile_never_overwrites_owner_edits(api):
-    client, _ = api
+    client, conn = api
     edit = {"description": "Mío", "cover": "cafe", "menu": [], "whatsapp": None, "schedule": {}}
-    assert client.put("/api/profile/rosa", json=edit).status_code == 200
+    assert client.put("/api/profile/rosa", json=edit).status_code == 403  # read-only over HTTP (HACK-100)
+    client.get("/api/profile/rosa")  # creates the table and the seeded row
+    conn.execute("INSERT INTO public_business_profiles(business_id,profile) VALUES ('rosa',?) "
+                 "ON CONFLICT(business_id) DO UPDATE SET profile=excluded.profile", (json.dumps(edit),))
+    conn.commit()
     page = client.get("/api/profile/rosa").json()
     assert page["description"] == "Mío" and page["menu"] == [] and page["cover"] == "cafe"
 
