@@ -48,6 +48,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -1604,3 +1605,17 @@
 1796490814	hook-inbox	-	0	-	1083	dylan-3	cursor
 1796490820	bb	-	0	-	3073	dylan-4	codex
 1796490822	done	HACK-096	3	tests-missing	3859	dylan-2	claude-code
+1796490826	status	HACK-096	0	-	1336	dylan-2	claude-code
+1796490827	red	HACK-096	1	-	2411	dylan-2	claude-code
+1796490827	bb	-	0	-	3176	dylan-3	codex
+1796490829	inbox	-	0	-	1258	dylan-2	claude-code
+1796490830	hook-inbox	-	0	-	1030	dylan-2	claude-code
+1796490832	inbox	-	0	-	4033	dylan-3	codex
+1796490835	hook-inbox	-	0	-	1258	dylan-1	claude-code
+1796490835	inbox	-	0	-	4261	dylan-2	claude-code
+1796490838	status	HACK-094	0	-	1344	dylan-4	codex
+1796490838	red	HACK-094	2	-	1386	dylan-4	codex
+1796490839	hook-inbox	-	0	-	1226	dylan-4	cursor
+1796490839	msg	-	0	-	3034	dylan-1	claude-code
+1796490841	done	HACK-092	2	error	51	dylan-1	claude-code
+1796490844	done	HACK-096	3	tests-missing	3731	dylan-2	claude-code
