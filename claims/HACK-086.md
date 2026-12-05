@@ -12,7 +12,7 @@ Verify: `uv run pytest -q --tb=short -x app/tests/test_bootstrap.py app/tests/te
 Lease-Until: 1796486804
 Updated: 1796472404
 Task-Base: 1fc0541808e5af9173a6ac25f92f841e5be11d44
-Next: Atender verdict; tras approve esperar merge humano y registrar INTEGRATED
+Next: Humano: Edits a file outside Paths: app/tests/test_points_custom.py (Paths of HACK-045). Revert that file on the branch (git checkout origin/main -- app/tests/test_points_custom.py), or the human merges the PR
 PR: https://github.com/DylanMCDS/Negosocios/pull/82
 Evidence: -
 Thread-Read: 500
