@@ -9,10 +9,10 @@ Priority: P1
 Paths: web/src/features/negocio/index.tsx, web/src/features/negocio/limite.test.tsx, .uak-shots/HACK-095/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/negocio`
-Lease-Until: 1796494682
-Updated: 1796491982
+Lease-Until: 1796494826
+Updated: 1796492126
 Task-Base: 3bfab4cc3a6a1f9970a94f0eeadf64b422ff8c1f
-Next: rojo de alta_con_429_muestra_texto_del_limite mockeando `POST /api/businesses` con 429.
+Next: Critic SHIP, smoke, push, PR, done, review cruzada y merge
 PR: -
 Evidence: -
 Thread-Read: 0

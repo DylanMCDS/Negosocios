@@ -219,3 +219,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796491178 | HACK-093 | Reutilizar ownerErrorText y mantener contratos y casos de pago | Why: Cambio quirúrgico con rojo y evidencia local
 - 1796491416 | plan --amend | dylan/dylan | amended: HACK-096 | Why: scope or criteria fixed before review
 - 1796491982 | deadline decision/HACK-093-1796491075/1796491975 | REVERSIBLE_AND_LOG | Option: Reutilizar ownerErrorText para carga y acciones; distinguir QR definitivo del error transitorio sin cambiar contratos; Why: Cumple textos literales y conserva reintento solo para fallos recuperables; no money, accounts, publishing or scope expansion.
+- 1796492126 | HACK-095 | Reutilizar ownerErrorText exclusivamente para ApiError 429 | Why: Mantener mensaje genérico para otros errores y evitar duplicar copy
