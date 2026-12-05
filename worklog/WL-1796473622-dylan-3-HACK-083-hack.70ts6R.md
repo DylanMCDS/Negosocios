@@ -1,12 +1,12 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: d24f6cdd push PR85; q pytest Verify exit0 (96 backend); Verify completo exit0 (pytest+16 Pagar); 77 tests Cobrar/Pagar exit0; build exit0; smoke producto BOOT_PASS200/PRODUCT_PASS; smoke affected exit0; design-lint PASS; browser recovery RED antes y RECOVERY_PASS después; SHIP d24f6cd actual. · red at fe8a792: E   assert 200 == 404
-- Decision: Referencias públicas para recovery; metadata interna solo en navegador creador, limitada20; no Dividir sin ID interno
-- Why: Proyección pública no debe sustituir ID numérico interno para split
-- Failing: Ninguno de tests; critic actualizado pendiente
-- Commands: python3 /tmp/hack083-recovery.py; Verify completo UV_CACHE_DIR temporal; npm tests cobrar/pagar; npm build; smoke producto; smoke affected; design-lint
-- Next: Humano: Smoke red or product unverified
+- Done: d24f6cdd APPROVED por dylan-2; merge ejecutado, enviado a cola humana; integrate ejecutado y confirma contenido no aterrizado
+- Decision: Dylan separó Dividir en HACK-090; 083 no recibe más cambios
+- Why: Respetar alcance y aprobación exacta del SHA
+- Failing: MERGE_HUMAN Smoke red or product unverified; integrate: app/db.py is not on main as task branch
+- Commands: uak merge HACK-083 exit3; uak integrate HACK-083 exit3; msgs human539 y respuesta con fallo; uak wait integrated
+- Next: Esperar merge humano PR85 y ejecutar uak integrate HACK-083; tras INTEGRATED responder LISTO HACK-083 y detenerse
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -37,3 +37,4 @@
 - 1796486110 | REVIEW | dylan-2 | review; approve; SHA d24f6cddd292f14938216e7abb328bc8546005fc; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796486170 | REVIEW | dylan-3 | heartbeat; lease until 1796500570 | Harness: cursor | Model: gpt-6.1-sol
 - 1796486177 | REVIEW | dylan-3 | merge rechazado; Smoke red or product unverified | Harness: cursor | Model: gpt-6.1-sol
+- 1796486227 | REVIEW | dylan-3 | checkpoint; next: Esperar merge humano PR85 y ejecutar uak integrate HACK-083; tras INTEGRATED responder LISTO HACK-083 y detenerse | Harness: cursor | Model: gpt-6.1-sol
