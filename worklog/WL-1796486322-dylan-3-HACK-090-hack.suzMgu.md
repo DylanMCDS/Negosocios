@@ -20,3 +20,4 @@
 - 1796487793 | REVIEW | dylan-3 | checkpoint; next: Esperar review HACK-090; resolver gate visual con humano; merge tras aprobación y gates. | Harness: cursor | Model: gpt-6.1-sol
 - 1796487974 | REVIEW | dylan-1 | review; approve; SHA 5eb90ae18f92f4de74d0e979b8f2cea7628a2dc9; reviewer dylan-1 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796488156 | REVIEW | scheduler | deadline decision HACK-090-1796487194; option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.; Why: Critic bloquea por layout y navegación heredados; el nuevo estado pasa. Humano informado en #545 con PR #86 y SHA 5eb90ae.
+- 1796488239 | REVIEW | dylan-3 | heartbeat; lease until 1796502639 | Harness: cursor | Model: gpt-6.1-sol

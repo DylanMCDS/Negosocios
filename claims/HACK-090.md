@@ -9,8 +9,8 @@ Priority: P1
 Paths: web/src/features/dividir/index.tsx, web/src/features/dividir/index.test.tsx
 Depends: HACK-083
 Verify: `npm --prefix web test -- --run src/features/dividir src/features/cobrar`
-Lease-Until: 1796502193
-Updated: 1796487793
+Lease-Until: 1796502639
+Updated: 1796488239
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
 Next: Apply option: Pausar solo el envío sujeto a gate visual; mantener el PR funcional sin ampliar Paths.
 PR: https://github.com/DylanMCDS/Negosocios/pull/86
