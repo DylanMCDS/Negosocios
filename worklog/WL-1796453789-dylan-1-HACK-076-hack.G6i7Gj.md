@@ -6,7 +6,7 @@
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts && ! rg -n '\$20|\$200' web/src`
-- Next: Humano: New file outside Paths: .uak-shots/HACK-076/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
+- Next: Integrated in main: 99acac1cafa78bf73905df53a9505ae1ee41c8b5 (recorded by dylan)
 
 ## History
 - 1796453789 | CLAIMED | dylan-1 | claim; next: rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx. | Harness: unknown | Model: unknown
@@ -22,3 +22,4 @@
 - 1796460989 | REVIEW | dylan-2 | review; approve; SHA 755f829d6d74acd0f30f34ec1c66a20dac514c09; reviewer dylan-2 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796461019 | REVIEW | dylan-1 | merge rechazado; New file outside Paths: .uak-shots/HACK-076/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796462618 | REVIEW | dylan-1 | heartbeat; lease until 1796477018 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796462631 | INTEGRATED | dylan | integrate; recorded by dylan; PR https://github.com/DylanMCDS/Negosocios/pull/79; merged 99acac1cafa78bf73905df53a9505ae1ee41c8b5; proof ancestry | Harness: cursor | Model: gpt-6.1-sol
