@@ -9,8 +9,8 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/features/cobrar/cobrar.test.tsx, web/src/features/cobrar/tope.test.tsx
 Depends: HACK-075, HACK-005
 Verify: `npm --prefix web test -- --run src/features/cobrar src/lib/api.test.ts && ! rg -n '\$20|\$200' web/src`
-Lease-Until: 1796456520
-Updated: 1796453820
+Lease-Until: 1796457903
+Updated: 1796455203
 Task-Base: 02e28ebd9bc6d77f1227aacb824bd1031c81f00b
 Next: rojo de cobrar_bloquea_importes_mayores_al_tope en tope.test.tsx.
 PR: -
