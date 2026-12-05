@@ -184,3 +184,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796479134 | deadline decision/HACK-083-1796476231/1796477131 | BLOCKED_OTHER_TASK | Option: Corregir prueba nueva test_public_ref.py:71 a igualdad existente/desconocido por endpoint conservando 404; Why: Dylan excluye cambios split/settlement; prueba exige texto global innecesario, HACK-081 ya devuelve mensaje uniforme por ruta. Reproducción enviada en #524.; no money, accounts, publishing or scope expansion.
 - 1796479233 | HACK-083 | Autorización #524 aplicada: 404 y detalle idéntico por ruta; split/settlement intactos | Why: Conservar contrato HACK-081 y no exponer existencia de órdenes
 - 1796479362 | HACK-083 | No tocar split/settlement; tests comparan 404 por ruta según autorización #524 | Why: Cumplir alcance ampliado solo db.py y contrato de autenticación HACK081
+- 1796479412 | HACK-083 | Review cruzada por rotación claims, sin autoaprobar | Why: Autor nunca revisa lo suyo

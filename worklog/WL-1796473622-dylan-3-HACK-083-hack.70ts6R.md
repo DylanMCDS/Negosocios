@@ -1,12 +1,12 @@
 # worklog/WL-1796473622-dylan-3-HACK-083-hack.70ts6R.md · HACK-083
 
 ## Live summary
-- Done: f14ee440: RED_OK 200!=404; q Verify completo exit0 (96 backend y 16 Pagar); npm build exit0; smoke --affected exit0; smoke producto BOOT_PASS HTTP200 y PRODUCT_PASS; Chromium reduced-motion 1280/390 en Pagar expired/paid/pending y Cobrar pending; design-lint PASS; critic SHIP f14ee44. Autorización humana #524 aplicada, solo db.py agregado a Paths; split/settlement intactos. · red at fe8a792: E   assert 200 == 404
-- Decision: No tocar split/settlement; tests comparan 404 por ruta según autorización #524
-- Why: Cumplir alcance ampliado solo db.py y contrato de autenticación HACK081
-- Failing: Sin fallos de Verify; pendiente verdict visual final
-- Commands: q Verify completo exit0 8s; smoke --affected exit0; smoke producto BOOT_PASS200/PRODUCT_PASS; npm build exit0
-- Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/85; run .uak/bin/smoke
+- Done: PR85 REVIEW f14ee440 con SHIP; Verify completo y smoke producto verdes; wait approve activo
+- Decision: Review cruzada por rotación claims, sin autoaprobar
+- Why: Autor nunca revisa lo suyo
+- Failing: Ninguno; review pendiente
+- Commands: uak done HACK-083 exit0; uak wait HACK-083 --for approve
+- Next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge
 
 ## History
 - 1796473622 | CLAIMED | dylan-3 | claim; next: rojo de test_numeric_id_without_owner_is_404. | Harness: unknown | Model: unknown
@@ -26,3 +26,4 @@
 - 1796479233 | CLAIMED | dylan-3 | checkpoint; next: Push feat/hack-083, critic SHIP, PR y uak done para review cruzada | Harness: cursor | Model: gpt-6.1-sol
 - 1796479362 | CLAIMED | dylan-3 | checkpoint; next: Con SHIP actual ejecutar done HACK-083 --pr PR85; esperar review por claims y merge Auto-Merge | Harness: cursor | Model: gpt-6.1-sol
 - 1796479381 | REVIEW | dylan-3 | done; PR https://github.com/DylanMCDS/Negosocios/pull/85; evidence: f14ee440: RED_OK 200!=404; q Verify completo exit0 (96 backend y 16 Pagar); npm build exit0; smoke --affected exit0; smoke producto BOOT_PASS HTTP200 y PRODUCT_PASS; Chromium reduced-motion 1280/390 en Pagar expired/paid/pending y Cobrar pending; design-lint PASS; critic SHIP f14ee44. Autorización humana #524 aplicada, solo db.py agregado a Paths; split/settlement intactos. · red at fe8a792: E   assert 200 == 404; reviewer: - | Harness: cursor | Model: gpt-6.1-sol
+- 1796479412 | REVIEW | dylan-3 | checkpoint; next: Atender reviews ajenas disponibles mientras llega veredicto de PR85; luego uak merge | Harness: cursor | Model: gpt-6.1-sol
