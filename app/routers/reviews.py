@@ -20,7 +20,8 @@ class ReviewCreate(BaseModel):
 def create_review(body: ReviewCreate, settings: Annotated[Settings, Depends(get_settings)]):
     with orders.database(settings.database_path) as conn:
         reviews.ensure_all(conn)
-        return reviews.create(conn, body.order_id, body.stars, body.text)
+        order = orders.public_order(conn, body.order_id, ref_only=True)
+        return reviews.create(conn, order.id, body.stars, body.text) | {"order_id": order.public_ref or order.id}
 
 
 @router.get("/api/businesses/{business_id}/reputation")

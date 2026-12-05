@@ -336,7 +336,7 @@ export default function Cobrar() {
     setPhase("pending");
   };
 
-  const orderId = order?.id;
+  const orderId = order ? (order.public_ref ?? order.id) : undefined;
   // Once per order: re-renders and the two ways to reach "paid" (created paid, or polled) share this one place.
   useEffect(() => {
     if (phase !== "paid" || !order || spokenFor.current === order.id) return;
@@ -407,10 +407,10 @@ export default function Cobrar() {
 
   const actions = order && phase === "pending" && (
     <>
-      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.id}`}>
+      <a className="col-span-2 inline-flex min-h-11 items-center justify-center text-center text-ink-2 underline" href={`#pagar/${order.public_ref ?? order.id}`}>
         Abrir página de pago
       </a>
-      <div className="col-span-2"><PushToPhone orderId={order.id} /></div>
+      <div className="col-span-2"><PushToPhone orderId={order.public_ref ?? order.id} /></div>
       {order.amount_cents > 1 && (
         <Button variant="secondary" size="sm" className="min-h-11" onClick={() => { window.location.hash = `dividir/${order.id}`; }}>
           Dividir este cobro

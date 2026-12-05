@@ -23,6 +23,7 @@ export interface OrderCreate {
 }
 
 export interface Order extends OrderCreate {
+  public_ref: string | null;
   currency: Currency;
   id: string;
   status: OrderStatus;
@@ -86,3 +87,5 @@ export interface CampaignSimulation {
   budget_cents: number;
   max_uses: number | null;
 }
+
+export type PublicOrder = Pick<Order, "id" | "public_ref" | "business_id" | "amount_cents" | "concept" | "currency" | "status" | "qr_string" | "created_at" | "expires_at" | "paid_at" | "demo_data">;

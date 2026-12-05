@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse
 
 from app.config import Settings, get_settings
-from app.services import owner_auth, points
+from app.services import orders, owner_auth, points
 from app.services.points import PointCreate, PointOrder
 
 router = APIRouter()
@@ -42,7 +42,9 @@ def pending_orders(business_id: Annotated[str, Query(min_length=1)], request: Re
 def attach_order(point_id: str, body: PointOrder, request: Request,
                  settings: Annotated[Settings, Depends(get_settings)], now: Annotated[datetime, Depends(get_now)]):
     owner_auth.guard_point(settings.database_path, request, point_id, demo_open=True)
-    return points.link_order(settings.database_path, point_id, body.order_id, now)
+    with orders.database(settings.database_path) as conn:
+        order_id = orders.public_order(conn, body.order_id, request).id
+    return points.link_order(settings.database_path, point_id, order_id, now)
 
 
 @router.delete("/api/points/{point_id}")
@@ -73,6 +75,8 @@ def open_point(point_id: str, settings: Annotated[Settings, Depends(get_settings
 
 @router.get("/pagar/{order_id}", include_in_schema=False)
 def payment_screen(order_id: str):
+    if order_id.isdecimal():
+        raise HTTPException(404, "Orden no encontrada")
     # StaticFiles does not serve SPA deep links. The existing Pagar component
     # reads this path and loads the order/receiver through its normal API.
     # The path parameter never selects a file: only this fixed shell is served.
