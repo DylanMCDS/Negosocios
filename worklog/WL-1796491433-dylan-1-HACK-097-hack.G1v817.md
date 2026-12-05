@@ -1,7 +1,7 @@
 # worklog/WL-1796491433-dylan-1-HACK-097-hack.G1v817.md · HACK-097
 
 ## Live summary
-- Done: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); cobro_vencido_dice_que_vencio y fallo_al_crear_conserva_texto_actual verdes; capturas 390/1280 en .uak-shots/HACK-097; design-critic SHIP · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log)
+- Done: npm --prefix web test -- --run src/features/cobrar exit 0; aviso vencido centrado con scrollIntoView, visible sin scroll en 390 y 1280 (capturas nuevas) · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -13,3 +13,4 @@
 - 1796491458 | CLAIMED | dylan-1 | heartbeat; lease until 1796494158 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796491576 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0 (63 tests); cobro_vencido_dice_que_vencio y fallo_al_crear_conserva_texto_actual verdes; capturas 390/1280 en .uak-shots/HACK-097; design-critic SHIP · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796492045 | REVIEW | dylan-3 | review; reject; SHA 43026f912cd1e17e737475d2ebd821bcd57b77d9; reviewer dylan-3 | Harness: cursor | Model: gpt-6.1-sol
+- 1796492117 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/94; evidence: npm --prefix web test -- --run src/features/cobrar exit 0; aviso vencido centrado con scrollIntoView, visible sin scroll en 390 y 1280 (capturas nuevas) · red at 4f87627: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5

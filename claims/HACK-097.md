@@ -9,8 +9,8 @@ Priority: P0
 Paths: web/src/features/cobrar/index.tsx, web/src/features/cobrar/vencido.test.tsx, .uak-shots/HACK-097/
 Depends: HACK-088
 Verify: `npm --prefix web test -- --run src/features/cobrar`
-Lease-Until: 1796505976
-Updated: 1796491576
+Lease-Until: 1796506517
+Updated: 1796492117
 Task-Base: 4f8762744ed7baf50840aaa8d5204840433e604a
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/94; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/94
