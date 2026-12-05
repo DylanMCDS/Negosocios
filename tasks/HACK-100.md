@@ -16,7 +16,7 @@ Next: rojo de rosa_profile_put_forbidden y rosa_settlement_404_same_as_missing.
 PR: -
 Evidence: -
 Participants: author dylan-2 (unknown); author dylan-2 (claude-sonnet-5-5)
-Events: 2
+Events: 3
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0

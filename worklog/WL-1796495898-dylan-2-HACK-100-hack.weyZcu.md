@@ -11,3 +11,4 @@
 ## History
 - 1796495898 | CLAIMED | dylan-2 | claim; next: rojo de rosa_profile_put_forbidden y rosa_settlement_404_same_as_missing. | Harness: unknown | Model: unknown
 - 1796495913 | CLAIMED | dylan-2 | heartbeat; lease until 1796498613 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796496152 | CLAIMED | dylan-2 | pending decision HACK-100-1796496152; option: GET settlement y GET split de rosa responden 404 T404_ORDER; POST split de rosa sigue abierto (la respuesta trae el split). Dividir de rosa pierde releer el split tras recargar; Why: Spec exige 404 idéntico; POST abierto preserva el flujo de pago de la demo | Harness: claude-code | Model: claude-sonnet-5-5
