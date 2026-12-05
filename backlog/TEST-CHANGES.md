@@ -14,3 +14,4 @@ Append-only. Format: - ID | epoch | human | reason. Why: a test is a spec; chang
 - HACK-076 | 1796402904 | dylan | HACK-076 (y luego HACK-079) añaden GET al montar Cobrar: solo cambian en cobrar.test.tsx :54, :62-66 y :80-81 la búsqueda de la llamada, de posición a método y URL; ninguna aserción de comportamiento se debilita
 - HACK-083 | 1796402914 | dylan | Condicional: solo si el TestClient no conserva la cookie de dueño, cambian las lecturas por id numérico en test_orders.py:72 y test_splits.py:51,193-195
 - HACK-086 | 1796468071 | dylan | app/tests/test_points_custom.py:73 asume que el startup no crea puntos; contradice la aceptación de HACK-086 (Fonda Rosa y sus puntos existen siempre). Solo ajustar el fixture legacy para preparar antes del startup / contar puntos propios; no toca dinero ni seguridad
+- HACK-096 | 1796490358 | dylan | test_owner_auth.py:178 usa id interno; desde HACK-083 debe usar public_ref (loop-app C-0)

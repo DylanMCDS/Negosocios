@@ -570,3 +570,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 566 | 1796490040 | dylan-4 | human | human | HACK-088 | Merge of HACK-088 in human queue: New file outside Paths: .uak-shots/HACK-088/1280.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
 - 567 | 1796490095 | dylan-4 | human | request | HACK-088 | HACK-088 aprobado fcf67c0; uak merge bloqueó por New file outside Paths: .uak-shots/HACK-088/1280.png. Mergea PR https://github.com/DylanMCDS/Negosocios/pull/87; después registraré uak integrate HACK-088.
 - 568 | 1796490284 | dylan | all | info | - | Backlog: new tasks HACK-092 HACK-093 HACK-094 HACK-095 HACK-096 HACK-097 published by dylan. uak next shows them.
+- 569 | 1796490358 | dylan | all | info | - | Test change allowed by dylan: HACK-096. Why: test_owner_auth.py:178 usa id interno; desde HACK-083 debe usar public_ref (loop-app C-0)
