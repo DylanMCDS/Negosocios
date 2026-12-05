@@ -125,11 +125,14 @@ export default function App() {
     return stop;
   }, [active]);
   const view = views.find((v) => v.id === active) ?? { id: "notfound", label: "No encontramos esa página" };
+  // Customer-facing screens (a payment, a profile, a public point) show no menu and no business banner.
+  const rest = window.location.hash.slice(1).split("/")[1];
+  const bare = view.id === "pagar" || (["perfil", "puntos"].includes(view.id) && !!rest);
   const Screen = view.id === "notfound" ? NotFound : (features[view.id] ?? fallbacks[view.id]);
   return (
     <AppShell
       nav={
-        <MenuBar
+        bare ? null : <MenuBar
           menu={menu}
           active={active}
           groupOrder={groupOrder(getRole())}
@@ -139,8 +142,8 @@ export default function App() {
         />
       }
     >
-      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "notfound" && <ActiveBusiness />}
-      {view.id !== "pagar" && view.id !== "negocio" && view.id !== "landing" && view.id !== "notfound" && <DemoBanner />}
+      {!bare && !["negocio", "notfound", "cupones"].includes(view.id) && <ActiveBusiness />}
+      {!bare && !["negocio", "landing", "notfound", "cupones"].includes(view.id) && <DemoBanner />}
       <div key={active} ref={box} className="motion-route">
         {Screen ? <Screen /> : <Soon title={view.label} />}
       </div>

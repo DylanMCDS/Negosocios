@@ -78,4 +78,29 @@ describe("Rutas y barra (HACK-072)", () => {
     expect(window.location.hash).toBe("#perfil/abc");
     expect(screen.queryByRole("heading", { name: "No encontramos esa página" })).not.toBeInTheDocument();
   });
+  it("app_oculta_menu_en_pagar_perfil_y_puntos_con_token", async () => {
+    for (const h of ["#pagar/abc", "#perfil/abc", "#puntos/tok123"]) {
+      window.history.replaceState(null, "", "/" + h);
+      const { unmount } = render(<App />);
+      expect(screen.queryByRole("navigation", { name: "Principal" })).not.toBeInTheDocument();
+      expect(document.querySelector("[data-active-business]")).toBeNull();
+      unmount();
+    }
+    window.history.replaceState(null, "", "/pagar/abc");
+    const { unmount } = render(<App />);
+    expect(screen.queryByRole("navigation", { name: "Principal" })).not.toBeInTheDocument();
+    unmount();
+  });
+
+  it("app_conserva_menu_en_puntos_y_cupones", async () => {
+    window.history.replaceState(null, "", "/#puntos");
+    const a = render(<App />);
+    expect(screen.getAllByRole("navigation", { name: "Principal" }).length).toBeGreaterThan(0);
+    a.unmount();
+    window.history.replaceState(null, "", "/#cupones");
+    render(<App />);
+    expect(screen.getAllByRole("navigation", { name: "Principal" }).length).toBeGreaterThan(0);
+    expect(document.querySelector("[data-active-business]")).toBeNull();
+    expect(screen.queryByText(/Estás en el demo/)).toBeNull();
+  });
 });
