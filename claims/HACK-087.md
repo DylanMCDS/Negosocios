@@ -9,10 +9,10 @@ Priority: P2
 Paths: web/src/features/pagar/index.tsx, web/src/features/pagar/numero.test.tsx, web/src/lib/phone.ts, web/src/lib/phone.test.ts
 Depends: HACK-078, HACK-085
 Verify: `npm --prefix web test -- --run src/features/pagar src/lib/phone.test.ts`
-Lease-Until: 1796502758
-Updated: 1796488358
+Lease-Until: 1796503692
+Updated: 1796489292
 Task-Base: 8842c45a8e1ca4b6e895c780c6a12a510d322240
-Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/89; run .uak/bin/smoke
+Next: tras approve: uak merge HACK-087, luego LISTO HACK-087
 PR: https://github.com/DylanMCDS/Negosocios/pull/89
 Evidence: -
 Thread-Read: 546
