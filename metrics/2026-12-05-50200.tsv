@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796450634	lint	-	0	-	4056	-	cursor
 1796450635	graph	-	0	-	760	-	cursor
 1796450642	next	-	0	-	2113	dylan-1	cursor
@@ -401,3 +402,27 @@
 1796452735	hook-heartbeat	HACK-078	0	-	2778	dylan-3	cursor
 1796452735	hook-status	-	0	-	1197	dylan-3	cursor
 1796453742	wait	-	4	-	1211302	dylan-2	claude-code
+1796453743	hook-pr-sync	HACK-085	0	-	1066	dylan-2	claude-code
+1796453744	hook-inbox	-	0	-	1079	dylan-2	claude-code
+1796453748	hook-heartbeat	HACK-085	0	-	6171	dylan-2	claude-code
+1796453750	hook-status	-	0	-	1683	dylan-2	claude-code
+1796453750	hook-status	-	0	-	7016	dylan-2	claude-code
+1796453755	board	-	0	-	1295	-	cursor
+1796453756	digest	-	0	-	1282	dylan	cursor
+1796453757	inbox	-	0	-	1091	dylan	cursor
+1796453768	graph	-	0	-	635	-	cursor
+1796453772	status	HACK-076	0	-	1204	dylan	cursor
+1796453773	status	HACK-079	0	-	145	dylan	cursor
+1796453773	status	HACK-086	0	-	160	dylan	cursor
+1796453773	status	HACK-087	0	-	144	dylan	cursor
+1796453773	status	HACK-088	0	-	153	dylan	cursor
+1796453778	status	HACK-076	0	-	161	dylan	cursor
+1796453778	status	HACK-086	0	-	134	dylan	cursor
+1796453778	status	HACK-087	0	-	155	dylan	cursor
+1796453781	status	HACK-076	0	-	135	dylan	cursor
+1796453781	status	HACK-086	0	-	133	dylan	cursor
+1796453781	status	HACK-087	0	-	131	dylan	cursor
+1796453781	status	HACK-088	0	-	128	dylan	cursor
+1796453793	claim	HACK-076	0	-	3239	dylan-1	cursor
+1796453794	inbox	-	0	-	1078	dylan-1	cursor
+1796453797	claim	HACK-086	3	dependency-pending	1312	dylan-4	cursor
