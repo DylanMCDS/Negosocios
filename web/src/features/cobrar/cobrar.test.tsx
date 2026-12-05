@@ -51,7 +51,7 @@ describe("Cobrar", () => {
     render(<Cobrar />);
     await typeAndCharge();
     expect(await screen.findByRole("img", { name: /código qr/i })).toBeTruthy();
-    const [url, init] = fetchMock.mock.calls[0];
+    const [url, init] = fetchMock.mock.calls.find((c) => c[1]?.method === "POST" && c[0] === "/api/orders")!;
     expect(url).toBe("/api/orders");
     expect((init.headers as Record<string, string>)["Idempotency-Key"]).toBeTruthy();
     expect(JSON.parse(init.body as string)).toMatchObject({ amount_cents: 10000, concept: "Orden de tacos", currency: "MXN" });
@@ -77,8 +77,12 @@ describe("Cobrar", () => {
   });
 
   it("shows_retry_when_charge_fails", async () => {
-    fetchMock.mockImplementationOnce(() => json({ detail: "pey no disponible" }, 502));
-    fetchMock.mockImplementationOnce(() => json(order(), 201));
+    let posts = 0;
+    fetchMock.mockImplementation((_url: string, init?: RequestInit) => {
+      if (init?.method !== "POST") return json({ order: order(), business });
+      posts += 1;
+      return posts === 1 ? json({ detail: "pey no disponible" }, 502) : json(order(), 201);
+    });
     render(<Cobrar />);
     await typeAndCharge();
     expect(await screen.findByRole("alert")).toBeTruthy();

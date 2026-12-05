@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { ArrowClockwise, Backspace, CheckCircle, CircleNotch, QrCode } from "@phosphor-icons/react";
 import { Button, Chip, PageHeader, Stat, Surface } from "../../lib/ui";
 import { FadeIn } from "../../lib/motion";
-import { api, isLive, useTick } from "../../lib/api";
+import { api, ApiError, isLive, useTick } from "../../lib/api";
 import CouponScanner from "./CouponScanner";
 import { readVoiceEnabled, speakReceived, writeVoiceEnabled } from "./voice";
 import { appendKey, formatCents, formatTyping, toCents } from "./amount";
@@ -131,6 +131,9 @@ export default function Cobrar() {
   const amountCents = toCents(digits);
   const [waitingAll, setWaiting] = useState<Order[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  // Demo charge cap, read from the server. null = unknown: the form does not block and the server decides.
+  const [maxCents, setMaxCents] = useState<number | null>(null);
+  const [capError, setCapError] = useState<string | null>(null);
   useTick();
   const waiting = waitingAll.filter(isLive);
   useEffect(() => {
@@ -176,6 +179,17 @@ export default function Cobrar() {
     return () => { live = false; };
   }, []);
 
+  useEffect(() => {
+    let live = true;
+    api<{ max_charge_cents?: unknown }>("/health/limits").then(
+      (r) => {
+        if (live && typeof r.max_charge_cents === "number" && Number.isFinite(r.max_charge_cents)) setMaxCents(r.max_charge_cents);
+      },
+      () => undefined,
+    );
+    return () => { live = false; };
+  }, []);
+
   const create = useCallback(async () => {
     setPhase("creating");
     try {
@@ -195,8 +209,11 @@ export default function Cobrar() {
         setWaiting((list) => [...list.filter((x) => x.id !== created.id), created]);
       }
       setPhase(created.status === "paid" ? "paid" : "pending");
-    } catch {
-      setPhase("failed");
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 422 && e.detail) {
+        setCapError(e.detail);
+        setPhase("idle");
+      } else setPhase("failed");
     } finally {
       inflight.current = false;
     }
@@ -214,8 +231,14 @@ export default function Cobrar() {
     }
   };
 
+  const capText = maxCents === null ? null : `En esta demo solo se puede cobrar hasta ${formatCents(maxCents)}. Pon un monto de ${formatCents(maxCents)} o menos.`;
   const charge = async (force = false) => {
     if (inflight.current) return;
+    setCapError(null);
+    if (capText && maxCents !== null && (couponTotal ?? amountCents) > maxCents) {
+      setCapError(capText);
+      return;
+    }
     if (!force && couponTotal === null) {
       // A pending charge of the same amount made in the last minute is probably the same sale: ask before creating another.
       const similar = waiting.find(
@@ -395,6 +418,8 @@ export default function Cobrar() {
               )}
           <Surface className={showOrder ? "order-2 flex flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-1" : "flex flex-col gap-4"}>
             <Stat label="Importe" value={order ? pesos(order.amount_cents) : couponTotal !== null ? pesos(couponTotal) : formatTyping(digits)} unit="MXN" hero />
+            {!showOrder && capText && !capError && <p className="text-[length:var(--text-s)] text-ink-2">{capText}</p>}
+            {!showOrder && capError && <p role="alert" className="text-bad-ink">{capError}</p>}
             {!showOrder && couponInfo && (
               <div className="flex flex-wrap items-center gap-2">
                 <s className="text-ink-2">{formatTyping(digits)}</s>
