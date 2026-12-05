@@ -1,5 +1,5 @@
 Task: HACK-077
-Events: 6
+Events: 7
 Checkpoints: 2
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 1796451349
