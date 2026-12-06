@@ -30,6 +30,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796515113	board	-	0	-	1420	-	cursor
 1796515114	digest	-	0	-	1727	dylan	cursor
 1796515116	inbox	-	0	-	1269	dylan	cursor
@@ -148,3 +149,27 @@
 1796571257	done	HACK-089	0	-	6570	dylan-1	claude-code
 1796571259	hook-inbox	-	0	-	1199	dylan-1	claude-code
 1796572737	wait	HACK-089	4	-	1478513	dylan-1	claude-code
+1796572741	hook-inbox	-	0	-	2104	dylan-1	claude-code
+1796572741	hook-pr-sync	HACK-089	0	-	3123	dylan-1	claude-code
+1796572742	board	-	0	-	1459	-	cursor
+1796572744	digest	-	0	-	2080	dylan	cursor
+1796572745	inbox	-	0	-	1424	dylan	cursor
+1796572747	hook-heartbeat	HACK-089	0	-	8916	dylan-1	claude-code
+1796572751	hook-status	-	0	-	9541	dylan-1	claude-code
+1796572764	review	HACK-089	0	-	4184	dylan-2	claude-code
+1796572765	hook-heartbeat	HACK-100	0	-	1227	dylan-2	claude-code
+1796572765	hook-pr-sync	HACK-100	0	-	1308	dylan-2	claude-code
+1796572765	hook-inbox	-	0	-	981	dylan-2	claude-code
+1796572765	hook-status	-	0	-	221	dylan-2	claude-code
+1796572765	hook-status	-	0	-	200	dylan-2	claude-code
+1796572773	status	HACK-089	1	-	178	dylan-2	claude-code
+1796572778	inbox	-	0	-	3918	dylan-2	claude-code
+1796572800	hook-inbox	-	0	-	1239	dylan-2	claude-code
+1796572806	review	HACK-089	0	-	4277	dylan-2	claude-code
+1796572810	wait	HACK-089	0	-	68295	dylan-1	claude-code
+1796572812	hook-inbox	-	0	-	1306	dylan-1	claude-code
+1796572815	hook-inbox	-	0	-	1212	dylan-2	claude-code
+1796572837	merge	HACK-089	0	-	21267	dylan-1	claude-code
+1796572839	hook-inbox	-	0	-	1184	dylan-1	claude-code
+1796572842	inbox	-	0	-	1213	dylan-1	claude-code
+1796572909	board	-	0	-	1233	-	cursor
