@@ -70,3 +70,17 @@ Contrato leído de docs.pey.mx (create-push-notification y webhooks/codi/pn), no
 ## Cobro directo a la cuenta del negocio (HACK-082)
 - `PUT /api/businesses/{id}/payout-account` con `mode="pey"` responde 422 mientras `PEY_DIRECT_PAYOUT_ENABLED` sea falso (default), aunque el cliente soporte `bank_account_id`. El modo `simulated` no cambia.
 - No se agrega `bank_account_id` al adaptador `HttpPeyClient` en este sprint; activar la bandera sólo es decisión humana.
+
+## Pruebas reales (HACK-089 · ensayo del domingo)
+Registro de lo que se probó con dinero real en producción. Sólo Dylan ejecuta estas pruebas; los agentes no tocan pey ni sus llaves. Lo que no está probado dice «pendiente (Dylan)»: no se afirma como hecho. Cada prueba ≤ $0.15 y el total ≤ $10.
+
+| Prueba | ¿Probado? | Evidencia |
+|---|---|---|
+| QR CoDi de $1 MXN pagado y webhook `codi.qr.payment_received` recibido | sí | Payload real de 2026-11-26 (ver sección Webhooks arriba y `app/tests/test_payments_real_payload.py`) |
+| Cobro de $0.01 con QR en producción (mínimo aceptado por pey y banco) | pendiente (Dylan) | — |
+| Cobro de $0.01 con push CoDi a un celular (`codi.pn.payment_received`) | pendiente (Dylan) | — |
+| Ensayo de Fonda Rosa con dos celulares | pendiente (Dylan) | — |
+| Webhook firmado verificado en el servidor desplegado (Webhook Logs de portal.pey.mx) | pendiente (Dylan) | — |
+| Cobro directo a la cuenta del negocio (`PEY_DIRECT_PAYOUT_ENABLED`) | no (apagado, no se fija) | La bandera queda sin fijar; ver HACK-082 |
+| Devolución de un cobro real | pendiente (Dylan); es manual, ver RIESGOS-JURADO | — |
+| `/api/health/limits` con `max_charge_cents` = 15 tras el despliegue manual | pendiente (Dylan) | Comando de Verify de HACK-089 |

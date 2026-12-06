@@ -91,4 +91,13 @@ Preguntas abiertas para Dylan:
 - **La base se reinicia en cada despliegue**: lo que se cree durante el demo se pierde al desplegar de nuevo.
 - **Datos compartidos entre visitantes**: lo que uno crea o canjea lo ve el siguiente.
 - **Render gratuito que se duerme**: la primera visita tras inactividad tarda **~1 minuto** (medición aproximada nuestra, no sistemática).
+- **Cortes:** el servicio puede cortarse o dormirse durante el demo (plan gratuito, despliegues manuales, red del recinto); no se promete disponibilidad.
+- **Base efímera:** cada despliegue borra la base, incluidos los puestos creados. Con `autoDeploy: false` sólo hay un despliegue manual (Dylan) antes del demo; después no se vuelve a desplegar.
+- **Devolución manual:** el sistema no devuelve dinero. Si un cobro real hay que devolverlo, Dylan lo hace a mano desde el portal o el banco; no está probado (ver `docs/PEY.md`, pruebas reales).
+- **`POPULATE_DEMO_DATA`:** `render.yaml` no lo define; Dylan lo revisa en el panel de Render. Sin esa variable los datos de demo pueden no aparecer.
+- **Gastos, alianzas y cupones abiertos por demo:** quedan visibles y modificables por cualquier visitante del demo compartido.
+- **Cupón «Pagarías $90» vs `/pagar`:** el cupón anuncia un precio, pero `/pagar` cobra el importe completo.
+- **Pago tras 10 minutos:** si se paga después de la vigencia puede verse «expiró» aunque el cobro haya entrado; revisar en pey antes de repetirlo.
+- **Tope de 5 altas por hora por IP:** la sexta alta desde la misma IP se rechaza (varios celulares en la misma red comparten IP).
+- **Ensayo pendiente (Dylan):** sticker revocado, `/pagar` pasados 10 min, sexta alta, gasto por voz después de las 18:00. Ninguno cuenta como probado hasta que se registre en `docs/PEY.md`.
 - Ninguna cifra externa de este documento se usa en el demo mientras esté **sin verificar**.
