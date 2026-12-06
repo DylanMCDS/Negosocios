@@ -15,10 +15,10 @@ Task-Base: 2d611bb6e8a3532ef22e75d24b71c5c9b5ebda73
 Next: Another agent reviews https://github.com/DylanMCDS/Negosocios/pull/99; run .uak/bin/smoke
 PR: https://github.com/DylanMCDS/Negosocios/pull/99
 Evidence: curl .../api/health/limits | grep max_charge_cents:15 exit 0 (output {"max_charge_cents":15,"push_enabled":true}); autoDeploy false, PEY.md tabla, RIESGOS-JURADO con #572
-Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
-Events: 4
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5); reviewer dylan-2 (claude-sonnet-5-5) approve
+Events: 5
 Checkpoints: 0
-Sessions: 1
+Sessions: 2
 Last-Checkpoint: 0
 Progress: 1 commit(s) since the claim · last: d0357b8e HACK-089: autoDeploy false, pruebas reales en PEY.md y riesgos declarados (25 minutes ago) · 0 uncommitted tracked file(s) · at 1796572743
 Progress-Head: d0357b8e/4294967295
