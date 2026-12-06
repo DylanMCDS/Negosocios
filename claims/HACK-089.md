@@ -9,8 +9,8 @@ Priority: P0
 Paths: render.yaml, docs/PEY.md, docs/RIESGOS-JURADO.md
 Depends: HACK-075, HACK-082
 Verify: `curl -s https://negosocios.onrender.com/api/health/limits | grep -q '"max_charge_cents":15'`
-Lease-Until: 1796573862
-Updated: 1796571162
+Lease-Until: 1796573888
+Updated: 1796571188
 Task-Base: 2d611bb6e8a3532ef22e75d24b71c5c9b5ebda73
 Next: el domingo 09:30 abrir el PR de autoDeploy: false.
 PR: -

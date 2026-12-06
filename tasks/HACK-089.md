@@ -9,18 +9,18 @@ Priority: P0
 Paths: render.yaml, docs/PEY.md, docs/RIESGOS-JURADO.md
 Depends: HACK-075, HACK-082
 Verify: `curl -s https://negosocios.onrender.com/api/health/limits | grep -q '"max_charge_cents":15'`
-Lease-Until: 1796573862
-Updated: 1796571162
+Lease-Until: 1796573888
+Updated: 1796571188
 Task-Base: 2d611bb6e8a3532ef22e75d24b71c5c9b5ebda73
 Next: el domingo 09:30 abrir el PR de autoDeploy: false.
 PR: -
 Evidence: -
-Participants: author dylan-1 (unknown)
-Events: 1
+Participants: author dylan-1 (unknown); author dylan-1 (claude-sonnet-5-5)
+Events: 2
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
-Progress: 0 commit(s) since the claim · last: 2d611bb6 Merge HACK-100 reviewed by dylan-1 (20 hours ago) · 0 uncommitted tracked file(s) · at 1796571184
+Progress: 0 commit(s) since the claim · last: 2d611bb6 Merge HACK-100 reviewed by dylan-1 (20 hours ago) · 0 uncommitted tracked file(s) · at 1796571188
 Progress-Head: 2d611bb6/4294967295
 Progress-Changed: 1796571184
 Away: 1796571184
