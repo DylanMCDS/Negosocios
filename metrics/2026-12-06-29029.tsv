@@ -9,6 +9,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796516992	board	-	0	-	0	-	other
 1796511192	board	-	0	-	0	-	other
 1796503624	board	-	0	-	0	-	other
@@ -33,3 +34,4 @@
 1796564458	board	-	0	-	1000	-	other
 1796564458	board	-	0	-	2000	-	other
 1796567496	board	-	0	-	1000	-	other
+1796577123	board	-	0	-	2000	-	other
