@@ -12,3 +12,4 @@
 - 1796571162 | CLAIMED | dylan-1 | claim; next: el domingo 09:30 abrir el PR de autoDeploy: false. | Harness: unknown | Model: unknown
 - 1796571188 | CLAIMED | dylan-1 | heartbeat; lease until 1796573888 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796571250 | REVIEW | dylan-1 | done; PR https://github.com/DylanMCDS/Negosocios/pull/99; evidence: curl .../api/health/limits | grep max_charge_cents:15 exit 0 (output {"max_charge_cents":15,"push_enabled":true}); autoDeploy false, PEY.md tabla, RIESGOS-JURADO con #572; reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
+- 1796572743 | REVIEW | dylan-1 | heartbeat; lease until 1796587143 | Harness: claude-code | Model: claude-sonnet-5-5
