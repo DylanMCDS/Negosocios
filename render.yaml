@@ -4,7 +4,7 @@ services:
     name: negosocios
     runtime: docker
     plan: free   # se duerme tras 15 min sin uso: abre la URL ~1 min antes de la demo
-    autoDeploy: true   # every push to main redeploys
+    autoDeploy: false   # solo despliegue manual (Dylan); un push a main no redespliega
     envVars:
       - key: PEY_API_KEY
         sync: false
