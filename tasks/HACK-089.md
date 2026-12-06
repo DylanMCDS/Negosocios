@@ -20,3 +20,7 @@ Events: 1
 Checkpoints: 0
 Sessions: 1
 Last-Checkpoint: 0
+Progress: 0 commit(s) since the claim · last: 2d611bb6 Merge HACK-100 reviewed by dylan-1 (20 hours ago) · 0 uncommitted tracked file(s) · at 1796571184
+Progress-Head: 2d611bb6/4294967295
+Progress-Changed: 1796571184
+Away: 1796571184
