@@ -29,6 +29,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796515113	board	-	0	-	1420	-	cursor
 1796515114	digest	-	0	-	1727	dylan	cursor
 1796515116	inbox	-	0	-	1269	dylan	cursor
@@ -122,3 +123,28 @@
 1796568942	board	-	0	-	1245	-	cursor
 1796568943	digest	-	0	-	1487	dylan	cursor
 1796568945	inbox	-	0	-	1191	dylan	cursor
+1796571085	board	-	0	-	1343	-	cursor
+1796571087	digest	-	0	-	2144	dylan	cursor
+1796571088	inbox	-	0	-	1250	dylan	cursor
+1796571141	status	-	0	-	1960	dylan	cursor
+1796571145	status	HACK-089	0	-	201	dylan	cursor
+1796571166	claim	HACK-089	0	-	3723	dylan-1	cursor
+1796571167	inbox	-	0	-	1346	dylan-1	cursor
+1796571180	hook-next	-	0	-	913	dylan-1	claude-code
+1796571181	hook-inbox	-	0	-	1313	dylan-1	claude-code
+1796571184	hook-next	-	0	-	2067	dylan-1	claude-code
+1796571186	hook-inbox	-	0	-	1287	dylan-1	claude-code
+1796571186	status	HACK-089	0	-	206	dylan-1	claude-code
+1796571187	hook-away	-	0	-	6448	dylan-1	claude-code
+1796571188	inbox	-	0	-	1162	dylan-1	claude-code
+1796571189	hook-inbox	-	0	-	1122	dylan-1	claude-code
+1796571189	hook-pr-sync	HACK-089	0	-	1860	dylan-1	claude-code
+1796571190	hook-status	-	0	-	233	dylan-1	claude-code
+1796571191	hook-heartbeat	HACK-089	0	-	3609	dylan-1	claude-code
+1796571191	hook-status	-	0	-	204	dylan-1	claude-code
+1796571210	hook-inbox	-	0	-	1235	dylan-1	claude-code
+1796571234	done	HACK-089	2	error	54	dylan-1	claude-code
+1796571239	inbox	-	0	-	4317	dylan-1	claude-code
+1796571257	done	HACK-089	0	-	6570	dylan-1	claude-code
+1796571259	hook-inbox	-	0	-	1199	dylan-1	claude-code
+1796572737	wait	HACK-089	4	-	1478513	dylan-1	claude-code
