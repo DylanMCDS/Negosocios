@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796952578	hook-next	-	0	-	7000	dylan-4	other
 1796952579	hook-next	-	0	-	6000	dylan-3	other
 1796952585	status	HACK-002	0	-	0	dylan-3	codex
@@ -14,3 +15,12 @@
 1796952586	hook-inbox	-	0	-	13000	dylan-3	other
 1796952614	status	-	0	-	6000	dylan-4	codex
 1796952621	hook-inbox	-	0	-	3000	dylan-4	other
+1797045304	hook-next	-	0	-	9000	dylan-4	other
+1797045310	hook-pr-sync	HACK-003	0	-	7000	dylan-4	other
+1797045315	hook-inbox	-	0	-	9000	dylan-4	other
+1797045320	status	-	0	-	6000	dylan-4	codex
+1797045340	hook-inbox	-	0	-	7000	dylan-4	other
+1797045340	next	-	0	-	20000	dylan-4	codex
+1797045373	msg	-	0	-	18000	dylan-4	codex
+1797045391	inbox	-	0	-	70000	dylan-4	codex
+1797045461	hook-inbox	-	0	-	6000	dylan-4	other
