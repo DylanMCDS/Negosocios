@@ -146,17 +146,25 @@ function DemoVideo() {
     };
   }, []);
   return (
-    <section ref={box} id="video" aria-labelledby="video-title" className="flex scroll-mt-20 flex-col gap-4">
-      <h2 id="video-title" className="font-display text-[length:var(--text-xl)]">Mira la demo en 2 minutos</h2>
-      <p className="-mt-2 max-w-2xl text-ink-2">
-        Un cobro con CoDi de principio a fin, el cierre del día y todo lo demás que hace Negosocios. Narrado y con subtítulos.
-      </p>
-      <div className="overflow-hidden rounded-lg bg-ink shadow-lift">
-        <video className="aspect-video w-full" src={VIDEO.src} poster={VIDEO.poster} controls playsInline preload="metadata">
+    // Desktop: text on the left, the video beside it, so title, video and controls fit on one screen after #landing/video.
+    <section
+      ref={box}
+      id="video"
+      aria-labelledby="video-title"
+      className="grid scroll-mt-20 gap-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12 md:gap-y-3"
+    >
+      <div className="flex flex-col gap-2 md:self-end">
+        <h2 id="video-title" className="font-display text-[length:var(--text-xl)]">Mira la demo en 2 minutos</h2>
+        <p className="max-w-2xl text-ink-2">
+          Un cobro con CoDi de principio a fin, el cierre del día y todo lo demás que hace Negosocios. Narrado y con subtítulos.
+        </p>
+      </div>
+      <div className="overflow-hidden rounded-lg bg-ink shadow-lift md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+        <video className="block aspect-video w-full" src={VIDEO.src} poster={VIDEO.poster} controls playsInline preload="metadata">
           <track kind="captions" srcLang="es" label="Español" src={VIDEO.captions} />
         </video>
       </div>
-      <p className="text-[length:var(--text-s)] text-ink-2">
+      <p className="text-[length:var(--text-s)] text-ink-2 md:self-start">
         Pantallas reales de la app con datos de ejemplo. El cobro con dinero real aparece en las capturas del 26 de noviembre de 2026.
       </p>
     </section>

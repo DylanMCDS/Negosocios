@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:03.250 --> 00:00:05.670
+Doña Rosa vende tacos en un tianguis.
+
+2
+00:00:05.830 --> 00:00:07.050
+Cobra en efectivo…
+
+3
+00:00:07.260 --> 00:00:09.130
+y al final del día,
+
+4
+00:00:09.140 --> 00:00:10.450
+no sabe cuánto ganó de verdad.
+
+5
+00:00:11.117 --> 00:00:14.547
+Negosocios le permite cobrar con CoDi desde su celular,
+
+6
+00:00:14.557 --> 00:00:17.967
+sin terminal, y cerrar el día sabiendo cuánto ganó.
+
+7
+00:00:18.550 --> 00:00:20.860
+Escribe el importe, toca Cobrar,
+
+8
+00:00:20.910 --> 00:00:23.890
+y nuestro servidor genera un QR de CoDi
+
+9
+00:00:23.940 --> 00:00:25.220
+con el API de pey.
+
+10
+00:00:25.530 --> 00:00:27.900
+El cliente lo escanea con la app de su banco.
+
+11
+00:00:28.483 --> 00:00:29.743
+Cuando el pago llega,
+
+12
+00:00:29.803 --> 00:00:31.893
+pey nos avisa con un webhook firmado.
+
+13
+00:00:32.053 --> 00:00:35.373
+Lo verificamos, y la pantalla cambia sola a Pagado,
+
+14
+00:00:35.413 --> 00:00:37.083
+con sonido y vibración.
+
+15
+00:00:37.717 --> 00:00:39.377
+Y funciona con dinero real:
+
+16
+00:00:39.477 --> 00:00:42.117
+este fue nuestro primer cobro, de un peso,
+
+17
+00:00:42.127 --> 00:00:43.627
+el 26 de noviembre.
+
+18
+00:00:43.847 --> 00:00:47.757
+pey entregó el webhook y nuestro servidor respondió con un 200.
+
+19
+00:00:48.250 --> 00:00:50.340
+Del lado del cliente, antes de pagar
+
+20
+00:00:50.350 --> 00:00:53.340
+ve a quién le paga y cuánto, sin comisión.
+
+21
+00:00:53.570 --> 00:00:55.540
+Al terminar, tiene su comprobante.
+
+22
+00:00:56.117 --> 00:00:58.457
+Para los gastos no hace falta libreta:
+
+23
+00:00:58.627 --> 00:01:00.597
+Doña Rosa escribe o dice
+
+24
+00:01:00.647 --> 00:01:03.037
+"gasté 120 en tortillas",
+
+25
+00:01:03.207 --> 00:01:05.607
+y la app lo convierte en importe y categoría
+
+26
+00:01:05.617 --> 00:01:07.117
+para que lo confirme.
+
+27
+00:01:07.750 --> 00:01:10.340
+En el cierre del día ve sus ventas cobradas,
+
+28
+00:01:10.350 --> 00:01:12.800
+sus gastos y su utilidad estimada.
+
+29
+00:01:12.900 --> 00:01:15.340
+Los números salen de reglas que se pueden comprobar,
+
+30
+00:01:15.350 --> 00:01:17.250
+no de un modelo de lenguaje.
+
+31
+00:01:17.817 --> 00:01:20.577
+¿Semana floja? Simula una promoción:
+
+32
+00:01:20.607 --> 00:01:22.807
+Negosocios calcula el descuento máximo
+
+33
+00:01:22.817 --> 00:01:25.887
+que puede dar sin perder su ganancia mínima,
+
+34
+00:01:25.897 --> 00:01:27.607
+con la cuenta a la vista.
+
+35
+00:01:28.150 --> 00:01:31.640
+Con Aliados, los negocios vecinos se recomiendan entre sí:
+
+36
+00:01:32.020 --> 00:01:35.040
+cada alianza tiene un descuento con tope de presupuesto
+
+37
+00:01:35.050 --> 00:01:37.330
+y un código que se aplica al cobrar.
+
+38
+00:01:37.983 --> 00:01:39.873
+Y los clientes encuentran en el mapa
+
+39
+00:01:39.883 --> 00:01:42.093
+los negocios cercanos que aceptan CoDi,
+
+40
+00:01:42.273 --> 00:01:45.263
+con su menú, sus promociones y sus reseñas.
+
+41
+00:01:45.783 --> 00:01:48.123
+¿Comen en grupo? El cobro se divide,
+
+42
+00:01:48.223 --> 00:01:51.313
+y cada quien paga su parte con su propio QR.
+
+43
+00:01:51.917 --> 00:01:55.837
+Negosocios: cobra, entiende y crece sin efectivo.
+
+44
+00:01:56.097 --> 00:02:01.257
+Pruébalo gratis, sin registro, en negosocios.onrender.com

@@ -1,5 +1,14 @@
 # Guion del video de demo (≤ 3 min)
 
+## Video publicado (HACK-101)
+- Enlace entregado en el portal: https://negosocios.onrender.com/#landing/video (sección "Mira la demo" de la landing).
+- Archivos: `web/public/demo/negosocios-demo.mp4` (1080p, H.264 + AAC, faststart), `negosocios-demo-poster.webp` y subtítulos en español `negosocios-demo.vtt`. El servidor los sirve en `/demo/…`.
+- Cómo se hizo: pantallas de la app grabadas a 390 px con Playwright; edición en Remotion fuera del repo (`../negosocios-video/`); voz "Ignacio" y música de ElevenLabs. Los subtítulos también van quemados en la imagen.
+- **Recreación local con datos de ejemplo** (servidor local con `POPULATE_DEMO_DATA=1` y pey simulado, `FakePeyClient` + webhook firmado localmente): Cobrar → QR → Pagado, la página Pagar del cliente y Dividir. En la imagen dice "Recreación local con datos de ejemplo (pey simulado)".
+- **Pantallas reales de la app con datos de ejemplo**: portada, Gastos por voz, Cierre del día, Simular promoción, Aliados, Explorar y perfil del negocio.
+- **Cobro real**: solo la escena "Funciona con dinero real", con las capturas `docs/evidence/cobro-real-pagado.png` (Pagado $1.00 en negosocios.onrender.com) y `docs/evidence/pey-webhook-log.png` (Logs de Webhook de pey, 200, 26 de noviembre de 2026), recortadas sin datos personales.
+- Los importes de la recreación son $0.15 porque ese es el tope de cobro de la demo pública.
+
 Objetivo: mostrar **un cobro CoDi real completo hasta la reacción de la pantalla** (regla §10.1) y lo que lo hace distinto: cierre del día y descuento máximo. Grabar en celular (390 px) con la URL pública, con el servicio ya despierto.
 
 ## Antes de grabar
