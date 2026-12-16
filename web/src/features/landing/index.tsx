@@ -151,10 +151,10 @@ function DemoVideo() {
       ref={box}
       id="video"
       aria-labelledby="video-title"
-      className="grid scroll-mt-20 gap-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12 md:gap-y-3"
+      className="-mx-4 grid scroll-mt-24 gap-4 bg-tint px-4 py-8 md:mx-0 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-x-12 md:gap-y-3 md:rounded-lg md:p-10"
     >
       <div className="flex flex-col gap-2 md:self-end">
-        <h2 id="video-title" className="font-display text-[length:var(--text-xl)]">Mira la demo en 2 minutos</h2>
+        <h2 id="video-title" className="text-balance font-display text-[length:var(--text-xl)]">Mira la demo en 2 minutos</h2>
         <p className="max-w-2xl text-ink-2">
           Un cobro con CoDi de principio a fin, el cierre del día y todo lo demás que hace Negosocios. Narrado y con subtítulos.
         </p>
@@ -188,26 +188,25 @@ export default function Landing() {
               Para puestos de tianguis y negocios que cobran en efectivo: muestra el QR, ve “Pagado” al instante y cierra el
               día con tu utilidad.
             </p>
+            {/* Above the cards, so the video is one tap away on the first screen. */}
+            <a
+              href={VIDEO_HASH}
+              onClick={(e) => {
+                // Same hash: no hashchange fires, so scroll here.
+                if (window.location.hash !== VIDEO_HASH) return;
+                e.preventDefault();
+                document.getElementById("video")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+              }}
+              className="inline-flex h-12 items-center gap-2 self-start rounded-full bg-tint pl-2 pr-5 font-display text-[length:var(--text-body)] text-accent transition-colors hover:bg-hairline"
+            >
+              <PlayCircle size={32} weight="fill" aria-hidden="true" />
+              Ver el video · 2 min
+            </a>
             <Entries />
-            <div className="flex flex-wrap items-center gap-3">
-              <a href="#cobrar" className={cta}>
-                Probar la demo
-                <ArrowRight size={24} aria-hidden="true" />
-              </a>
-              <a
-                href={VIDEO_HASH}
-                onClick={(e) => {
-                  // Same hash: no hashchange fires, so scroll here.
-                  if (window.location.hash !== VIDEO_HASH) return;
-                  e.preventDefault();
-                  document.getElementById("video")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-                }}
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-tint px-6 font-display text-[length:var(--text-body)] text-accent transition-colors hover:bg-hairline"
-              >
-                <PlayCircle size={24} weight="fill" aria-hidden="true" />
-                Ver el video · 2 min
-              </a>
-            </div>
+            <a href="#cobrar" className={cta}>
+              Probar la demo
+              <ArrowRight size={24} aria-hidden="true" />
+            </a>
           </div>
           <figure className="mx-auto flex w-full max-w-[20rem] flex-col gap-3 md:max-w-[22rem]">
             <div className="relative">
