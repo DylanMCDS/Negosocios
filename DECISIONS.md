@@ -239,3 +239,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796497789 | deadline decision/HACK-099-1796496820/1796497720 | REVERSIBLE_AND_LOG | Option: Aplicar amend de Dylan: conservar client_ip de main y configurar TRUSTED_PROXY_HOPS=2 en Dockerfile; Why: Cadena real cliente, Cloudflare rotativo, proxy interno rotativo requiere forwarded[-3]; defaults locales y tests existentes intactos; no money, accounts, publishing or scope expansion.
 - 1796792078 | deadline freeze/event/1796601540 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
 - 1797400699 | plan | dylan/dylan | tasks added: HACK-101 | Why: backlog without PR (Plan-Channel: claims)
+- 1797400735 | allow | dylan | freeze exception: HACK-101 | Why: Dylan lo pide en sesión el 2026-12-15: 'súbelo a la landing' (video demo); el enlace #landing/video ya está entregado en el portal
