@@ -1157,3 +1157,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** rosa_profile_put_forbidden, rosa_network_put_forbidden, rosa_public_profile_still_readable, rosa_settlement_404_same_as_missing, rosa_split_404_same_as_missing, rosa_order_create_and_public_read_still_work
 - **Verify:** `uv run pytest -q --tb=short app/tests/test_rosa_readonly.py app/tests/test_profile_rosa.py app/tests/test_owner_routes.py app/tests/test_owner_auth.py app/tests/test_splits.py app/tests/test_payout_accounts.py app/tests/test_network.py app/tests/test_profile.py`
 - **Next step:** rojo de rosa_profile_put_forbidden y rosa_settlement_404_same_as_missing.
+## HACK-101 · Video demo narrado en la landing (#landing/video)
+
+- **Type:** feature
+- **Priority:** P0
+- **Estimate:** 60 min
+- **Rubric / Spec:** pedido de Dylan en sesión (2026-12-15 23:5x): video demo con voz de ElevenLabs en la landing. Dylan ya entregó en el portal el enlace https://negosocios.onrender.com/#landing/video y el archivo vive en /demo/negosocios-demo.mp4: esas dos rutas no pueden cambiar. El video se produce fuera del repo (../negosocios-video/, Remotion); al repo solo entran el mp4, el póster y los subtítulos.
+- **Depends on:** None
+- **Paths:** web/src/features/landing/index.tsx, web/src/features/landing/video.test.tsx, web/public/demo/, docs/DEMO.md, .uak-shots/HACK-101/
+- **Acceptance:** La landing tiene una sección "Mira la demo" con un `<video>` con controles, `playsInline`, `preload="metadata"` y póster, que carga `/demo/negosocios-demo.mp4`, con subtítulos en español `/demo/negosocios-demo.vtt`. Sin autoplay con sonido., `#landing/video` abre la landing y baja hasta esa sección (también si ya estás en la landing). El hero tiene un enlace "Ver el video" a `#landing/video`., El mp4 es H.264 + AAC con faststart, dura menos de 3 min y pesa menos de 25 MB; el servidor responde 206 a una petición con Range (Safari/iOS)., docs/DEMO.md dice dónde está el video y qué partes son recreación local con datos de ejemplo y cuál es el cobro real (capturas del 26 nov)., Capturas 390 y 1280 de la sección en .uak-shots/HACK-101/ y design-critic SHIP. Los tests existentes de landing siguen verdes sin editarse.
+- **Tests:** landing_muestra_video_demo, hash_landing_video_baja_al_video, hero_enlaza_al_video
+- **Verify:** `npm --prefix web test -- --run src/features/landing`
+- **Next step:** rojo de landing_muestra_video_demo en web/src/features/landing/video.test.tsx.
