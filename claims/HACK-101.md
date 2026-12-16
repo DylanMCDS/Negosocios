@@ -1,6 +1,6 @@
 # HACK-101
 ID: HACK-101
-State: CLAIMED
+State: REVIEW
 Owner: dylan-1
 Branch: feat/hack-101
 Worktree: /Users/dylanmartinezcastillo/Documents/Repositorios/Hackathon/Negosocios-wt/hack-101
@@ -9,10 +9,10 @@ Priority: P0
 Paths: web/src/features/landing/index.tsx, web/src/features/landing/video.test.tsx, web/public/demo/, docs/DEMO.md, .uak-shots/HACK-101/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/landing`
-Lease-Until: 1797405765
-Updated: 1797403065
+Lease-Until: 1797417519
+Updated: 1797403119
 Task-Base: 91b4ec797d2e06048b7cbd8620ed6b2f8f8ac261
-Next: design-critic SHIP en 1555f08b, luego uak done HACK-101, review por otra identidad, merge, deploy manual de Dylan y curl en prod (video/mp4, 23070900, 206, /api/health/limits max_charge_cents=15)
-PR: -
+Next: Another agent reviews branch feat/hack-101 (no PR); run .uak/bin/smoke
+PR: none
 Evidence: -
 Thread-Read: 0

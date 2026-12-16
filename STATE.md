@@ -1,16 +1,16 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1797403065
+Updated: 1797403119
 AVAILABLE: -
-CLAIMED: HACK-101 
+CLAIMED: -
 BLOCKED: -
-REVIEW: -
+REVIEW: HACK-101 
 INTEGRATED: (100; last 12) ... HACK-089 HACK-090 HACK-091 HACK-092 HACK-093 HACK-094 HACK-095 HACK-096 HACK-097 HACK-098 HACK-099 HACK-100 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-HACK-101 | CLAIMED | dylan-1 | until 1797405765
+HACK-101 | REVIEW | dylan-1 | until 1797417519
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
