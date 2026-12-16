@@ -9,14 +9,14 @@ Priority: P0
 Paths: web/src/features/landing/index.tsx, web/src/features/landing/video.test.tsx, web/public/demo/, docs/DEMO.md, .uak-shots/HACK-101/
 Depends: None
 Verify: `npm --prefix web test -- --run src/features/landing`
-Lease-Until: 1797403474
-Updated: 1797400774
+Lease-Until: 1797405765
+Updated: 1797403065
 Task-Base: 91b4ec797d2e06048b7cbd8620ed6b2f8f8ac261
-Next: rojo de landing_muestra_video_demo en web/src/features/landing/video.test.tsx.
+Next: design-critic SHIP en 1555f08b, luego uak done HACK-101, review por otra identidad, merge, deploy manual de Dylan y curl en prod (video/mp4, 23070900, 206, /api/health/limits max_charge_cents=15)
 PR: -
 Evidence: -
 Participants: author dylan-1 (unknown)
-Events: 1
-Checkpoints: 0
+Events: 2
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1797403065

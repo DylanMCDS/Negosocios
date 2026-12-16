@@ -240,3 +240,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796792078 | deadline freeze/event/1796601540 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
 - 1797400699 | plan | dylan/dylan | tasks added: HACK-101 | Why: backlog without PR (Plan-Channel: claims)
 - 1797400735 | allow | dylan | freeze exception: HACK-101 | Why: Dylan lo pide en sesión el 2026-12-15: 'súbelo a la landing' (video demo); el enlace #landing/video ya está entregado en el portal
+- 1797403065 | HACK-101 | chrome-headless-shell 158 de Remotion no carga en esta Mac: remotion.config.ts usa el headless de Playwright 1259 | Why: el root rAF nunca dispara con el binario incluido
