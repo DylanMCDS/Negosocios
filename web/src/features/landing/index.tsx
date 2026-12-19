@@ -1,5 +1,6 @@
-import { ArrowRight, ChartLineUp, CheckCircle, MapPin, QrCode, Storefront, X } from "@phosphor-icons/react";
-import { useState, type ComponentType } from "react";
+import { ArrowRight, ChartLineUp, CheckCircle, MapPin, PlayCircle, QrCode, Storefront, X } from "@phosphor-icons/react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { prefersReducedMotion } from "../../lib/motion";
 import { DataBadge } from "../../lib/ui";
 import DemoBanner from "../negocio/DemoBanner";
 import { dismissGuide, guideDismissed, setRole, type Role } from "./role";
@@ -21,6 +22,10 @@ const screens = [
   { src: "/landing/cierre.webp", label: "Cierre del día", width: "w-[13rem] md:w-80", alt: "Pantalla Cierre del día con la utilidad estimada, ventas, gastos y lista de cobros" },
   { src: "/landing/explorar.webp", label: "Explorar", width: "w-[10.5rem] md:w-52", alt: "Pantalla Explorar con el mapa de negocios cercanos que cobran con CoDi" },
 ];
+
+// The link https://negosocios.onrender.com/#landing/video was submitted to the jury: these paths must not change.
+const VIDEO = { src: "/demo/negosocios-demo.mp4", poster: "/demo/negosocios-demo-poster.webp", captions: "/demo/negosocios-demo.vtt" };
+const VIDEO_HASH = "#landing/video";
 
 const cta =
   "inline-flex h-14 items-center justify-center gap-2 rounded-full bg-accent px-6 font-display text-[length:var(--text-body)] text-accent-ink transition-colors hover:bg-accent-hover";
@@ -122,6 +127,50 @@ function Entries() {
   );
 }
 
+/* The demo video. "#landing/video" opens the landing on it: App first scrolls a new screen to the top, so the scroll
+   waits one tick; a hashchange (the link followed from the landing itself) scrolls again. */
+function DemoVideo() {
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const go = () => {
+      if (window.location.hash !== VIDEO_HASH) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => box.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" }), 0);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", go);
+    };
+  }, []);
+  return (
+    // Desktop: text on the left, the video beside it, so title, video and controls fit on one screen after #landing/video.
+    <section
+      ref={box}
+      id="video"
+      aria-labelledby="video-title"
+      className="-mx-4 grid scroll-mt-24 gap-4 bg-tint px-4 py-8 md:mx-0 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-x-12 md:gap-y-3 md:rounded-lg md:p-10"
+    >
+      <div className="flex flex-col gap-2 md:self-end">
+        <h2 id="video-title" className="text-balance font-display text-[length:var(--text-xl)]">Mira la demo en 2 minutos</h2>
+        <p className="max-w-2xl text-ink-2">
+          Un cobro con CoDi de principio a fin, el cierre del día y todo lo demás que hace Negosocios. Narrado y con subtítulos.
+        </p>
+      </div>
+      <div className="overflow-hidden rounded-lg bg-ink shadow-lift md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+        <video className="block aspect-video w-full" src={VIDEO.src} poster={VIDEO.poster} controls playsInline preload="metadata">
+          <track kind="captions" srcLang="es" label="Español" src={VIDEO.captions} />
+        </video>
+      </div>
+      <p className="text-[length:var(--text-s)] text-ink-2 md:self-start">
+        Pantallas reales de la app con datos de ejemplo. El cobro con dinero real aparece en las capturas del 26 de noviembre de 2026.
+      </p>
+    </section>
+  );
+}
+
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 pb-8 md:gap-24">
@@ -139,8 +188,22 @@ export default function Landing() {
               Para puestos de tianguis y negocios que cobran en efectivo: muestra el QR, ve “Pagado” al instante y cierra el
               día con tu utilidad.
             </p>
+            {/* Above the cards, so the video is one tap away on the first screen. */}
+            <a
+              href={VIDEO_HASH}
+              onClick={(e) => {
+                // Same hash: no hashchange fires, so scroll here.
+                if (window.location.hash !== VIDEO_HASH) return;
+                e.preventDefault();
+                document.getElementById("video")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+              }}
+              className="inline-flex h-12 items-center gap-2 self-start rounded-full bg-tint pl-2 pr-5 font-display text-[length:var(--text-body)] text-accent transition-colors hover:bg-hairline"
+            >
+              <PlayCircle size={32} weight="fill" aria-hidden="true" />
+              Ver el video · 2 min
+            </a>
             <Entries />
-            <a href="#cobrar" className={`${cta} self-start`}>
+            <a href="#cobrar" className={cta}>
               Probar la demo
               <ArrowRight size={24} aria-hidden="true" />
             </a>
@@ -160,6 +223,8 @@ export default function Landing() {
       </section>
 
       <Guides />
+
+      <DemoVideo />
 
       <section className="flex flex-col gap-6">
         <h2 className="font-display text-[length:var(--text-xl)]">Esto es lo que vas a ver</h2>
